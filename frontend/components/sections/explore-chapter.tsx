@@ -38,7 +38,7 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
 
   useEffect(() => {
     let cancelled = false;
-    api.getAggregates({ city, category: category ?? undefined, limit: 20000 }).then((data) => {
+    api.getAllAggregates({ city, category: category ?? undefined }).then((data) => {
       if (cancelled) return;
       setResult({
         city,
@@ -75,11 +75,11 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
     <section id="chapter-6" className="mx-auto max-w-3xl scroll-mt-24 px-6 py-32">
       <ChapterIntro>
         <Reveal>
-          <p className="text-sm uppercase tracking-[0.3em] text-muted">Chapter 06 &middot; Explore</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-muted">Look it up</p>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="mt-4 max-w-xl font-display text-3xl font-medium tracking-tight sm:text-4xl">
-            Everything above followed a script. This doesn&apos;t.
+            Any category, any city
           </h2>
         </Reveal>
       </ChapterIntro>

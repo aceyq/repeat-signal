@@ -1,0 +1,25 @@
+city,raw_category,kind,priority
+chicago,BURGLARY,burglary,1
+chicago,ROBBERY,robbery,2
+chicago,MOTOR VEHICLE THEFT,vehicle_theft,3
+chicago,BURGLARY FROM MOTOR VEHICLE,theft,4
+chicago,THEFT,theft,4
+chicago,CRIMINAL DAMAGE,vandalism,5
+chicago,ASSAULT,assault,6
+chicago,BATTERY,assault,6
+nyc,BURGLARY,burglary,1
+nyc,ROBBERY,robbery,2
+nyc,GRAND LARCENY OF MOTOR VEHICLE,vehicle_theft,3
+nyc,GRAND LARCENY,theft,4
+nyc,PETIT LARCENY,theft,4
+nyc,CRIMINAL MISCHIEF & RELATED OF,vandalism,5
+nyc,ASSAULT 3 & RELATED OFFENSES,assault,6
+nyc,FELONY ASSAULT,assault,6
+sf,Burglary,burglary,1
+sf,Robbery,robbery,2
+sf,Motor Vehicle Theft,vehicle_theft,3
+sf,Motor Vehicle Theft?,vehicle_theft,3
+sf,Larceny Theft,theft,4
+sf,Malicious Mischief,vandalism,5
+sf,Vandalism,vandalism,5
+sf,Assault,assault,6

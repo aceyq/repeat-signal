@@ -103,7 +103,7 @@ export function MonthlyTrendChart({
     const xAxis = g
       .append("g")
       .attr("transform", `translate(0,${innerHeight})`)
-      .call(d3.axisBottom(x).ticks(d3.timeMonth.every(3)).tickFormat(d3.timeFormat("%b '%y") as never).tickSizeOuter(0));
+      .call(d3.axisBottom(x).ticks(d3.timeMonth.every(width < 520 ? 6 : 3)).tickFormat(d3.timeFormat("%b '%y") as never).tickSizeOuter(0));
     const yAxis = g.append("g").call(d3.axisLeft(y).ticks(5));
     for (const axis of [xAxis, yAxis]) {
       axis.selectAll("text").attr("fill", mutedColor).attr("font-size", 12);

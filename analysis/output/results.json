@@ -1,0 +1,9271 @@
+{
+ "windows": {
+  "chicago": {
+   "from": "2024-07-05",
+   "to": "2026-06-26"
+  },
+  "nyc": {
+   "from": "2024-07-05",
+   "to": "2026-03-31"
+  },
+  "sf": {
+   "from": "2024-07-05",
+   "to": "2026-06-30"
+  }
+ },
+ "counts": {
+  "source_rows": 1652117,
+  "reports": 1612934,
+  "reports_by_city": {
+   "chicago": 474940,
+   "nyc": 985445,
+   "sf": 152549
+  },
+  "studied": 991581,
+  "events": 969671,
+  "places": 109653,
+  "ledger": [
+   {
+    "city": "chicago",
+    "outcome": "0 kept",
+    "n": 360216
+   },
+   {
+    "city": "chicago",
+    "outcome": "1 extra offense code or duplicate row",
+    "n": 1
+   },
+   {
+    "city": "chicago",
+    "outcome": "3 outside the complete date range",
+    "n": 15
+   },
+   {
+    "city": "chicago",
+    "outcome": "4 not one of the six kinds studied",
+    "n": 114709
+   },
+   {
+    "city": "nyc",
+    "outcome": "0 kept",
+    "n": 550532
+   },
+   {
+    "city": "nyc",
+    "outcome": "4 not one of the six kinds studied",
+    "n": 434908
+   },
+   {
+    "city": "nyc",
+    "outcome": "5 no usable location",
+    "n": 5
+   },
+   {
+    "city": "sf",
+    "outcome": "0 kept",
+    "n": 80833
+   },
+   {
+    "city": "sf",
+    "outcome": "1 extra offense code or duplicate row",
+    "n": 39182
+   },
+   {
+    "city": "sf",
+    "outcome": "3 outside the complete date range",
+    "n": 296
+   },
+   {
+    "city": "sf",
+    "outcome": "4 not one of the six kinds studied",
+    "n": 67680
+   },
+   {
+    "city": "sf",
+    "outcome": "5 no usable location",
+    "n": 3740
+   }
+  ]
+ },
+ "shuffles": 499,
+ "tops": [
+  0.01,
+  0.02,
+  0.03,
+  0.04,
+  0.05,
+  0.06,
+  0.07,
+  0.08,
+  0.09,
+  0.1,
+  0.11,
+  0.12,
+  0.13,
+  0.14,
+  0.15,
+  0.16,
+  0.17,
+  0.18,
+  0.19,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  1.0
+ ],
+ "concentration": {
+  "chicago": {
+   "events": 358313,
+   "places": 30508,
+   "half_of_events_at": 0.11679,
+   "actual": [
+    0.14295,
+    0.20921,
+    0.25849,
+    0.29891,
+    0.33383,
+    0.36491,
+    0.39312,
+    0.41919,
+    0.4432,
+    0.46556,
+    0.48649,
+    0.50635,
+    0.52526,
+    0.54315,
+    0.56018,
+    0.57635,
+    0.59178,
+    0.60668,
+    0.6211,
+    0.63472,
+    0.69597,
+    0.74743,
+    0.79151,
+    0.8287,
+    0.86081,
+    0.88842,
+    0.91202,
+    0.9322,
+    0.94924,
+    0.96215,
+    0.97288,
+    0.9814,
+    0.98723,
+    0.99149,
+    0.99574,
+    1.0
+   ],
+   "if_equal": [
+    0.01864,
+    0.03545,
+    0.05163,
+    0.06707,
+    0.0824,
+    0.09721,
+    0.11168,
+    0.12615,
+    0.14046,
+    0.15408,
+    0.1677,
+    0.18132,
+    0.19499,
+    0.20842,
+    0.22118,
+    0.23395,
+    0.24672,
+    0.25949,
+    0.27226,
+    0.28502,
+    0.34506,
+    0.40399,
+    0.45932,
+    0.51425,
+    0.56532,
+    0.6164,
+    0.66399,
+    0.71081,
+    0.75556,
+    0.79812,
+    0.83935,
+    0.87768,
+    0.91405,
+    0.948,
+    0.97758,
+    1.0
+   ]
+  },
+  "nyc": {
+   "events": 533415,
+   "places": 73013,
+   "half_of_events_at": 0.07492,
+   "actual": [
+    0.22384,
+    0.29653,
+    0.3494,
+    0.39184,
+    0.42789,
+    0.45932,
+    0.48726,
+    0.51258,
+    0.53549,
+    0.55666,
+    0.57622,
+    0.59436,
+    0.61116,
+    0.62691,
+    0.64196,
+    0.65571,
+    0.66929,
+    0.68161,
+    0.69383,
+    0.70478,
+    0.75446,
+    0.79409,
+    0.82786,
+    0.85523,
+    0.87895,
+    0.89948,
+    0.91767,
+    0.93136,
+    0.94505,
+    0.95874,
+    0.96578,
+    0.97263,
+    0.97947,
+    0.98631,
+    0.99316,
+    1.0
+   ],
+   "if_equal": [
+    0.02114,
+    0.03999,
+    0.05779,
+    0.07502,
+    0.09144,
+    0.10786,
+    0.12405,
+    0.13912,
+    0.15418,
+    0.16923,
+    0.18429,
+    0.19934,
+    0.21326,
+    0.22694,
+    0.24063,
+    0.25433,
+    0.26802,
+    0.2817,
+    0.29539,
+    0.30907,
+    0.37094,
+    0.43253,
+    0.48887,
+    0.54363,
+    0.59795,
+    0.64587,
+    0.69378,
+    0.74096,
+    0.78203,
+    0.8231,
+    0.8623,
+    0.89652,
+    0.93074,
+    0.95852,
+    0.98355,
+    1.0
+   ]
+  },
+  "sf": {
+   "events": 77943,
+   "places": 6132,
+   "half_of_events_at": 0.09785,
+   "actual": [
+    0.15974,
+    0.23477,
+    0.29039,
+    0.33652,
+    0.37429,
+    0.4066,
+    0.43529,
+    0.46031,
+    0.48325,
+    0.50483,
+    0.52441,
+    0.54272,
+    0.56014,
+    0.57629,
+    0.59161,
+    0.60653,
+    0.62038,
+    0.63363,
+    0.64636,
+    0.65838,
+    0.71271,
+    0.75803,
+    0.79584,
+    0.82834,
+    0.85652,
+    0.88099,
+    0.90274,
+    0.92243,
+    0.93842,
+    0.95368,
+    0.96546,
+    0.97679,
+    0.98467,
+    0.99214,
+    0.99607,
+    1.0
+   ],
+   "if_equal": [
+    0.01844,
+    0.03493,
+    0.05066,
+    0.06624,
+    0.08111,
+    0.09588,
+    0.11027,
+    0.12436,
+    0.13844,
+    0.15236,
+    0.16567,
+    0.17897,
+    0.1925,
+    0.20579,
+    0.2187,
+    0.23143,
+    0.24395,
+    0.25647,
+    0.2692,
+    0.28172,
+    0.34151,
+    0.40021,
+    0.45537,
+    0.50992,
+    0.56112,
+    0.61214,
+    0.65973,
+    0.707,
+    0.75143,
+    0.79476,
+    0.83579,
+    0.87518,
+    0.91171,
+    0.94593,
+    0.97642,
+    1.0
+   ]
+  }
+ },
+ "persistence": [
+  {
+   "city": "chicago",
+   "tier": 0.01,
+   "places_in_tier": 306,
+   "share_year1": 0.14532,
+   "share_year2": 0.13596,
+   "still_in_tier": 0.67647
+  },
+  {
+   "city": "chicago",
+   "tier": 0.05,
+   "places_in_tier": 1526,
+   "share_year1": 0.34472,
+   "share_year2": 0.31306,
+   "still_in_tier": 0.66186
+  },
+  {
+   "city": "chicago",
+   "tier": 0.1,
+   "places_in_tier": 3051,
+   "share_year1": 0.48418,
+   "share_year2": 0.43121,
+   "still_in_tier": 0.64766
+  },
+  {
+   "city": "nyc",
+   "tier": 0.01,
+   "places_in_tier": 731,
+   "share_year1": 0.24254,
+   "share_year2": 0.19836,
+   "still_in_tier": 0.64569
+  },
+  {
+   "city": "nyc",
+   "tier": 0.05,
+   "places_in_tier": 3651,
+   "share_year1": 0.44915,
+   "share_year2": 0.38787,
+   "still_in_tier": 0.64393
+  },
+  {
+   "city": "nyc",
+   "tier": 0.1,
+   "places_in_tier": 7302,
+   "share_year1": 0.58079,
+   "share_year2": 0.50456,
+   "still_in_tier": 0.63531
+  },
+  {
+   "city": "sf",
+   "tier": 0.01,
+   "places_in_tier": 62,
+   "share_year1": 0.14938,
+   "share_year2": 0.15134,
+   "still_in_tier": 0.62903
+  },
+  {
+   "city": "sf",
+   "tier": 0.05,
+   "places_in_tier": 307,
+   "share_year1": 0.36079,
+   "share_year2": 0.36657,
+   "still_in_tier": 0.74919
+  },
+  {
+   "city": "sf",
+   "tier": 0.1,
+   "places_in_tier": 614,
+   "share_year1": 0.4976,
+   "share_year2": 0.48887,
+   "still_in_tier": 0.6987
+  }
+ ],
+ "repeats": [
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "events": 12563,
+   "places": 7597,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 12444,
+     "observed": 0.036,
+     "expected": 0.01685,
+     "ratio": 2.13631,
+     "ratio_low": 1.95352,
+     "ratio_high": 2.35425,
+     "extra_per_1000": 19.1492,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 12311,
+     "observed": 0.05889,
+     "expected": 0.03273,
+     "ratio": 1.79944,
+     "ratio_low": 1.66609,
+     "ratio_high": 1.93441,
+     "extra_per_1000": 26.16328,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 12031,
+     "observed": 0.09625,
+     "expected": 0.06614,
+     "ratio": 1.4553,
+     "ratio_low": 1.38887,
+     "ratio_high": 1.53284,
+     "extra_per_1000": 30.11292,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 11132,
+     "observed": 0.19404,
+     "expected": 0.16736,
+     "ratio": 1.15942,
+     "ratio_low": 1.12571,
+     "ratio_high": 1.19609,
+     "extra_per_1000": 26.6802,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 3.64376
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 2.48727
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.79426
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.50934
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.32238
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.14556
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.01629
+    }
+   ]
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "events": 51425,
+   "places": 18255,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 50984,
+     "observed": 0.07406,
+     "expected": 0.05021,
+     "ratio": 1.47516,
+     "ratio_low": 1.3947,
+     "ratio_high": 1.55448,
+     "extra_per_1000": 23.856,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 50539,
+     "observed": 0.11732,
+     "expected": 0.0915,
+     "ratio": 1.28211,
+     "ratio_low": 1.24321,
+     "ratio_high": 1.32222,
+     "extra_per_1000": 25.81355,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 49388,
+     "observed": 0.1963,
+     "expected": 0.17001,
+     "ratio": 1.15467,
+     "ratio_low": 1.13457,
+     "ratio_high": 1.17513,
+     "extra_per_1000": 26.29455,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 45197,
+     "observed": 0.38009,
+     "expected": 0.36801,
+     "ratio": 1.03283,
+     "ratio_low": 1.02274,
+     "ratio_high": 1.04371,
+     "extra_per_1000": 12.08125,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 2.64274
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.51095
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.24918
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.17826
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.12322
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.07115
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.02003
+    }
+   ]
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "events": 36264,
+   "places": 16304,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 35911,
+     "observed": 0.04029,
+     "expected": 0.03041,
+     "ratio": 1.3249,
+     "ratio_low": 1.25751,
+     "ratio_high": 1.39339,
+     "extra_per_1000": 9.88109,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 35535,
+     "observed": 0.06982,
+     "expected": 0.05809,
+     "ratio": 1.20198,
+     "ratio_low": 1.15722,
+     "ratio_high": 1.24286,
+     "extra_per_1000": 11.73226,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 34653,
+     "observed": 0.12593,
+     "expected": 0.1137,
+     "ratio": 1.10764,
+     "ratio_low": 1.0819,
+     "ratio_high": 1.13413,
+     "extra_per_1000": 12.23779,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 31653,
+     "observed": 0.27583,
+     "expected": 0.26654,
+     "ratio": 1.03487,
+     "ratio_low": 1.01859,
+     "ratio_high": 1.05028,
+     "extra_per_1000": 9.29442,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.92271
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.35379
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.2251
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.15531
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.11847
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.04875
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.03939
+    }
+   ]
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "events": 12431,
+   "places": 6726,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 12338,
+     "observed": 0.04182,
+     "expected": 0.03221,
+     "ratio": 1.29824,
+     "ratio_low": 1.18562,
+     "ratio_high": 1.42256,
+     "extra_per_1000": 9.60764,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 12226,
+     "observed": 0.07288,
+     "expected": 0.06016,
+     "ratio": 1.21139,
+     "ratio_low": 1.14199,
+     "ratio_high": 1.28691,
+     "extra_per_1000": 12.71724,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 12021,
+     "observed": 0.12403,
+     "expected": 0.11291,
+     "ratio": 1.09855,
+     "ratio_low": 1.05134,
+     "ratio_high": 1.14647,
+     "extra_per_1000": 11.12649,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 11328,
+     "observed": 0.25689,
+     "expected": 0.24323,
+     "ratio": 1.05615,
+     "ratio_low": 1.0325,
+     "ratio_high": 1.08152,
+     "extra_per_1000": 13.65814,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.63051
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.42321
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.24751
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.1904
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.03533
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.04947
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.01239
+    }
+   ]
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "events": 127883,
+   "places": 21148,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 126610,
+     "observed": 0.15471,
+     "expected": 0.1439,
+     "ratio": 1.07516,
+     "ratio_low": 1.0624,
+     "ratio_high": 1.08877,
+     "extra_per_1000": 10.81588,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 125351,
+     "observed": 0.25876,
+     "expected": 0.24594,
+     "ratio": 1.05215,
+     "ratio_low": 1.04424,
+     "ratio_high": 1.06037,
+     "extra_per_1000": 12.82617,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 122415,
+     "observed": 0.41314,
+     "expected": 0.40257,
+     "ratio": 1.02625,
+     "ratio_low": 1.02096,
+     "ratio_high": 1.03131,
+     "extra_per_1000": 10.56847,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 111386,
+     "observed": 0.66549,
+     "expected": 0.6634,
+     "ratio": 1.00315,
+     "ratio_low": 0.99924,
+     "ratio_high": 1.00722,
+     "extra_per_1000": 2.0886,
+     "p": 0.006,
+     "q": 0.00655
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.26787
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.06015
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.05411
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.05434
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.03125
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.01792
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.00468
+    }
+   ]
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "events": 117747,
+   "places": 23697,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 116682,
+     "observed": 0.26238,
+     "expected": 0.24354,
+     "ratio": 1.07736,
+     "ratio_low": 1.0646,
+     "ratio_high": 1.09358,
+     "extra_per_1000": 18.83938,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 115549,
+     "observed": 0.34814,
+     "expected": 0.33182,
+     "ratio": 1.04919,
+     "ratio_low": 1.04098,
+     "ratio_high": 1.05896,
+     "extra_per_1000": 16.32199,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 112925,
+     "observed": 0.45359,
+     "expected": 0.44139,
+     "ratio": 1.02764,
+     "ratio_low": 1.0225,
+     "ratio_high": 1.03307,
+     "extra_per_1000": 12.20187,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 102689,
+     "observed": 0.62806,
+     "expected": 0.62432,
+     "ratio": 1.00599,
+     "ratio_low": 1.00038,
+     "ratio_high": 1.01121,
+     "extra_per_1000": 3.73802,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.26652
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.13485
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.12198
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.09816
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.06247
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.02742
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.01289
+    }
+   ]
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "events": 21764,
+   "places": 13208,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 21588,
+     "observed": 0.07365,
+     "expected": 0.0412,
+     "ratio": 1.78752,
+     "ratio_low": 1.5033,
+     "ratio_high": 2.23792,
+     "extra_per_1000": 32.44863,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 21395,
+     "observed": 0.1046,
+     "expected": 0.06699,
+     "ratio": 1.56151,
+     "ratio_low": 1.40504,
+     "ratio_high": 1.78421,
+     "extra_per_1000": 37.61484,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 20973,
+     "observed": 0.14995,
+     "expected": 0.11083,
+     "ratio": 1.353,
+     "ratio_low": 1.27571,
+     "ratio_high": 1.44767,
+     "extra_per_1000": 39.12378,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 19265,
+     "observed": 0.23711,
+     "expected": 0.21736,
+     "ratio": 1.0909,
+     "ratio_low": 1.06445,
+     "ratio_high": 1.11812,
+     "extra_per_1000": 19.75849,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 2.59473
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.92971
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.73979
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.46567
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.26309
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.10638
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.03709
+    }
+   ]
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "events": 61766,
+   "places": 30097,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 61191,
+     "observed": 0.06024,
+     "expected": 0.04096,
+     "ratio": 1.47068,
+     "ratio_low": 1.41615,
+     "ratio_high": 1.52576,
+     "extra_per_1000": 19.27864,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 60567,
+     "observed": 0.0965,
+     "expected": 0.07538,
+     "ratio": 1.28032,
+     "ratio_low": 1.2459,
+     "ratio_high": 1.31973,
+     "extra_per_1000": 21.12942,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 59223,
+     "observed": 0.16338,
+     "expected": 0.14001,
+     "ratio": 1.16695,
+     "ratio_low": 1.14581,
+     "ratio_high": 1.18778,
+     "extra_per_1000": 23.37417,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 54416,
+     "observed": 0.31757,
+     "expected": 0.30101,
+     "ratio": 1.05502,
+     "ratio_low": 1.04414,
+     "ratio_high": 1.06529,
+     "extra_per_1000": 16.56238,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 2.20048
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.57708
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.39033
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.21272
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.17454
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.1044
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.04822
+    }
+   ]
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "events": 23277,
+   "places": 17274,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 23082,
+     "observed": 0.01581,
+     "expected": 0.01033,
+     "ratio": 1.53097,
+     "ratio_low": 1.3724,
+     "ratio_high": 1.69447,
+     "extra_per_1000": 5.48432,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 22857,
+     "observed": 0.02704,
+     "expected": 0.02018,
+     "ratio": 1.3401,
+     "ratio_low": 1.2444,
+     "ratio_high": 1.44165,
+     "extra_per_1000": 6.86187,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 22331,
+     "observed": 0.05015,
+     "expected": 0.0412,
+     "ratio": 1.21723,
+     "ratio_low": 1.1558,
+     "ratio_high": 1.27896,
+     "extra_per_1000": 8.95078,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 20684,
+     "observed": 0.11763,
+     "expected": 0.10737,
+     "ratio": 1.09548,
+     "ratio_low": 1.06261,
+     "ratio_high": 1.12623,
+     "extra_per_1000": 10.25257,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 2.95384
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.40251
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.2672
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.1842
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.18736
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.12031
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.05809
+    }
+   ]
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "events": 26089,
+   "places": 15423,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 25848,
+     "observed": 0.03045,
+     "expected": 0.02402,
+     "ratio": 1.26768,
+     "ratio_low": 1.18415,
+     "ratio_high": 1.3505,
+     "extra_per_1000": 6.42914,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 25621,
+     "observed": 0.05613,
+     "expected": 0.04606,
+     "ratio": 1.21864,
+     "ratio_low": 1.16238,
+     "ratio_high": 1.27506,
+     "extra_per_1000": 10.06971,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 25135,
+     "observed": 0.10523,
+     "expected": 0.09074,
+     "ratio": 1.15969,
+     "ratio_low": 1.12438,
+     "ratio_high": 1.19668,
+     "extra_per_1000": 14.49041,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 23176,
+     "observed": 0.22808,
+     "expected": 0.21461,
+     "ratio": 1.06279,
+     "ratio_low": 1.04509,
+     "ratio_high": 1.08198,
+     "extra_per_1000": 13.47457,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.4882
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.37802
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.22366
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.20141
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.16294
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.10391
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.04716
+    }
+   ]
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "events": 141463,
+   "places": 39888,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 139912,
+     "observed": 0.12081,
+     "expected": 0.10874,
+     "ratio": 1.11097,
+     "ratio_low": 1.09534,
+     "ratio_high": 1.12828,
+     "extra_per_1000": 12.06768,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 138398,
+     "observed": 0.20117,
+     "expected": 0.18797,
+     "ratio": 1.07023,
+     "ratio_low": 1.06018,
+     "ratio_high": 1.08074,
+     "extra_per_1000": 13.20145,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 135056,
+     "observed": 0.32764,
+     "expected": 0.31399,
+     "ratio": 1.04348,
+     "ratio_low": 1.03703,
+     "ratio_high": 1.05037,
+     "extra_per_1000": 13.65183,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 123551,
+     "observed": 0.5487,
+     "expected": 0.54281,
+     "ratio": 1.01084,
+     "ratio_low": 1.0066,
+     "ratio_high": 1.01507,
+     "extra_per_1000": 5.88385,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.29351
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.13634
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.10149
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.07216
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.07045
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.04594
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.02662
+    }
+   ]
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "events": 259056,
+   "places": 51259,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 257125,
+     "observed": 0.35248,
+     "expected": 0.3313,
+     "ratio": 1.06393,
+     "ratio_low": 1.05498,
+     "ratio_high": 1.07435,
+     "extra_per_1000": 21.1796,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 254834,
+     "observed": 0.42882,
+     "expected": 0.4121,
+     "ratio": 1.04056,
+     "ratio_low": 1.03528,
+     "ratio_high": 1.04673,
+     "extra_per_1000": 16.71616,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 249171,
+     "observed": 0.52636,
+     "expected": 0.5122,
+     "ratio": 1.02766,
+     "ratio_low": 1.02403,
+     "ratio_high": 1.03184,
+     "extra_per_1000": 14.1651,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 228910,
+     "observed": 0.68522,
+     "expected": 0.67842,
+     "ratio": 1.01002,
+     "ratio_low": 1.00584,
+     "ratio_high": 1.01424,
+     "extra_per_1000": 6.79869,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.17462
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.13527
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.12814
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.09993
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.07162
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.03535
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.00255
+    }
+   ]
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "events": 8770,
+   "places": 3250,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 8710,
+     "observed": 0.10103,
+     "expected": 0.04698,
+     "ratio": 2.15064,
+     "ratio_low": 1.93033,
+     "ratio_high": 2.39003,
+     "extra_per_1000": 54.05507,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 8669,
+     "observed": 0.14846,
+     "expected": 0.08727,
+     "ratio": 1.7011,
+     "ratio_low": 1.57596,
+     "ratio_high": 1.82923,
+     "extra_per_1000": 61.18709,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 8558,
+     "observed": 0.2233,
+     "expected": 0.16354,
+     "ratio": 1.36541,
+     "ratio_low": 1.29644,
+     "ratio_high": 1.43214,
+     "extra_per_1000": 59.75892,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 7974,
+     "observed": 0.38024,
+     "expected": 0.35583,
+     "ratio": 1.06859,
+     "ratio_low": 1.03975,
+     "ratio_high": 1.09821,
+     "extra_per_1000": 24.40673,
+     "p": 0.002,
+     "q": 0.00225
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 4.74742
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 2.24517
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.69425
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.37018
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.23477
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.09261
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 0.96479
+    }
+   ]
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "events": 10289,
+   "places": 3518,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 10207,
+     "observed": 0.08034,
+     "expected": 0.05495,
+     "ratio": 1.46212,
+     "ratio_low": 1.35667,
+     "ratio_high": 1.57795,
+     "extra_per_1000": 25.39143,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 10128,
+     "observed": 0.13389,
+     "expected": 0.10319,
+     "ratio": 1.29745,
+     "ratio_low": 1.23267,
+     "ratio_high": 1.36719,
+     "extra_per_1000": 30.69468,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 9979,
+     "observed": 0.22427,
+     "expected": 0.19472,
+     "ratio": 1.15178,
+     "ratio_low": 1.11271,
+     "ratio_high": 1.19283,
+     "extra_per_1000": 29.55405,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 9299,
+     "observed": 0.41822,
+     "expected": 0.40912,
+     "ratio": 1.02224,
+     "ratio_low": 1.00253,
+     "ratio_high": 1.04246,
+     "extra_per_1000": 9.0981,
+     "p": 0.008,
+     "q": 0.0086
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 2.29548
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.58722
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.4188
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.20973
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.11719
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.03828
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 0.94707
+    }
+   ]
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "events": 8550,
+   "places": 3591,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 8498,
+     "observed": 0.05684,
+     "expected": 0.04828,
+     "ratio": 1.17725,
+     "ratio_low": 1.09304,
+     "ratio_high": 1.28981,
+     "extra_per_1000": 8.55771,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 8442,
+     "observed": 0.0937,
+     "expected": 0.08523,
+     "ratio": 1.09937,
+     "ratio_low": 1.03693,
+     "ratio_high": 1.17665,
+     "extra_per_1000": 8.4692,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 8326,
+     "observed": 0.1589,
+     "expected": 0.1519,
+     "ratio": 1.04607,
+     "ratio_low": 1.00496,
+     "ratio_high": 1.09065,
+     "extra_per_1000": 6.99814,
+     "p": 0.006,
+     "q": 0.00655
+    },
+    {
+     "window": 90,
+     "eligible": 7795,
+     "observed": 0.32277,
+     "expected": 0.31776,
+     "ratio": 1.01579,
+     "ratio_low": 0.99317,
+     "ratio_high": 1.03891,
+     "extra_per_1000": 5.0158,
+     "p": 0.06,
+     "q": 0.06353
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.51729
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.11063
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.20884
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.06505
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.0366
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 0.96514
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 0.95844
+    }
+   ]
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "events": 3407,
+   "places": 1279,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 3382,
+     "observed": 0.07865,
+     "expected": 0.06182,
+     "ratio": 1.27236,
+     "ratio_low": 1.1356,
+     "ratio_high": 1.42426,
+     "extra_per_1000": 16.83616,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 3357,
+     "observed": 0.12898,
+     "expected": 0.11394,
+     "ratio": 1.13208,
+     "ratio_low": 1.05329,
+     "ratio_high": 1.22086,
+     "extra_per_1000": 15.04827,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 3299,
+     "observed": 0.2137,
+     "expected": 0.20866,
+     "ratio": 1.02416,
+     "ratio_low": 0.97153,
+     "ratio_high": 1.08661,
+     "extra_per_1000": 5.0407,
+     "p": 0.168,
+     "q": 0.1728
+    },
+    {
+     "window": 90,
+     "eligible": 3056,
+     "observed": 0.41852,
+     "expected": 0.41065,
+     "ratio": 1.01917,
+     "ratio_low": 0.98486,
+     "ratio_high": 1.05363,
+     "extra_per_1000": 7.87176,
+     "p": 0.076,
+     "q": 0.0793
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.63637
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.30135
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.21107
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.11145
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.00213
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 1.00768
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 1.03071
+    }
+   ]
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "events": 11557,
+   "places": 2669,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 11437,
+     "observed": 0.15537,
+     "expected": 0.14238,
+     "ratio": 1.09126,
+     "ratio_low": 1.05064,
+     "ratio_high": 1.13838,
+     "extra_per_1000": 12.99355,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 11328,
+     "observed": 0.25327,
+     "expected": 0.23888,
+     "ratio": 1.0602,
+     "ratio_low": 1.03317,
+     "ratio_high": 1.09029,
+     "extra_per_1000": 14.38134,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 11112,
+     "observed": 0.39561,
+     "expected": 0.37878,
+     "ratio": 1.04442,
+     "ratio_low": 1.02595,
+     "ratio_high": 1.06441,
+     "extra_per_1000": 16.82721,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 10189,
+     "observed": 0.59908,
+     "expected": 0.59722,
+     "ratio": 1.0031,
+     "ratio_low": 0.99013,
+     "ratio_high": 1.0163,
+     "extra_per_1000": 1.85335,
+     "p": 0.246,
+     "q": 0.24946
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.19174
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.09081
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.08483
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.05443
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.04803
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 0.98312
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 0.98391
+    }
+   ]
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "events": 35370,
+   "places": 5309,
+   "windows": [
+    {
+     "window": 7,
+     "eligible": 35211,
+     "observed": 0.27051,
+     "expected": 0.25204,
+     "ratio": 1.0733,
+     "ratio_low": 1.02903,
+     "ratio_high": 1.1337,
+     "extra_per_1000": 18.47329,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 14,
+     "eligible": 35008,
+     "observed": 0.37086,
+     "expected": 0.3572,
+     "ratio": 1.03823,
+     "ratio_low": 1.01787,
+     "ratio_high": 1.06489,
+     "extra_per_1000": 13.65431,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 30,
+     "eligible": 34497,
+     "observed": 0.50007,
+     "expected": 0.49406,
+     "ratio": 1.01216,
+     "ratio_low": 1.00346,
+     "ratio_high": 1.02143,
+     "extra_per_1000": 6.00813,
+     "p": 0.002,
+     "q": 0.00225
+    },
+    {
+     "window": 90,
+     "eligible": 32129,
+     "observed": 0.69899,
+     "expected": 0.70071,
+     "ratio": 0.99755,
+     "ratio_low": 0.98941,
+     "ratio_high": 1.00563,
+     "extra_per_1000": -1.71784,
+     "p": 0.91,
+     "q": 0.91
+    }
+   ],
+   "lags": [
+    {
+     "from": 1,
+     "to": 1,
+     "ratio": 1.2986
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "ratio": 1.11109
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "ratio": 1.13452
+    },
+    {
+     "from": 8,
+     "to": 14,
+     "ratio": 1.07171
+    },
+    {
+     "from": 15,
+     "to": 30,
+     "ratio": 1.04454
+    },
+    {
+     "from": 31,
+     "to": 60,
+     "ratio": 0.96682
+    },
+    {
+     "from": 61,
+     "to": 90,
+     "ratio": 0.90533
+    }
+   ]
+  }
+ ],
+ "domestic": {
+  "events": 71837,
+  "places": 16959,
+  "windows": [
+   {
+    "window": 7,
+    "eligible": 71080,
+    "observed": 0.10488,
+    "expected": 0.09058,
+    "ratio": 1.15792,
+    "ratio_low": 1.13387,
+    "ratio_high": 1.18353,
+    "extra_per_1000": 14.30399,
+    "p": 0.002
+   },
+   {
+    "window": 14,
+    "eligible": 70378,
+    "observed": 0.17979,
+    "expected": 0.16245,
+    "ratio": 1.10673,
+    "ratio_low": 1.09092,
+    "ratio_high": 1.12402,
+    "extra_per_1000": 17.33852,
+    "p": 0.002
+   },
+   {
+    "window": 30,
+    "eligible": 68767,
+    "observed": 0.30265,
+    "expected": 0.28613,
+    "ratio": 1.05773,
+    "ratio_low": 1.04739,
+    "ratio_high": 1.06851,
+    "extra_per_1000": 16.51731,
+    "p": 0.002
+   },
+   {
+    "window": 90,
+    "eligible": 62698,
+    "observed": 0.54541,
+    "expected": 0.53731,
+    "ratio": 1.01507,
+    "ratio_low": 1.00897,
+    "ratio_high": 1.02092,
+    "extra_per_1000": 8.0952,
+    "p": 0.002
+   }
+  ]
+ },
+ "robustness": {
+  "variants": [
+   {
+    "key": "main",
+    "title": "Main result",
+    "what": "Same place, 1 to 7 days later, against shuffled dates."
+   },
+   {
+    "key": "quarter",
+    "title": "Allow for places that change",
+    "what": "Shuffles dates only within each three-month quarter, so a place that got busier for a season isn't mistaken for a signal."
+   },
+   {
+    "key": "skip_next_day",
+    "title": "Ignore the next day",
+    "what": "Counts only days 2 to 7. Removes one long night that was filed under two dates."
+   },
+   {
+    "key": "one_per_day",
+    "title": "Count each place once a day",
+    "what": "Several events in one building on one day become one."
+   },
+   {
+    "key": "no_top_places",
+    "title": "Remove the busiest 1% of places",
+    "what": "Checks that a few places aren't carrying the result."
+   },
+   {
+    "key": "grid",
+    "title": "Redraw the places",
+    "what": "Uses a grid of roughly 100-meter squares in place of blocks and intersections."
+   },
+   {
+    "key": "first_year",
+    "title": "First half only",
+    "what": "The earlier half of each city's records."
+   },
+   {
+    "key": "second_year",
+    "title": "Second half only",
+    "what": "The later half."
+   }
+  ],
+  "rows": [
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "main",
+    "events": 12563,
+    "observed": 0.036,
+    "expected": 0.01685,
+    "ratio": 2.13631,
+    "ratio_low": 1.95352,
+    "ratio_high": 2.35425,
+    "p": 0.002
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "quarter",
+    "events": 12563,
+    "observed": 0.036,
+    "expected": 0.02477,
+    "ratio": 1.45336,
+    "ratio_low": 1.33658,
+    "ratio_high": 1.57465,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "skip_next_day",
+    "events": 12563,
+    "observed": 0.02756,
+    "expected": 0.01445,
+    "ratio": 1.90753,
+    "ratio_low": 1.69834,
+    "ratio_high": 2.12144,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "one_per_day",
+    "events": 12393,
+    "observed": 0.03543,
+    "expected": 0.01609,
+    "ratio": 2.20239,
+    "ratio_low": 1.999,
+    "ratio_high": 2.41085,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "no_top_places",
+    "events": 11942,
+    "observed": 0.029,
+    "expected": 0.01233,
+    "ratio": 2.35174,
+    "ratio_low": 2.10234,
+    "ratio_high": 2.62018,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "grid",
+    "events": 12519,
+    "observed": 0.03201,
+    "expected": 0.01371,
+    "ratio": 2.33536,
+    "ratio_low": 2.08846,
+    "ratio_high": 2.59467,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "first_year",
+    "events": 6802,
+    "observed": 0.03676,
+    "expected": 0.02015,
+    "ratio": 1.82473,
+    "ratio_low": 1.61058,
+    "ratio_high": 2.04312,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "burglary",
+    "key": "second_year",
+    "events": 5761,
+    "observed": 0.03527,
+    "expected": 0.01729,
+    "ratio": 2.03982,
+    "ratio_low": 1.76751,
+    "ratio_high": 2.32275,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "main",
+    "events": 21764,
+    "observed": 0.07365,
+    "expected": 0.0412,
+    "ratio": 1.78752,
+    "ratio_low": 1.5033,
+    "ratio_high": 2.23792,
+    "p": 0.002
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "quarter",
+    "events": 21764,
+    "observed": 0.07365,
+    "expected": 0.05561,
+    "ratio": 1.32453,
+    "ratio_low": 1.21308,
+    "ratio_high": 1.46104,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "skip_next_day",
+    "events": 21764,
+    "observed": 0.06064,
+    "expected": 0.03688,
+    "ratio": 1.64432,
+    "ratio_low": 1.38419,
+    "ratio_high": 2.03872,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "one_per_day",
+    "events": 21423,
+    "observed": 0.06974,
+    "expected": 0.03678,
+    "ratio": 1.89613,
+    "ratio_low": 1.60066,
+    "ratio_high": 2.28291,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "no_top_places",
+    "events": 19629,
+    "observed": 0.03456,
+    "expected": 0.01275,
+    "ratio": 2.71157,
+    "ratio_low": 2.49763,
+    "ratio_high": 2.91114,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "grid",
+    "events": 21764,
+    "observed": 0.07893,
+    "expected": 0.04667,
+    "ratio": 1.69147,
+    "ratio_low": 1.45033,
+    "ratio_high": 2.01155,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "first_year",
+    "events": 11349,
+    "observed": 0.06976,
+    "expected": 0.04066,
+    "ratio": 1.71565,
+    "ratio_low": 1.41375,
+    "ratio_high": 2.16283,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "burglary",
+    "key": "second_year",
+    "events": 10415,
+    "observed": 0.07823,
+    "expected": 0.05013,
+    "ratio": 1.5607,
+    "ratio_low": 1.35844,
+    "ratio_high": 1.85272,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "main",
+    "events": 8770,
+    "observed": 0.10103,
+    "expected": 0.04698,
+    "ratio": 2.15064,
+    "ratio_low": 1.93033,
+    "ratio_high": 2.39003,
+    "p": 0.002
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "quarter",
+    "events": 8770,
+    "observed": 0.10103,
+    "expected": 0.06791,
+    "ratio": 1.48781,
+    "ratio_low": 1.39532,
+    "ratio_high": 1.60252,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "skip_next_day",
+    "events": 8770,
+    "observed": 0.07164,
+    "expected": 0.04066,
+    "ratio": 1.76206,
+    "ratio_low": 1.572,
+    "ratio_high": 1.9791,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "one_per_day",
+    "events": 8426,
+    "observed": 0.098,
+    "expected": 0.04304,
+    "ratio": 2.27689,
+    "ratio_low": 2.06719,
+    "ratio_high": 2.50473,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "no_top_places",
+    "events": 8156,
+    "observed": 0.08469,
+    "expected": 0.03373,
+    "ratio": 2.51116,
+    "ratio_low": 2.31292,
+    "ratio_high": 2.70335,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "grid",
+    "events": 8770,
+    "observed": 0.10792,
+    "expected": 0.0556,
+    "ratio": 1.94102,
+    "ratio_low": 1.76925,
+    "ratio_high": 2.13213,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "first_year",
+    "events": 5124,
+    "observed": 0.10466,
+    "expected": 0.05796,
+    "ratio": 1.80558,
+    "ratio_low": 1.5731,
+    "ratio_high": 2.07124,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "burglary",
+    "key": "second_year",
+    "events": 3646,
+    "observed": 0.09593,
+    "expected": 0.04409,
+    "ratio": 2.17597,
+    "ratio_low": 1.93095,
+    "ratio_high": 2.47808,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "main",
+    "events": 51425,
+    "observed": 0.07406,
+    "expected": 0.05021,
+    "ratio": 1.47516,
+    "ratio_low": 1.3947,
+    "ratio_high": 1.55448,
+    "p": 0.002
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "quarter",
+    "events": 51425,
+    "observed": 0.07406,
+    "expected": 0.06115,
+    "ratio": 1.21124,
+    "ratio_low": 1.1686,
+    "ratio_high": 1.26016,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "skip_next_day",
+    "events": 51425,
+    "observed": 0.05633,
+    "expected": 0.04365,
+    "ratio": 1.2904,
+    "ratio_low": 1.23322,
+    "ratio_high": 1.35644,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "one_per_day",
+    "events": 50185,
+    "observed": 0.07119,
+    "expected": 0.04711,
+    "ratio": 1.51118,
+    "ratio_low": 1.43699,
+    "ratio_high": 1.58691,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "no_top_places",
+    "events": 47531,
+    "observed": 0.056,
+    "expected": 0.03357,
+    "ratio": 1.66807,
+    "ratio_low": 1.60219,
+    "ratio_high": 1.73573,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "grid",
+    "events": 51283,
+    "observed": 0.06754,
+    "expected": 0.04434,
+    "ratio": 1.52318,
+    "ratio_low": 1.42874,
+    "ratio_high": 1.62273,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "first_year",
+    "events": 26338,
+    "observed": 0.07521,
+    "expected": 0.05522,
+    "ratio": 1.36208,
+    "ratio_low": 1.2866,
+    "ratio_high": 1.44077,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vandalism",
+    "key": "second_year",
+    "events": 25087,
+    "observed": 0.07251,
+    "expected": 0.05012,
+    "ratio": 1.44675,
+    "ratio_low": 1.36939,
+    "ratio_high": 1.52926,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "main",
+    "events": 61766,
+    "observed": 0.06024,
+    "expected": 0.04096,
+    "ratio": 1.47068,
+    "ratio_low": 1.41615,
+    "ratio_high": 1.52576,
+    "p": 0.002
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "quarter",
+    "events": 61766,
+    "observed": 0.06024,
+    "expected": 0.04999,
+    "ratio": 1.20491,
+    "ratio_low": 1.17351,
+    "ratio_high": 1.23965,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "skip_next_day",
+    "events": 61766,
+    "observed": 0.04857,
+    "expected": 0.03558,
+    "ratio": 1.36512,
+    "ratio_low": 1.31409,
+    "ratio_high": 1.41689,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "one_per_day",
+    "events": 60885,
+    "observed": 0.05891,
+    "expected": 0.0391,
+    "ratio": 1.50677,
+    "ratio_low": 1.45669,
+    "ratio_high": 1.56127,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "no_top_places",
+    "events": 56461,
+    "observed": 0.04062,
+    "expected": 0.02425,
+    "ratio": 1.67504,
+    "ratio_low": 1.60739,
+    "ratio_high": 1.74537,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "grid",
+    "events": 61766,
+    "observed": 0.07346,
+    "expected": 0.05453,
+    "ratio": 1.34718,
+    "ratio_low": 1.3097,
+    "ratio_high": 1.39207,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "first_year",
+    "events": 32297,
+    "observed": 0.06449,
+    "expected": 0.04572,
+    "ratio": 1.41051,
+    "ratio_low": 1.35024,
+    "ratio_high": 1.47821,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vandalism",
+    "key": "second_year",
+    "events": 29469,
+    "observed": 0.05569,
+    "expected": 0.04192,
+    "ratio": 1.32851,
+    "ratio_low": 1.26552,
+    "ratio_high": 1.39432,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "main",
+    "events": 10289,
+    "observed": 0.08034,
+    "expected": 0.05495,
+    "ratio": 1.46212,
+    "ratio_low": 1.35667,
+    "ratio_high": 1.57795,
+    "p": 0.002
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "quarter",
+    "events": 10289,
+    "observed": 0.08034,
+    "expected": 0.06489,
+    "ratio": 1.23798,
+    "ratio_low": 1.16557,
+    "ratio_high": 1.31215,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "skip_next_day",
+    "events": 10289,
+    "observed": 0.06437,
+    "expected": 0.0475,
+    "ratio": 1.35507,
+    "ratio_low": 1.24584,
+    "ratio_high": 1.48098,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "one_per_day",
+    "events": 10109,
+    "observed": 0.07856,
+    "expected": 0.0526,
+    "ratio": 1.49369,
+    "ratio_low": 1.39101,
+    "ratio_high": 1.61184,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "no_top_places",
+    "events": 9458,
+    "observed": 0.06628,
+    "expected": 0.04122,
+    "ratio": 1.60781,
+    "ratio_low": 1.46966,
+    "ratio_high": 1.74857,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "grid",
+    "events": 10289,
+    "observed": 0.09327,
+    "expected": 0.06743,
+    "ratio": 1.38313,
+    "ratio_low": 1.2864,
+    "ratio_high": 1.49439,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "first_year",
+    "events": 5755,
+    "observed": 0.08333,
+    "expected": 0.0623,
+    "ratio": 1.33772,
+    "ratio_low": 1.23354,
+    "ratio_high": 1.44862,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vandalism",
+    "key": "second_year",
+    "events": 4534,
+    "observed": 0.07637,
+    "expected": 0.05152,
+    "ratio": 1.48224,
+    "ratio_low": 1.32386,
+    "ratio_high": 1.65179,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "main",
+    "events": 36264,
+    "observed": 0.04029,
+    "expected": 0.03041,
+    "ratio": 1.3249,
+    "ratio_low": 1.25751,
+    "ratio_high": 1.39339,
+    "p": 0.002
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "quarter",
+    "events": 36264,
+    "observed": 0.04029,
+    "expected": 0.03462,
+    "ratio": 1.16392,
+    "ratio_low": 1.11156,
+    "ratio_high": 1.21255,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "skip_next_day",
+    "events": 36264,
+    "observed": 0.03236,
+    "expected": 0.02624,
+    "ratio": 1.23311,
+    "ratio_low": 1.16361,
+    "ratio_high": 1.31032,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "one_per_day",
+    "events": 35998,
+    "observed": 0.04006,
+    "expected": 0.02975,
+    "ratio": 1.34665,
+    "ratio_low": 1.27719,
+    "ratio_high": 1.41428,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "no_top_places",
+    "events": 33977,
+    "observed": 0.02964,
+    "expected": 0.02172,
+    "ratio": 1.36458,
+    "ratio_low": 1.2822,
+    "ratio_high": 1.44439,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "grid",
+    "events": 36171,
+    "observed": 0.03604,
+    "expected": 0.02605,
+    "ratio": 1.38373,
+    "ratio_low": 1.30739,
+    "ratio_high": 1.45875,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "first_year",
+    "events": 18445,
+    "observed": 0.04155,
+    "expected": 0.03201,
+    "ratio": 1.29789,
+    "ratio_low": 1.21577,
+    "ratio_high": 1.38647,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "vehicle_theft",
+    "key": "second_year",
+    "events": 17819,
+    "observed": 0.03928,
+    "expected": 0.03152,
+    "ratio": 1.24616,
+    "ratio_low": 1.15801,
+    "ratio_high": 1.33344,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "main",
+    "events": 23277,
+    "observed": 0.01581,
+    "expected": 0.01033,
+    "ratio": 1.53097,
+    "ratio_low": 1.3724,
+    "ratio_high": 1.69447,
+    "p": 0.002
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "quarter",
+    "events": 23277,
+    "observed": 0.01581,
+    "expected": 0.01245,
+    "ratio": 1.26991,
+    "ratio_low": 1.15283,
+    "ratio_high": 1.39251,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "skip_next_day",
+    "events": 23277,
+    "observed": 0.01152,
+    "expected": 0.00889,
+    "ratio": 1.29629,
+    "ratio_low": 1.14253,
+    "ratio_high": 1.45389,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "one_per_day",
+    "events": 23220,
+    "observed": 0.01576,
+    "expected": 0.01013,
+    "ratio": 1.55676,
+    "ratio_low": 1.38709,
+    "ratio_high": 1.71361,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "no_top_places",
+    "events": 22390,
+    "observed": 0.01166,
+    "expected": 0.00724,
+    "ratio": 1.61207,
+    "ratio_low": 1.43163,
+    "ratio_high": 1.81133,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "grid",
+    "events": 23277,
+    "observed": 0.01993,
+    "expected": 0.01427,
+    "ratio": 1.39643,
+    "ratio_low": 1.27416,
+    "ratio_high": 1.5233,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "first_year",
+    "events": 11898,
+    "observed": 0.01613,
+    "expected": 0.01069,
+    "ratio": 1.50886,
+    "ratio_low": 1.30573,
+    "ratio_high": 1.71858,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "vehicle_theft",
+    "key": "second_year",
+    "events": 11379,
+    "observed": 0.01547,
+    "expected": 0.01103,
+    "ratio": 1.40284,
+    "ratio_low": 1.20896,
+    "ratio_high": 1.64047,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "main",
+    "events": 8550,
+    "observed": 0.05684,
+    "expected": 0.04828,
+    "ratio": 1.17725,
+    "ratio_low": 1.09304,
+    "ratio_high": 1.28981,
+    "p": 0.002
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "quarter",
+    "events": 8550,
+    "observed": 0.05684,
+    "expected": 0.05046,
+    "ratio": 1.12645,
+    "ratio_low": 1.05424,
+    "ratio_high": 1.22474,
+    "p": 0.01
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "skip_next_day",
+    "events": 8550,
+    "observed": 0.04695,
+    "expected": 0.04209,
+    "ratio": 1.11545,
+    "ratio_low": 1.02869,
+    "ratio_high": 1.20828,
+    "p": 0.01
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "one_per_day",
+    "events": 8445,
+    "observed": 0.0554,
+    "expected": 0.04497,
+    "ratio": 1.23211,
+    "ratio_low": 1.14437,
+    "ratio_high": 1.33573,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "no_top_places",
+    "events": 7804,
+    "observed": 0.03585,
+    "expected": 0.02747,
+    "ratio": 1.30495,
+    "ratio_low": 1.16395,
+    "ratio_high": 1.46016,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "grid",
+    "events": 8550,
+    "observed": 0.06425,
+    "expected": 0.0557,
+    "ratio": 1.15344,
+    "ratio_low": 1.08195,
+    "ratio_high": 1.24751,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "first_year",
+    "events": 5268,
+    "observed": 0.0644,
+    "expected": 0.05598,
+    "ratio": 1.15055,
+    "ratio_low": 1.04905,
+    "ratio_high": 1.27717,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "vehicle_theft",
+    "key": "second_year",
+    "events": 3282,
+    "observed": 0.04551,
+    "expected": 0.03663,
+    "ratio": 1.24238,
+    "ratio_low": 1.07456,
+    "ratio_high": 1.45704,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "main",
+    "events": 12431,
+    "observed": 0.04182,
+    "expected": 0.03221,
+    "ratio": 1.29824,
+    "ratio_low": 1.18562,
+    "ratio_high": 1.42256,
+    "p": 0.002
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "quarter",
+    "events": 12431,
+    "observed": 0.04182,
+    "expected": 0.0369,
+    "ratio": 1.13354,
+    "ratio_low": 1.04728,
+    "ratio_high": 1.23012,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "skip_next_day",
+    "events": 12431,
+    "observed": 0.03509,
+    "expected": 0.02799,
+    "ratio": 1.25367,
+    "ratio_low": 1.13627,
+    "ratio_high": 1.37556,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "one_per_day",
+    "events": 12336,
+    "observed": 0.04076,
+    "expected": 0.03134,
+    "ratio": 1.3004,
+    "ratio_low": 1.18829,
+    "ratio_high": 1.42359,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "no_top_places",
+    "events": 11365,
+    "observed": 0.0274,
+    "expected": 0.01847,
+    "ratio": 1.48307,
+    "ratio_low": 1.30622,
+    "ratio_high": 1.66698,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "grid",
+    "events": 12397,
+    "observed": 0.03771,
+    "expected": 0.02812,
+    "ratio": 1.34118,
+    "ratio_low": 1.21816,
+    "ratio_high": 1.47745,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "first_year",
+    "events": 7486,
+    "observed": 0.04811,
+    "expected": 0.03936,
+    "ratio": 1.22222,
+    "ratio_low": 1.1,
+    "ratio_high": 1.36046,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "robbery",
+    "key": "second_year",
+    "events": 4945,
+    "observed": 0.03277,
+    "expected": 0.02455,
+    "ratio": 1.33467,
+    "ratio_low": 1.13727,
+    "ratio_high": 1.54602,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "main",
+    "events": 26089,
+    "observed": 0.03045,
+    "expected": 0.02402,
+    "ratio": 1.26768,
+    "ratio_low": 1.18415,
+    "ratio_high": 1.3505,
+    "p": 0.002
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "quarter",
+    "events": 26089,
+    "observed": 0.03045,
+    "expected": 0.02778,
+    "ratio": 1.09592,
+    "ratio_low": 1.03318,
+    "ratio_high": 1.15717,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "skip_next_day",
+    "events": 26089,
+    "observed": 0.02588,
+    "expected": 0.02065,
+    "ratio": 1.25315,
+    "ratio_low": 1.16363,
+    "ratio_high": 1.34077,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "one_per_day",
+    "events": 26007,
+    "observed": 0.03015,
+    "expected": 0.02362,
+    "ratio": 1.27659,
+    "ratio_low": 1.19765,
+    "ratio_high": 1.36291,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "no_top_places",
+    "events": 24425,
+    "observed": 0.02099,
+    "expected": 0.01606,
+    "ratio": 1.30745,
+    "ratio_low": 1.19046,
+    "ratio_high": 1.42327,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "grid",
+    "events": 26089,
+    "observed": 0.04395,
+    "expected": 0.03611,
+    "ratio": 1.21695,
+    "ratio_low": 1.15384,
+    "ratio_high": 1.28555,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "first_year",
+    "events": 13356,
+    "observed": 0.03268,
+    "expected": 0.0251,
+    "ratio": 1.30233,
+    "ratio_low": 1.18226,
+    "ratio_high": 1.41669,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "robbery",
+    "key": "second_year",
+    "events": 12733,
+    "observed": 0.02818,
+    "expected": 0.02501,
+    "ratio": 1.12659,
+    "ratio_low": 1.02247,
+    "ratio_high": 1.23284,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "main",
+    "events": 3407,
+    "observed": 0.07865,
+    "expected": 0.06182,
+    "ratio": 1.27236,
+    "ratio_low": 1.1356,
+    "ratio_high": 1.42426,
+    "p": 0.002
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "quarter",
+    "events": 3407,
+    "observed": 0.07865,
+    "expected": 0.07075,
+    "ratio": 1.11162,
+    "ratio_low": 0.99803,
+    "ratio_high": 1.23961,
+    "p": 0.025
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "skip_next_day",
+    "events": 3407,
+    "observed": 0.06535,
+    "expected": 0.0536,
+    "ratio": 1.21907,
+    "ratio_low": 1.07588,
+    "ratio_high": 1.37347,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "one_per_day",
+    "events": 3318,
+    "observed": 0.07744,
+    "expected": 0.05799,
+    "ratio": 1.33547,
+    "ratio_low": 1.18993,
+    "ratio_high": 1.48058,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "no_top_places",
+    "events": 3060,
+    "observed": 0.05466,
+    "expected": 0.04112,
+    "ratio": 1.32923,
+    "ratio_low": 1.15454,
+    "ratio_high": 1.51586,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "grid",
+    "events": 3407,
+    "observed": 0.08545,
+    "expected": 0.07056,
+    "ratio": 1.21104,
+    "ratio_low": 1.07087,
+    "ratio_high": 1.35443,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "first_year",
+    "events": 1893,
+    "observed": 0.08593,
+    "expected": 0.06915,
+    "ratio": 1.24263,
+    "ratio_low": 1.05599,
+    "ratio_high": 1.42731,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "robbery",
+    "key": "second_year",
+    "events": 1514,
+    "observed": 0.07052,
+    "expected": 0.0584,
+    "ratio": 1.20752,
+    "ratio_low": 1.01959,
+    "ratio_high": 1.4114,
+    "p": 0.01
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "main",
+    "events": 127883,
+    "observed": 0.15471,
+    "expected": 0.1439,
+    "ratio": 1.07516,
+    "ratio_low": 1.0624,
+    "ratio_high": 1.08877,
+    "p": 0.002
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "quarter",
+    "events": 127883,
+    "observed": 0.15471,
+    "expected": 0.15221,
+    "ratio": 1.01645,
+    "ratio_low": 1.00585,
+    "ratio_high": 1.02717,
+    "p": 0.01
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "skip_next_day",
+    "events": 127883,
+    "observed": 0.13245,
+    "expected": 0.12643,
+    "ratio": 1.04767,
+    "ratio_low": 1.03376,
+    "ratio_high": 1.06242,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "one_per_day",
+    "events": 123987,
+    "observed": 0.15169,
+    "expected": 0.13615,
+    "ratio": 1.11411,
+    "ratio_low": 1.1015,
+    "ratio_high": 1.12734,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "no_top_places",
+    "events": 114797,
+    "observed": 0.11638,
+    "expected": 0.10477,
+    "ratio": 1.11079,
+    "ratio_low": 1.09369,
+    "ratio_high": 1.12769,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "grid",
+    "events": 127511,
+    "observed": 0.13575,
+    "expected": 0.12426,
+    "ratio": 1.09245,
+    "ratio_low": 1.07842,
+    "ratio_high": 1.10719,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "first_year",
+    "events": 65274,
+    "observed": 0.15476,
+    "expected": 0.14637,
+    "ratio": 1.05728,
+    "ratio_low": 1.04027,
+    "ratio_high": 1.07318,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "assault",
+    "key": "second_year",
+    "events": 62609,
+    "observed": 0.15444,
+    "expected": 0.14612,
+    "ratio": 1.057,
+    "ratio_low": 1.03922,
+    "ratio_high": 1.07403,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "main",
+    "events": 141463,
+    "observed": 0.12081,
+    "expected": 0.10874,
+    "ratio": 1.11097,
+    "ratio_low": 1.09534,
+    "ratio_high": 1.12828,
+    "p": 0.002
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "quarter",
+    "events": 141463,
+    "observed": 0.12081,
+    "expected": 0.11864,
+    "ratio": 1.01832,
+    "ratio_low": 1.00637,
+    "ratio_high": 1.02976,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "skip_next_day",
+    "events": 141463,
+    "observed": 0.1037,
+    "expected": 0.09541,
+    "ratio": 1.08687,
+    "ratio_low": 1.06978,
+    "ratio_high": 1.10624,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "one_per_day",
+    "events": 137683,
+    "observed": 0.11823,
+    "expected": 0.10232,
+    "ratio": 1.15549,
+    "ratio_low": 1.13937,
+    "ratio_high": 1.17161,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "no_top_places",
+    "events": 124534,
+    "observed": 0.08015,
+    "expected": 0.06841,
+    "ratio": 1.17165,
+    "ratio_low": 1.15007,
+    "ratio_high": 1.19281,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "grid",
+    "events": 141463,
+    "observed": 0.15354,
+    "expected": 0.14491,
+    "ratio": 1.05957,
+    "ratio_low": 1.04827,
+    "ratio_high": 1.0718,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "first_year",
+    "events": 71170,
+    "observed": 0.12134,
+    "expected": 0.10926,
+    "ratio": 1.11058,
+    "ratio_low": 1.0904,
+    "ratio_high": 1.13231,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "assault",
+    "key": "second_year",
+    "events": 70293,
+    "observed": 0.12025,
+    "expected": 0.11482,
+    "ratio": 1.04724,
+    "ratio_low": 1.02957,
+    "ratio_high": 1.06556,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "main",
+    "events": 11557,
+    "observed": 0.15537,
+    "expected": 0.14238,
+    "ratio": 1.09126,
+    "ratio_low": 1.05064,
+    "ratio_high": 1.13838,
+    "p": 0.002
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "quarter",
+    "events": 11557,
+    "observed": 0.15537,
+    "expected": 0.15072,
+    "ratio": 1.0309,
+    "ratio_low": 0.99102,
+    "ratio_high": 1.06733,
+    "p": 0.045
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "skip_next_day",
+    "events": 11557,
+    "observed": 0.13395,
+    "expected": 0.12522,
+    "ratio": 1.06974,
+    "ratio_low": 1.02765,
+    "ratio_high": 1.11746,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "one_per_day",
+    "events": 11212,
+    "observed": 0.15303,
+    "expected": 0.13269,
+    "ratio": 1.15329,
+    "ratio_low": 1.11117,
+    "ratio_high": 1.19948,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "no_top_places",
+    "events": 10155,
+    "observed": 0.11029,
+    "expected": 0.09543,
+    "ratio": 1.15575,
+    "ratio_low": 1.09443,
+    "ratio_high": 1.22413,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "grid",
+    "events": 11557,
+    "observed": 0.17977,
+    "expected": 0.16502,
+    "ratio": 1.08938,
+    "ratio_low": 1.05136,
+    "ratio_high": 1.13197,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "first_year",
+    "events": 6001,
+    "observed": 0.15638,
+    "expected": 0.14337,
+    "ratio": 1.09078,
+    "ratio_low": 1.03526,
+    "ratio_high": 1.1535,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "assault",
+    "key": "second_year",
+    "events": 5556,
+    "observed": 0.15434,
+    "expected": 0.14476,
+    "ratio": 1.06616,
+    "ratio_low": 1.00058,
+    "ratio_high": 1.13214,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "main",
+    "events": 117747,
+    "observed": 0.26238,
+    "expected": 0.24354,
+    "ratio": 1.07736,
+    "ratio_low": 1.0646,
+    "ratio_high": 1.09358,
+    "p": 0.002
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "quarter",
+    "events": 117747,
+    "observed": 0.26238,
+    "expected": 0.25567,
+    "ratio": 1.02624,
+    "ratio_low": 1.01956,
+    "ratio_high": 1.03441,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "skip_next_day",
+    "events": 117747,
+    "observed": 0.23824,
+    "expected": 0.22522,
+    "ratio": 1.05778,
+    "ratio_low": 1.04518,
+    "ratio_high": 1.07263,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "one_per_day",
+    "events": 111050,
+    "observed": 0.23529,
+    "expected": 0.20793,
+    "ratio": 1.13157,
+    "ratio_low": 1.11757,
+    "ratio_high": 1.14796,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "no_top_places",
+    "events": 88647,
+    "observed": 0.10047,
+    "expected": 0.08078,
+    "ratio": 1.24372,
+    "ratio_low": 1.21684,
+    "ratio_high": 1.26892,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "grid",
+    "events": 117364,
+    "observed": 0.25198,
+    "expected": 0.23317,
+    "ratio": 1.08071,
+    "ratio_low": 1.06719,
+    "ratio_high": 1.09599,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "first_year",
+    "events": 59866,
+    "observed": 0.27128,
+    "expected": 0.25415,
+    "ratio": 1.06738,
+    "ratio_low": 1.05436,
+    "ratio_high": 1.08245,
+    "p": 0.005
+   },
+   {
+    "city": "chicago",
+    "kind": "theft",
+    "key": "second_year",
+    "events": 57881,
+    "observed": 0.25313,
+    "expected": 0.23962,
+    "ratio": 1.0564,
+    "ratio_low": 1.04229,
+    "ratio_high": 1.07229,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "main",
+    "events": 259056,
+    "observed": 0.35248,
+    "expected": 0.3313,
+    "ratio": 1.06393,
+    "ratio_low": 1.05498,
+    "ratio_high": 1.07435,
+    "p": 0.002
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "quarter",
+    "events": 259056,
+    "observed": 0.35248,
+    "expected": 0.34665,
+    "ratio": 1.0168,
+    "ratio_low": 1.01317,
+    "ratio_high": 1.02101,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "skip_next_day",
+    "events": 259056,
+    "observed": 0.33278,
+    "expected": 0.31395,
+    "ratio": 1.05998,
+    "ratio_low": 1.05108,
+    "ratio_high": 1.07066,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "one_per_day",
+    "events": 232618,
+    "observed": 0.29283,
+    "expected": 0.26012,
+    "ratio": 1.12576,
+    "ratio_low": 1.11389,
+    "ratio_high": 1.13859,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "no_top_places",
+    "events": 175201,
+    "observed": 0.1084,
+    "expected": 0.08732,
+    "ratio": 1.24134,
+    "ratio_low": 1.22366,
+    "ratio_high": 1.25929,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "grid",
+    "events": 259056,
+    "observed": 0.38505,
+    "expected": 0.3702,
+    "ratio": 1.04012,
+    "ratio_low": 1.03448,
+    "ratio_high": 1.0477,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "first_year",
+    "events": 133294,
+    "observed": 0.3723,
+    "expected": 0.35499,
+    "ratio": 1.04876,
+    "ratio_low": 1.04103,
+    "ratio_high": 1.05746,
+    "p": 0.005
+   },
+   {
+    "city": "nyc",
+    "kind": "theft",
+    "key": "second_year",
+    "events": 125762,
+    "observed": 0.33177,
+    "expected": 0.3204,
+    "ratio": 1.03549,
+    "ratio_low": 1.02875,
+    "ratio_high": 1.04306,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "main",
+    "events": 35370,
+    "observed": 0.27051,
+    "expected": 0.25204,
+    "ratio": 1.0733,
+    "ratio_low": 1.02903,
+    "ratio_high": 1.1337,
+    "p": 0.002
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "quarter",
+    "events": 35370,
+    "observed": 0.27051,
+    "expected": 0.27111,
+    "ratio": 0.99779,
+    "ratio_low": 0.96526,
+    "ratio_high": 1.03047,
+    "p": 0.685
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "skip_next_day",
+    "events": 35370,
+    "observed": 0.24183,
+    "expected": 0.23159,
+    "ratio": 1.04421,
+    "ratio_low": 0.99911,
+    "ratio_high": 1.10764,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "one_per_day",
+    "events": 32325,
+    "observed": 0.23344,
+    "expected": 0.19854,
+    "ratio": 1.17575,
+    "ratio_low": 1.13918,
+    "ratio_high": 1.21531,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "no_top_places",
+    "events": 28100,
+    "observed": 0.14836,
+    "expected": 0.12276,
+    "ratio": 1.2086,
+    "ratio_low": 1.16753,
+    "ratio_high": 1.2468,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "grid",
+    "events": 35370,
+    "observed": 0.29443,
+    "expected": 0.27715,
+    "ratio": 1.06232,
+    "ratio_low": 1.02293,
+    "ratio_high": 1.11279,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "first_year",
+    "events": 19753,
+    "observed": 0.26216,
+    "expected": 0.24986,
+    "ratio": 1.0492,
+    "ratio_low": 1.00139,
+    "ratio_high": 1.09968,
+    "p": 0.005
+   },
+   {
+    "city": "sf",
+    "kind": "theft",
+    "key": "second_year",
+    "events": 15617,
+    "observed": 0.28095,
+    "expected": 0.27055,
+    "ratio": 1.03847,
+    "ratio_low": 0.99649,
+    "ratio_high": 1.09179,
+    "p": 0.005
+   }
+  ]
+ },
+ "burglary_by_volume": {
+  "chicago": [
+   {
+    "label": "2 or 3 events",
+    "events": 4712,
+    "repeats": 176,
+    "expected": 62.41206,
+    "ratio": 2.81997
+   },
+   {
+    "label": "4 to 9 events",
+    "events": 2439,
+    "repeats": 195,
+    "expected": 100.04523,
+    "ratio": 1.94912
+   },
+   {
+    "label": "10 or more",
+    "events": 374,
+    "repeats": 77,
+    "expected": 46.66834,
+    "ratio": 1.64994
+   }
+  ],
+  "nyc": [
+   {
+    "label": "2 or 3 events",
+    "events": 7224,
+    "repeats": 319,
+    "expected": 109.28643,
+    "ratio": 2.91894
+   },
+   {
+    "label": "4 to 9 events",
+    "events": 3260,
+    "repeats": 402,
+    "expected": 153.72864,
+    "ratio": 2.615
+   },
+   {
+    "label": "10 or more",
+    "events": 1929,
+    "repeats": 869,
+    "expected": 628.24623,
+    "ratio": 1.38322
+   }
+  ],
+  "sf": [
+   {
+    "label": "2 or 3 events",
+    "events": 2595,
+    "repeats": 173,
+    "expected": 37.96482,
+    "ratio": 4.55685
+   },
+   {
+    "label": "4 to 9 events",
+    "events": 3354,
+    "repeats": 376,
+    "expected": 155.75879,
+    "ratio": 2.41399
+   },
+   {
+    "label": "10 or more",
+    "events": 1373,
+    "repeats": 331,
+    "expected": 215.45729,
+    "ratio": 1.53627
+   }
+  ]
+ },
+ "homes": [
+  {
+   "city": "chicago",
+   "setting": "home",
+   "events": 8211,
+   "observed": 0.02521,
+   "expected": 0.01171,
+   "ratio": 2.153,
+   "ratio_low": 1.8576,
+   "ratio_high": 2.514
+  },
+  {
+   "city": "chicago",
+   "setting": "other",
+   "events": 4352,
+   "observed": 0.04547,
+   "expected": 0.01949,
+   "ratio": 2.33278,
+   "ratio_low": 2.00497,
+   "ratio_high": 2.67857
+  },
+  {
+   "city": "nyc",
+   "setting": "home",
+   "events": 11462,
+   "observed": 0.03491,
+   "expected": 0.01283,
+   "ratio": 2.72152,
+   "ratio_low": 2.4575,
+   "ratio_high": 2.9925
+  },
+  {
+   "city": "nyc",
+   "setting": "other",
+   "events": 10302,
+   "observed": 0.1106,
+   "expected": 0.06648,
+   "ratio": 1.66363,
+   "ratio_low": 1.36956,
+   "ratio_high": 2.19682
+  },
+  {
+   "city": "sf",
+   "setting": "home",
+   "events": 4564,
+   "observed": 0.05376,
+   "expected": 0.02023,
+   "ratio": 2.65785,
+   "ratio_low": 2.30819,
+   "ratio_high": 3.02496
+  },
+  {
+   "city": "sf",
+   "setting": "other",
+   "events": 4206,
+   "observed": 0.10819,
+   "expected": 0.05395,
+   "ratio": 2.00558,
+   "ratio_low": 1.69843,
+   "ratio_high": 2.40512
+  }
+ ],
+ "alarms": [
+  {
+   "kind": "burglary",
+   "observed": 775,
+   "expected": 322.11558,
+   "share": 0.41563,
+   "cities": {
+    "chicago": 0.21596,
+    "nyc": 0.51702,
+    "sf": 0.29876
+   }
+  },
+  {
+   "kind": "vandalism",
+   "observed": 2074,
+   "expected": 1054.43719,
+   "share": 0.50841,
+   "cities": {
+    "chicago": 0.46743,
+    "nyc": 0.55184,
+    "sf": 0.52779
+   }
+  },
+  {
+   "kind": "vehicle_theft",
+   "observed": 378,
+   "expected": 245.83417,
+   "share": 0.65035,
+   "cities": {
+    "chicago": 0.59299,
+    "nyc": 0.48269,
+    "sf": 0.84452
+   }
+  },
+  {
+   "kind": "robbery",
+   "observed": 318,
+   "expected": 195.17085,
+   "share": 0.61374,
+   "cities": {
+    "chicago": 0.58836,
+    "nyc": 0.59986,
+    "sf": 0.68768
+   }
+  },
+  {
+   "kind": "assault",
+   "observed": 12373,
+   "expected": 10231.70352,
+   "share": 0.82694,
+   "cities": {
+    "chicago": 0.84575,
+    "nyc": 0.80197,
+    "sf": 0.8492
+   }
+  },
+  {
+   "kind": "theft",
+   "observed": 44842,
+   "expected": 41567.25628,
+   "share": 0.92697,
+   "cities": {
+    "chicago": 0.91439,
+    "nyc": 0.93616,
+    "sf": 0.88271
+   }
+  }
+ ],
+ "neighborhoods": {
+  "points": [
+   {
+    "city": "chicago",
+    "events": 1467,
+    "ratio": 1.64864
+   },
+   {
+    "city": "chicago",
+    "events": 1027,
+    "ratio": 1.13576
+   },
+   {
+    "city": "chicago",
+    "events": 1277,
+    "ratio": 2.01733
+   },
+   {
+    "city": "chicago",
+    "events": 1089,
+    "ratio": 1.81404
+   },
+   {
+    "city": "chicago",
+    "events": 1817,
+    "ratio": 1.70134
+   },
+   {
+    "city": "chicago",
+    "events": 1577,
+    "ratio": 1.30284
+   },
+   {
+    "city": "chicago",
+    "events": 594,
+    "ratio": 1.68823
+   },
+   {
+    "city": "chicago",
+    "events": 962,
+    "ratio": 2.36424
+   },
+   {
+    "city": "chicago",
+    "events": 2285,
+    "ratio": 1.48507
+   },
+   {
+    "city": "chicago",
+    "events": 2738,
+    "ratio": 1.76469
+   },
+   {
+    "city": "chicago",
+    "events": 4189,
+    "ratio": 1.66702
+   },
+   {
+    "city": "chicago",
+    "events": 5569,
+    "ratio": 1.43362
+   },
+   {
+    "city": "chicago",
+    "events": 1602,
+    "ratio": 1.22031
+   },
+   {
+    "city": "chicago",
+    "events": 1753,
+    "ratio": 1.31528
+   },
+   {
+    "city": "chicago",
+    "events": 4987,
+    "ratio": 1.4166
+   },
+   {
+    "city": "chicago",
+    "events": 2599,
+    "ratio": 1.55298
+   },
+   {
+    "city": "chicago",
+    "events": 1537,
+    "ratio": 1.73429
+   },
+   {
+    "city": "chicago",
+    "events": 1546,
+    "ratio": 1.87711
+   },
+   {
+    "city": "chicago",
+    "events": 1296,
+    "ratio": 1.59423
+   },
+   {
+    "city": "chicago",
+    "events": 2602,
+    "ratio": 1.3637
+   },
+   {
+    "city": "chicago",
+    "events": 1085,
+    "ratio": 1.25483
+   },
+   {
+    "city": "chicago",
+    "events": 635,
+    "ratio": 1.50504
+   },
+   {
+    "city": "chicago",
+    "events": 1554,
+    "ratio": 1.38604
+   },
+   {
+    "city": "chicago",
+    "events": 536,
+    "ratio": 1.01892
+   },
+   {
+    "city": "chicago",
+    "events": 403,
+    "ratio": 1.09341
+   },
+   {
+    "city": "chicago",
+    "events": 2111,
+    "ratio": 1.27031
+   },
+   {
+    "city": "chicago",
+    "events": 1226,
+    "ratio": 1.10539
+   },
+   {
+    "city": "chicago",
+    "events": 763,
+    "ratio": 2.85568
+   },
+   {
+    "city": "chicago",
+    "events": 1258,
+    "ratio": 1.33826
+   },
+   {
+    "city": "chicago",
+    "events": 1158,
+    "ratio": 1.44894
+   },
+   {
+    "city": "chicago",
+    "events": 1766,
+    "ratio": 1.33068
+   },
+   {
+    "city": "chicago",
+    "events": 4507,
+    "ratio": 1.33549
+   },
+   {
+    "city": "chicago",
+    "events": 2858,
+    "ratio": 1.17922
+   },
+   {
+    "city": "chicago",
+    "events": 630,
+    "ratio": 1.71216
+   },
+   {
+    "city": "chicago",
+    "events": 2279,
+    "ratio": 1.63298
+   },
+   {
+    "city": "chicago",
+    "events": 874,
+    "ratio": 1.47626
+   },
+   {
+    "city": "chicago",
+    "events": 2840,
+    "ratio": 1.45263
+   },
+   {
+    "city": "chicago",
+    "events": 664,
+    "ratio": 3.13956
+   },
+   {
+    "city": "chicago",
+    "events": 496,
+    "ratio": 1.62449
+   },
+   {
+    "city": "chicago",
+    "events": 1062,
+    "ratio": 1.09793
+   },
+   {
+    "city": "chicago",
+    "events": 903,
+    "ratio": 1.64378
+   },
+   {
+    "city": "chicago",
+    "events": 1972,
+    "ratio": 1.95195
+   },
+   {
+    "city": "chicago",
+    "events": 562,
+    "ratio": 1.1389
+   },
+   {
+    "city": "chicago",
+    "events": 457,
+    "ratio": 2.20133
+   },
+   {
+    "city": "chicago",
+    "events": 1149,
+    "ratio": 1.13463
+   },
+   {
+    "city": "chicago",
+    "events": 477,
+    "ratio": 2.13214
+   },
+   {
+    "city": "chicago",
+    "events": 1012,
+    "ratio": 1.88864
+   },
+   {
+    "city": "chicago",
+    "events": 2316,
+    "ratio": 1.66145
+   },
+   {
+    "city": "chicago",
+    "events": 835,
+    "ratio": 1.58755
+   },
+   {
+    "city": "chicago",
+    "events": 1756,
+    "ratio": 1.87261
+   },
+   {
+    "city": "chicago",
+    "events": 554,
+    "ratio": 1.59679
+   },
+   {
+    "city": "chicago",
+    "events": 1023,
+    "ratio": 1.66946
+   },
+   {
+    "city": "chicago",
+    "events": 959,
+    "ratio": 1.68192
+   },
+   {
+    "city": "chicago",
+    "events": 2238,
+    "ratio": 1.40164
+   },
+   {
+    "city": "chicago",
+    "events": 2156,
+    "ratio": 1.58558
+   },
+   {
+    "city": "chicago",
+    "events": 2314,
+    "ratio": 1.72702
+   },
+   {
+    "city": "chicago",
+    "events": 3133,
+    "ratio": 1.23001
+   },
+   {
+    "city": "chicago",
+    "events": 1747,
+    "ratio": 2.18547
+   },
+   {
+    "city": "chicago",
+    "events": 1171,
+    "ratio": 1.61731
+   },
+   {
+    "city": "chicago",
+    "events": 3430,
+    "ratio": 1.48467
+   },
+   {
+    "city": "chicago",
+    "events": 1519,
+    "ratio": 1.30122
+   },
+   {
+    "city": "chicago",
+    "events": 875,
+    "ratio": 1.4363
+   },
+   {
+    "city": "chicago",
+    "events": 417,
+    "ratio": 1.3368
+   },
+   {
+    "city": "chicago",
+    "events": 1180,
+    "ratio": 1.71936
+   },
+   {
+    "city": "chicago",
+    "events": 3054,
+    "ratio": 1.46235
+   },
+   {
+    "city": "nyc",
+    "events": 936,
+    "ratio": 1.49101
+   },
+   {
+    "city": "nyc",
+    "events": 1173,
+    "ratio": 2.24274
+   },
+   {
+    "city": "nyc",
+    "events": 1263,
+    "ratio": 1.59294
+   },
+   {
+    "city": "nyc",
+    "events": 769,
+    "ratio": 1.22378
+   },
+   {
+    "city": "nyc",
+    "events": 1382,
+    "ratio": 1.81417
+   },
+   {
+    "city": "nyc",
+    "events": 1412,
+    "ratio": 1.31788
+   },
+   {
+    "city": "nyc",
+    "events": 1095,
+    "ratio": 1.48013
+   },
+   {
+    "city": "nyc",
+    "events": 1009,
+    "ratio": 2.20633
+   },
+   {
+    "city": "nyc",
+    "events": 710,
+    "ratio": 1.52529
+   },
+   {
+    "city": "nyc",
+    "events": 981,
+    "ratio": 1.65221
+   },
+   {
+    "city": "nyc",
+    "events": 1223,
+    "ratio": 1.26154
+   },
+   {
+    "city": "nyc",
+    "events": 450,
+    "ratio": 2.03393
+   },
+   {
+    "city": "nyc",
+    "events": 944,
+    "ratio": 1.84929
+   },
+   {
+    "city": "nyc",
+    "events": 885,
+    "ratio": 2.08971
+   },
+   {
+    "city": "nyc",
+    "events": 483,
+    "ratio": 1.48569
+   },
+   {
+    "city": "nyc",
+    "events": 666,
+    "ratio": 1.32327
+   },
+   {
+    "city": "nyc",
+    "events": 1421,
+    "ratio": 1.29221
+   },
+   {
+    "city": "nyc",
+    "events": 532,
+    "ratio": 2.1854
+   },
+   {
+    "city": "nyc",
+    "events": 644,
+    "ratio": 1.81827
+   },
+   {
+    "city": "nyc",
+    "events": 354,
+    "ratio": 1.35626
+   },
+   {
+    "city": "nyc",
+    "events": 800,
+    "ratio": 1.6634
+   },
+   {
+    "city": "nyc",
+    "events": 730,
+    "ratio": 1.51437
+   },
+   {
+    "city": "nyc",
+    "events": 697,
+    "ratio": 1.43855
+   },
+   {
+    "city": "nyc",
+    "events": 953,
+    "ratio": 1.75897
+   },
+   {
+    "city": "nyc",
+    "events": 1440,
+    "ratio": 1.40108
+   },
+   {
+    "city": "nyc",
+    "events": 748,
+    "ratio": 1.64418
+   },
+   {
+    "city": "nyc",
+    "events": 392,
+    "ratio": 1.32785
+   },
+   {
+    "city": "nyc",
+    "events": 647,
+    "ratio": 1.3618
+   },
+   {
+    "city": "nyc",
+    "events": 931,
+    "ratio": 1.45819
+   },
+   {
+    "city": "nyc",
+    "events": 2050,
+    "ratio": 1.40718
+   },
+   {
+    "city": "nyc",
+    "events": 1576,
+    "ratio": 1.15072
+   },
+   {
+    "city": "nyc",
+    "events": 741,
+    "ratio": 1.52633
+   },
+   {
+    "city": "nyc",
+    "events": 1032,
+    "ratio": 1.26409
+   },
+   {
+    "city": "nyc",
+    "events": 961,
+    "ratio": 1.80145
+   },
+   {
+    "city": "nyc",
+    "events": 617,
+    "ratio": 1.25051
+   },
+   {
+    "city": "nyc",
+    "events": 972,
+    "ratio": 1.03535
+   },
+   {
+    "city": "nyc",
+    "events": 1611,
+    "ratio": 1.17451
+   },
+   {
+    "city": "nyc",
+    "events": 702,
+    "ratio": 1.61381
+   },
+   {
+    "city": "nyc",
+    "events": 1068,
+    "ratio": 1.4277
+   },
+   {
+    "city": "nyc",
+    "events": 1167,
+    "ratio": 1.64877
+   },
+   {
+    "city": "nyc",
+    "events": 1003,
+    "ratio": 1.57391
+   },
+   {
+    "city": "nyc",
+    "events": 679,
+    "ratio": 1.0908
+   },
+   {
+    "city": "nyc",
+    "events": 646,
+    "ratio": 1.22742
+   },
+   {
+    "city": "nyc",
+    "events": 1073,
+    "ratio": 1.51036
+   },
+   {
+    "city": "nyc",
+    "events": 1111,
+    "ratio": 1.47838
+   },
+   {
+    "city": "nyc",
+    "events": 1021,
+    "ratio": 1.20442
+   },
+   {
+    "city": "nyc",
+    "events": 1085,
+    "ratio": 1.10032
+   },
+   {
+    "city": "nyc",
+    "events": 799,
+    "ratio": 1.40286
+   },
+   {
+    "city": "nyc",
+    "events": 554,
+    "ratio": 1.8328
+   },
+   {
+    "city": "nyc",
+    "events": 499,
+    "ratio": 1.21654
+   },
+   {
+    "city": "nyc",
+    "events": 1550,
+    "ratio": 1.31145
+   },
+   {
+    "city": "nyc",
+    "events": 691,
+    "ratio": 1.69078
+   },
+   {
+    "city": "nyc",
+    "events": 766,
+    "ratio": 1.02678
+   },
+   {
+    "city": "nyc",
+    "events": 374,
+    "ratio": 1.99083
+   },
+   {
+    "city": "nyc",
+    "events": 818,
+    "ratio": 2.04891
+   },
+   {
+    "city": "nyc",
+    "events": 506,
+    "ratio": 1.47764
+   },
+   {
+    "city": "nyc",
+    "events": 678,
+    "ratio": 1.77199
+   },
+   {
+    "city": "nyc",
+    "events": 913,
+    "ratio": 1.53175
+   },
+   {
+    "city": "nyc",
+    "events": 1652,
+    "ratio": 1.31717
+   },
+   {
+    "city": "nyc",
+    "events": 1429,
+    "ratio": 1.60786
+   },
+   {
+    "city": "nyc",
+    "events": 1119,
+    "ratio": 1.70085
+   },
+   {
+    "city": "nyc",
+    "events": 98,
+    "ratio": 1.83007
+   },
+   {
+    "city": "nyc",
+    "events": 155,
+    "ratio": 1.34033
+   },
+   {
+    "city": "nyc",
+    "events": 280,
+    "ratio": 1.35579
+   },
+   {
+    "city": "nyc",
+    "events": 630,
+    "ratio": 1.26867
+   },
+   {
+    "city": "nyc",
+    "events": 611,
+    "ratio": 1.227
+   },
+   {
+    "city": "nyc",
+    "events": 765,
+    "ratio": 1.46835
+   },
+   {
+    "city": "nyc",
+    "events": 736,
+    "ratio": 1.38883
+   },
+   {
+    "city": "nyc",
+    "events": 678,
+    "ratio": 1.19505
+   },
+   {
+    "city": "nyc",
+    "events": 567,
+    "ratio": 1.5079
+   },
+   {
+    "city": "nyc",
+    "events": 950,
+    "ratio": 1.83373
+   },
+   {
+    "city": "nyc",
+    "events": 1008,
+    "ratio": 2.00852
+   },
+   {
+    "city": "nyc",
+    "events": 1285,
+    "ratio": 1.30477
+   },
+   {
+    "city": "nyc",
+    "events": 1128,
+    "ratio": 1.58198
+   },
+   {
+    "city": "nyc",
+    "events": 1300,
+    "ratio": 1.42947
+   },
+   {
+    "city": "nyc",
+    "events": 1911,
+    "ratio": 1.06413
+   },
+   {
+    "city": "nyc",
+    "events": 385,
+    "ratio": 1.68555
+   },
+   {
+    "city": "nyc",
+    "events": 553,
+    "ratio": 1.74965
+   },
+   {
+    "city": "nyc",
+    "events": 422,
+    "ratio": 2.07375
+   },
+   {
+    "city": "nyc",
+    "events": 621,
+    "ratio": 1.53856
+   },
+   {
+    "city": "nyc",
+    "events": 935,
+    "ratio": 2.39759
+   },
+   {
+    "city": "nyc",
+    "events": 565,
+    "ratio": 1.21059
+   },
+   {
+    "city": "nyc",
+    "events": 604,
+    "ratio": 1.63157
+   },
+   {
+    "city": "nyc",
+    "events": 438,
+    "ratio": 1.38648
+   },
+   {
+    "city": "nyc",
+    "events": 744,
+    "ratio": 1.47135
+   },
+   {
+    "city": "nyc",
+    "events": 932,
+    "ratio": 1.37126
+   },
+   {
+    "city": "nyc",
+    "events": 1597,
+    "ratio": 1.40482
+   },
+   {
+    "city": "nyc",
+    "events": 1110,
+    "ratio": 1.6125
+   },
+   {
+    "city": "nyc",
+    "events": 1640,
+    "ratio": 1.51643
+   },
+   {
+    "city": "nyc",
+    "events": 1201,
+    "ratio": 1.69951
+   },
+   {
+    "city": "nyc",
+    "events": 999,
+    "ratio": 1.99127
+   },
+   {
+    "city": "nyc",
+    "events": 522,
+    "ratio": 1.7712
+   },
+   {
+    "city": "nyc",
+    "events": 578,
+    "ratio": 1.84648
+   },
+   {
+    "city": "nyc",
+    "events": 474,
+    "ratio": 1.29035
+   },
+   {
+    "city": "nyc",
+    "events": 532,
+    "ratio": 1.52583
+   },
+   {
+    "city": "nyc",
+    "events": 702,
+    "ratio": 1.90454
+   },
+   {
+    "city": "nyc",
+    "events": 607,
+    "ratio": 2.02167
+   },
+   {
+    "city": "nyc",
+    "events": 1134,
+    "ratio": 1.78045
+   },
+   {
+    "city": "nyc",
+    "events": 602,
+    "ratio": 1.23731
+   },
+   {
+    "city": "nyc",
+    "events": 1318,
+    "ratio": 1.25906
+   },
+   {
+    "city": "nyc",
+    "events": 843,
+    "ratio": 1.44714
+   },
+   {
+    "city": "nyc",
+    "events": 758,
+    "ratio": 1.77334
+   },
+   {
+    "city": "nyc",
+    "events": 980,
+    "ratio": 1.95098
+   },
+   {
+    "city": "nyc",
+    "events": 430,
+    "ratio": 1.49203
+   },
+   {
+    "city": "nyc",
+    "events": 462,
+    "ratio": 1.54663
+   },
+   {
+    "city": "nyc",
+    "events": 1212,
+    "ratio": 1.50725
+   },
+   {
+    "city": "nyc",
+    "events": 1656,
+    "ratio": 1.46905
+   },
+   {
+    "city": "nyc",
+    "events": 670,
+    "ratio": 2.72433
+   },
+   {
+    "city": "nyc",
+    "events": 636,
+    "ratio": 1.65428
+   },
+   {
+    "city": "nyc",
+    "events": 417,
+    "ratio": 1.24905
+   },
+   {
+    "city": "nyc",
+    "events": 832,
+    "ratio": 1.63982
+   },
+   {
+    "city": "nyc",
+    "events": 585,
+    "ratio": 0.87859
+   },
+   {
+    "city": "nyc",
+    "events": 428,
+    "ratio": 1.97544
+   },
+   {
+    "city": "nyc",
+    "events": 391,
+    "ratio": 2.48233
+   },
+   {
+    "city": "nyc",
+    "events": 93,
+    "ratio": 1.20275
+   },
+   {
+    "city": "sf",
+    "events": 2454,
+    "ratio": 1.48926
+   },
+   {
+    "city": "sf",
+    "events": 838,
+    "ratio": 1.76828
+   },
+   {
+    "city": "sf",
+    "events": 932,
+    "ratio": 1.68547
+   },
+   {
+    "city": "sf",
+    "events": 537,
+    "ratio": 1.47772
+   },
+   {
+    "city": "sf",
+    "events": 719,
+    "ratio": 1.509
+   },
+   {
+    "city": "sf",
+    "events": 1705,
+    "ratio": 1.72693
+   },
+   {
+    "city": "sf",
+    "events": 562,
+    "ratio": 2.0101
+   },
+   {
+    "city": "sf",
+    "events": 888,
+    "ratio": 2.00693
+   },
+   {
+    "city": "sf",
+    "events": 460,
+    "ratio": 1.69362
+   },
+   {
+    "city": "sf",
+    "events": 754,
+    "ratio": 1.82207
+   },
+   {
+    "city": "sf",
+    "events": 3793,
+    "ratio": 1.42056
+   },
+   {
+    "city": "sf",
+    "events": 539,
+    "ratio": 1.25177
+   },
+   {
+    "city": "sf",
+    "events": 983,
+    "ratio": 1.32461
+   },
+   {
+    "city": "sf",
+    "events": 600,
+    "ratio": 1.52928
+   },
+   {
+    "city": "sf",
+    "events": 500,
+    "ratio": 1.43842
+   },
+   {
+    "city": "sf",
+    "events": 590,
+    "ratio": 2.77102
+   },
+   {
+    "city": "sf",
+    "events": 699,
+    "ratio": 3.37145
+   },
+   {
+    "city": "sf",
+    "events": 763,
+    "ratio": 1.94336
+   },
+   {
+    "city": "sf",
+    "events": 477,
+    "ratio": 2.0203
+   },
+   {
+    "city": "sf",
+    "events": 579,
+    "ratio": 2.22608
+   },
+   {
+    "city": "sf",
+    "events": 511,
+    "ratio": 2.82695
+   },
+   {
+    "city": "sf",
+    "events": 2638,
+    "ratio": 1.17919
+   },
+   {
+    "city": "sf",
+    "events": 1042,
+    "ratio": 3.31279
+   },
+   {
+    "city": "sf",
+    "events": 2463,
+    "ratio": 1.16012
+   },
+   {
+    "city": "sf",
+    "events": 167,
+    "ratio": 2.40726
+   },
+   {
+    "city": "sf",
+    "events": 666,
+    "ratio": 3.98862
+   },
+   {
+    "city": "sf",
+    "events": 1041,
+    "ratio": 1.51446
+   }
+  ],
+  "above_one": 206,
+  "total": 207,
+  "correlation": {
+   "chicago": -0.13872,
+   "nyc": -0.08441,
+   "sf": -0.41337
+  }
+ },
+ "chicago_burglary_filing": [
+  {
+   "m": "2024-07",
+   "cars": 2,
+   "buildings": 657
+  },
+  {
+   "m": "2024-08",
+   "cars": 92,
+   "buildings": 673
+  },
+  {
+   "m": "2024-09",
+   "cars": 127,
+   "buildings": 714
+  },
+  {
+   "m": "2024-10",
+   "cars": 190,
+   "buildings": 649
+  },
+  {
+   "m": "2024-11",
+   "cars": 177,
+   "buildings": 582
+  },
+  {
+   "m": "2024-12",
+   "cars": 184,
+   "buildings": 597
+  },
+  {
+   "m": "2025-01",
+   "cars": 98,
+   "buildings": 542
+  },
+  {
+   "m": "2025-02",
+   "cars": 97,
+   "buildings": 424
+  },
+  {
+   "m": "2025-03",
+   "cars": 150,
+   "buildings": 450
+  },
+  {
+   "m": "2025-04",
+   "cars": 225,
+   "buildings": 487
+  },
+  {
+   "m": "2025-05",
+   "cars": 239,
+   "buildings": 498
+  },
+  {
+   "m": "2025-06",
+   "cars": 307,
+   "buildings": 574
+  },
+  {
+   "m": "2025-07",
+   "cars": 363,
+   "buildings": 589
+  },
+  {
+   "m": "2025-08",
+   "cars": 360,
+   "buildings": 596
+  },
+  {
+   "m": "2025-09",
+   "cars": 475,
+   "buildings": 516
+  },
+  {
+   "m": "2025-10",
+   "cars": 479,
+   "buildings": 584
+  },
+  {
+   "m": "2025-11",
+   "cars": 347,
+   "buildings": 467
+  },
+  {
+   "m": "2025-12",
+   "cars": 388,
+   "buildings": 482
+  },
+  {
+   "m": "2026-01",
+   "cars": 357,
+   "buildings": 389
+  },
+  {
+   "m": "2026-02",
+   "cars": 395,
+   "buildings": 387
+  },
+  {
+   "m": "2026-03",
+   "cars": 847,
+   "buildings": 376
+  },
+  {
+   "m": "2026-04",
+   "cars": 762,
+   "buildings": 482
+  },
+  {
+   "m": "2026-05",
+   "cars": 1066,
+   "buildings": 459
+  }
+ ],
+ "time_to_next": [
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "by_7": 0.03615,
+   "by_30": 0.09632,
+   "by_90": 0.19249,
+   "by_180": 0.28462,
+   "by_365": 0.41087
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "by_7": 0.07392,
+   "by_30": 0.19559,
+   "by_90": 0.37858,
+   "by_180": 0.5323,
+   "by_365": 0.70435
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "by_7": 0.04017,
+   "by_30": 0.12573,
+   "by_90": 0.27603,
+   "by_180": 0.41868,
+   "by_365": 0.60322
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "by_7": 0.04181,
+   "by_30": 0.12437,
+   "by_90": 0.25368,
+   "by_180": 0.3588,
+   "by_365": 0.47871
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "by_7": 0.15469,
+   "by_30": 0.41297,
+   "by_90": 0.66578,
+   "by_180": 0.7999,
+   "by_365": 0.89855
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "by_7": 0.26249,
+   "by_30": 0.45287,
+   "by_90": 0.62653,
+   "by_180": 0.74274,
+   "by_365": 0.85172
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "by_7": 0.0735,
+   "by_30": 0.14989,
+   "by_90": 0.23872,
+   "by_180": 0.32285,
+   "by_365": 0.42996
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "by_7": 0.06025,
+   "by_30": 0.16319,
+   "by_90": 0.31685,
+   "by_180": 0.44175,
+   "by_365": 0.5748
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "by_7": 0.01582,
+   "by_30": 0.04995,
+   "by_90": 0.1172,
+   "by_180": 0.18763,
+   "by_365": 0.29653
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "by_7": 0.03051,
+   "by_30": 0.105,
+   "by_90": 0.22685,
+   "by_180": 0.33566,
+   "by_365": 0.46699
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "by_7": 0.12087,
+   "by_30": 0.32788,
+   "by_90": 0.54979,
+   "by_180": 0.67984,
+   "by_365": 0.79017
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "by_7": 0.35223,
+   "by_30": 0.52522,
+   "by_90": 0.68258,
+   "by_180": 0.77715,
+   "by_365": 0.85657
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "by_7": 0.10087,
+   "by_30": 0.22283,
+   "by_90": 0.37687,
+   "by_180": 0.50614,
+   "by_365": 0.65297
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "by_7": 0.08078,
+   "by_30": 0.22473,
+   "by_90": 0.41606,
+   "by_180": 0.56132,
+   "by_365": 0.70115
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "by_7": 0.05666,
+   "by_30": 0.15936,
+   "by_90": 0.3203,
+   "by_180": 0.45268,
+   "by_365": 0.60504
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "by_7": 0.07896,
+   "by_30": 0.21449,
+   "by_90": 0.41924,
+   "by_180": 0.55,
+   "by_365": 0.65989
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "by_7": 0.15595,
+   "by_30": 0.39644,
+   "by_90": 0.59992,
+   "by_180": 0.71909,
+   "by_365": 0.81631
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "by_7": 0.27064,
+   "by_30": 0.49921,
+   "by_90": 0.69574,
+   "by_180": 0.80314,
+   "by_365": 0.89118
+  }
+ ],
+ "checks": [
+  {
+   "name": "chicago: every source row is accounted for",
+   "passed": true,
+   "detail": "474,941 in, 474,941 in the ledger"
+  },
+  {
+   "name": "nyc: every source row is accounted for",
+   "passed": true,
+   "detail": "985,445 in, 985,445 in the ledger"
+  },
+  {
+   "name": "sf: every source row is accounted for",
+   "passed": true,
+   "detail": "191,731 in, 191,731 in the ledger"
+  },
+  {
+   "name": "Collapsing reports into events loses none",
+   "passed": true,
+   "detail": "991,581 reports, 991,581 inside events"
+  },
+  {
+   "name": "One row per event",
+   "passed": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "One row per report after de-duplication",
+   "passed": true,
+   "detail": "1,612,934 rows, 1,612,934 ids"
+  },
+  {
+   "name": "Every event falls inside its city's date range",
+   "passed": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "No negative gaps between events",
+   "passed": true,
+   "detail": "0 negative"
+  },
+  {
+   "name": "No next event falls after the data ends",
+   "passed": true,
+   "detail": "0 impossible"
+  },
+  {
+   "name": "Coordinates fall inside their city",
+   "passed": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "Every mapped label exists in the data",
+   "passed": true,
+   "detail": "0 unused labels"
+  },
+  {
+   "name": "Sexual offenses are excluded (New York places them at police stations)",
+   "passed": true,
+   "detail": "0 present"
+  },
+  {
+   "name": "Concentration curves end at 100%",
+   "passed": true,
+   "detail": "1.000000"
+  }
+ ],
+ "repeat_by_month": [
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2024-07-01",
+   "events": 5380,
+   "within_7": 0.15911,
+   "within_30": 0.42584,
+   "within_90": 0.6842
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2024-08-01",
+   "events": 5934,
+   "within_7": 0.15571,
+   "within_30": 0.42804,
+   "within_90": 0.68773
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2024-09-01",
+   "events": 6269,
+   "within_7": 0.1635,
+   "within_30": 0.42271,
+   "within_90": 0.66869
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2024-10-01",
+   "events": 6067,
+   "within_7": 0.16202,
+   "within_30": 0.42377,
+   "within_90": 0.65568
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2024-11-01",
+   "events": 5160,
+   "within_7": 0.14167,
+   "within_30": 0.39419,
+   "within_90": 0.6374
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2024-12-01",
+   "events": 5173,
+   "within_7": 0.15929,
+   "within_30": 0.39706,
+   "within_90": 0.65243
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-01-01",
+   "events": 4572,
+   "within_7": 0.13845,
+   "within_30": 0.37883,
+   "within_90": 0.65179
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-02-01",
+   "events": 4208,
+   "within_7": 0.14116,
+   "within_30": 0.40257,
+   "within_90": 0.66778
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-03-01",
+   "events": 5324,
+   "within_7": 0.14745,
+   "within_30": 0.41379,
+   "within_90": 0.68877
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-04-01",
+   "events": 5426,
+   "within_7": 0.14836,
+   "within_30": 0.41559,
+   "within_90": 0.6819
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-05-01",
+   "events": 5724,
+   "within_7": 0.1644,
+   "within_30": 0.42767,
+   "within_90": 0.67959
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-06-01",
+   "events": 6037,
+   "within_7": 0.16796,
+   "within_30": 0.4325,
+   "within_90": 0.68064
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-07-01",
+   "events": 6033,
+   "within_7": 0.17636,
+   "within_30": 0.42698,
+   "within_90": 0.67479
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-08-01",
+   "events": 5899,
+   "within_7": 0.16257,
+   "within_30": 0.43363,
+   "within_90": 0.66655
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-09-01",
+   "events": 5759,
+   "within_7": 0.16409,
+   "within_30": 0.42525,
+   "within_90": 0.66175
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-10-01",
+   "events": 5515,
+   "within_7": 0.165,
+   "within_30": 0.42647,
+   "within_90": 0.65204
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-11-01",
+   "events": 5022,
+   "within_7": 0.14934,
+   "within_30": 0.38909,
+   "within_90": 0.6362
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2025-12-01",
+   "events": 4521,
+   "within_7": 0.13537,
+   "within_30": 0.3716,
+   "within_90": 0.63592
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2026-01-01",
+   "events": 4438,
+   "within_7": 0.14173,
+   "within_30": 0.39027,
+   "within_90": 0.66088
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2026-02-01",
+   "events": 4471,
+   "within_7": 0.13621,
+   "within_30": 0.38985,
+   "within_90": 0.66652
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2026-03-01",
+   "events": 5022,
+   "within_7": 0.15253,
+   "within_30": 0.409,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2026-04-01",
+   "events": 5337,
+   "within_7": 0.15421,
+   "within_30": 0.42121,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2026-05-01",
+   "events": 5877,
+   "within_7": 0.15331,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "assault",
+   "month": "2026-06-01",
+   "events": 4715,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2024-07-01",
+   "events": 655,
+   "within_7": 0.04427,
+   "within_30": 0.1084,
+   "within_90": 0.20611
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2024-08-01",
+   "events": 672,
+   "within_7": 0.04911,
+   "within_30": 0.11161,
+   "within_90": 0.2247
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2024-09-01",
+   "events": 709,
+   "within_7": 0.03808,
+   "within_30": 0.09873,
+   "within_90": 0.20733
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2024-10-01",
+   "events": 646,
+   "within_7": 0.02322,
+   "within_30": 0.09288,
+   "within_90": 0.19505
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2024-11-01",
+   "events": 577,
+   "within_7": 0.0312,
+   "within_30": 0.07626,
+   "within_90": 0.19064
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2024-12-01",
+   "events": 593,
+   "within_7": 0.04384,
+   "within_30": 0.12479,
+   "within_90": 0.23946
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-01-01",
+   "events": 532,
+   "within_7": 0.04135,
+   "within_30": 0.1109,
+   "within_90": 0.21429
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-02-01",
+   "events": 417,
+   "within_7": 0.05516,
+   "within_30": 0.1199,
+   "within_90": 0.19904
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-03-01",
+   "events": 445,
+   "within_7": 0.02472,
+   "within_30": 0.0809,
+   "within_90": 0.19326
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-04-01",
+   "events": 487,
+   "within_7": 0.02875,
+   "within_30": 0.07392,
+   "within_90": 0.16838
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-05-01",
+   "events": 496,
+   "within_7": 0.03226,
+   "within_30": 0.07056,
+   "within_90": 0.17339
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-06-01",
+   "events": 573,
+   "within_7": 0.02618,
+   "within_30": 0.10471,
+   "within_90": 0.22164
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-07-01",
+   "events": 585,
+   "within_7": 0.05299,
+   "within_30": 0.11111,
+   "within_90": 0.18974
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-08-01",
+   "events": 594,
+   "within_7": 0.02525,
+   "within_30": 0.08586,
+   "within_90": 0.17172
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-09-01",
+   "events": 514,
+   "within_7": 0.04086,
+   "within_30": 0.09922,
+   "within_90": 0.1965
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-10-01",
+   "events": 583,
+   "within_7": 0.0223,
+   "within_30": 0.08748,
+   "within_90": 0.14751
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-11-01",
+   "events": 460,
+   "within_7": 0.05217,
+   "within_30": 0.10652,
+   "within_90": 0.1913
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2025-12-01",
+   "events": 481,
+   "within_7": 0.04782,
+   "within_30": 0.12266,
+   "within_90": 0.20998
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2026-01-01",
+   "events": 388,
+   "within_7": 0.02577,
+   "within_30": 0.08247,
+   "within_90": 0.14175
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2026-02-01",
+   "events": 385,
+   "within_7": 0.03896,
+   "within_30": 0.10909,
+   "within_90": 0.19481
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2026-03-01",
+   "events": 373,
+   "within_7": 0.02413,
+   "within_30": 0.06702,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2026-04-01",
+   "events": 481,
+   "within_7": 0.03326,
+   "within_30": 0.07277,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2026-05-01",
+   "events": 459,
+   "within_7": 0.01961,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "burglary",
+   "month": "2026-06-01",
+   "events": 458,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2024-07-01",
+   "events": 773,
+   "within_7": 0.03752,
+   "within_30": 0.13972,
+   "within_90": 0.28331
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2024-08-01",
+   "events": 766,
+   "within_7": 0.05875,
+   "within_30": 0.15405,
+   "within_90": 0.32768
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2024-09-01",
+   "events": 773,
+   "within_7": 0.07115,
+   "within_30": 0.163,
+   "within_90": 0.30013
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2024-10-01",
+   "events": 771,
+   "within_7": 0.0415,
+   "within_30": 0.15305,
+   "within_90": 0.29572
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2024-11-01",
+   "events": 755,
+   "within_7": 0.04371,
+   "within_30": 0.12848,
+   "within_90": 0.24371
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2024-12-01",
+   "events": 690,
+   "within_7": 0.06377,
+   "within_30": 0.15072,
+   "within_90": 0.25072
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-01-01",
+   "events": 542,
+   "within_7": 0.04982,
+   "within_30": 0.11439,
+   "within_90": 0.21956
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-02-01",
+   "events": 405,
+   "within_7": 0.01235,
+   "within_30": 0.0642,
+   "within_90": 0.23951
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-03-01",
+   "events": 436,
+   "within_7": 0.03899,
+   "within_30": 0.12156,
+   "within_90": 0.24312
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-04-01",
+   "events": 423,
+   "within_7": 0.04728,
+   "within_30": 0.13948,
+   "within_90": 0.30024
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-05-01",
+   "events": 537,
+   "within_7": 0.04842,
+   "within_30": 0.15084,
+   "within_90": 0.30726
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-06-01",
+   "events": 615,
+   "within_7": 0.03902,
+   "within_30": 0.12846,
+   "within_90": 0.26829
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-07-01",
+   "events": 568,
+   "within_7": 0.03521,
+   "within_30": 0.11444,
+   "within_90": 0.23592
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-08-01",
+   "events": 564,
+   "within_7": 0.03014,
+   "within_30": 0.11525,
+   "within_90": 0.24113
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-09-01",
+   "events": 444,
+   "within_7": 0.03153,
+   "within_30": 0.09685,
+   "within_90": 0.20045
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-10-01",
+   "events": 436,
+   "within_7": 0.0367,
+   "within_30": 0.09404,
+   "within_90": 0.19725
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-11-01",
+   "events": 449,
+   "within_7": 0.01336,
+   "within_30": 0.08018,
+   "within_90": 0.16258
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2025-12-01",
+   "events": 385,
+   "within_7": 0.04675,
+   "within_30": 0.11429,
+   "within_90": 0.23377
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2026-01-01",
+   "events": 372,
+   "within_7": 0.04301,
+   "within_30": 0.1371,
+   "within_90": 0.25269
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2026-02-01",
+   "events": 311,
+   "within_7": 0.03859,
+   "within_30": 0.10289,
+   "within_90": 0.209
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2026-03-01",
+   "events": 338,
+   "within_7": 0.0355,
+   "within_30": 0.09467,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2026-04-01",
+   "events": 328,
+   "within_7": 0.01524,
+   "within_30": 0.06098,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2026-05-01",
+   "events": 400,
+   "within_7": 0.0325,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "robbery",
+   "month": "2026-06-01",
+   "events": 350,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2024-07-01",
+   "events": 5253,
+   "within_7": 0.29412,
+   "within_30": 0.48582,
+   "within_90": 0.66419
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2024-08-01",
+   "events": 5769,
+   "within_7": 0.28393,
+   "within_30": 0.4779,
+   "within_90": 0.65037
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2024-09-01",
+   "events": 5485,
+   "within_7": 0.27384,
+   "within_30": 0.48204,
+   "within_90": 0.64376
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2024-10-01",
+   "events": 5669,
+   "within_7": 0.27059,
+   "within_30": 0.47028,
+   "within_90": 0.6308
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2024-11-01",
+   "events": 4837,
+   "within_7": 0.26173,
+   "within_30": 0.448,
+   "within_90": 0.60968
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2024-12-01",
+   "events": 4849,
+   "within_7": 0.23448,
+   "within_30": 0.41349,
+   "within_90": 0.57929
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-01-01",
+   "events": 4400,
+   "within_7": 0.23409,
+   "within_30": 0.405,
+   "within_90": 0.5725
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-02-01",
+   "events": 4010,
+   "within_7": 0.28254,
+   "within_30": 0.46584,
+   "within_90": 0.63791
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-03-01",
+   "events": 4678,
+   "within_7": 0.27341,
+   "within_30": 0.45832,
+   "within_90": 0.63938
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-04-01",
+   "events": 4690,
+   "within_7": 0.28891,
+   "within_30": 0.47804,
+   "within_90": 0.65245
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-05-01",
+   "events": 5017,
+   "within_7": 0.28264,
+   "within_30": 0.47459,
+   "within_90": 0.65019
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-06-01",
+   "events": 5209,
+   "within_7": 0.268,
+   "within_30": 0.4761,
+   "within_90": 0.66059
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-07-01",
+   "events": 5735,
+   "within_7": 0.2626,
+   "within_30": 0.45388,
+   "within_90": 0.62563
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-08-01",
+   "events": 5318,
+   "within_7": 0.26363,
+   "within_30": 0.45675,
+   "within_90": 0.63595
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-09-01",
+   "events": 4973,
+   "within_7": 0.25759,
+   "within_30": 0.45506,
+   "within_90": 0.62055
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-10-01",
+   "events": 5230,
+   "within_7": 0.25258,
+   "within_30": 0.44837,
+   "within_90": 0.60975
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-11-01",
+   "events": 4557,
+   "within_7": 0.26092,
+   "within_30": 0.45995,
+   "within_90": 0.62058
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2025-12-01",
+   "events": 4514,
+   "within_7": 0.25809,
+   "within_30": 0.42246,
+   "within_90": 0.60434
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2026-01-01",
+   "events": 4018,
+   "within_7": 0.24888,
+   "within_30": 0.4338,
+   "within_90": 0.61872
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2026-02-01",
+   "events": 4010,
+   "within_7": 0.25436,
+   "within_30": 0.44214,
+   "within_90": 0.63292
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2026-03-01",
+   "events": 4973,
+   "within_7": 0.2413,
+   "within_30": 0.42751,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2026-04-01",
+   "events": 4820,
+   "within_7": 0.25768,
+   "within_30": 0.44502,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2026-05-01",
+   "events": 5590,
+   "within_7": 0.23775,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "theft",
+   "month": "2026-06-01",
+   "events": 4143,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2024-07-01",
+   "events": 2206,
+   "within_7": 0.0748,
+   "within_30": 0.19175,
+   "within_90": 0.38849
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2024-08-01",
+   "events": 2581,
+   "within_7": 0.08873,
+   "within_30": 0.22317,
+   "within_90": 0.4258
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2024-09-01",
+   "events": 2495,
+   "within_7": 0.06814,
+   "within_30": 0.19599,
+   "within_90": 0.37675
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2024-10-01",
+   "events": 2481,
+   "within_7": 0.08666,
+   "within_30": 0.21886,
+   "within_90": 0.39137
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2024-11-01",
+   "events": 2165,
+   "within_7": 0.06928,
+   "within_30": 0.18614,
+   "within_90": 0.34457
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2024-12-01",
+   "events": 2144,
+   "within_7": 0.0695,
+   "within_30": 0.17537,
+   "within_90": 0.34422
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-01-01",
+   "events": 1786,
+   "within_7": 0.06271,
+   "within_30": 0.16181,
+   "within_90": 0.3533
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-02-01",
+   "events": 1525,
+   "within_7": 0.06557,
+   "within_30": 0.19082,
+   "within_90": 0.37639
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-03-01",
+   "events": 2131,
+   "within_7": 0.07696,
+   "within_30": 0.20225,
+   "within_90": 0.38902
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-04-01",
+   "events": 2214,
+   "within_7": 0.07995,
+   "within_30": 0.20054,
+   "within_90": 0.38753
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-05-01",
+   "events": 2160,
+   "within_7": 0.06991,
+   "within_30": 0.19583,
+   "within_90": 0.40787
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-06-01",
+   "events": 2450,
+   "within_7": 0.08449,
+   "within_30": 0.21469,
+   "within_90": 0.41061
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-07-01",
+   "events": 2561,
+   "within_7": 0.08044,
+   "within_30": 0.21945,
+   "within_90": 0.40882
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-08-01",
+   "events": 2352,
+   "within_7": 0.07568,
+   "within_30": 0.19175,
+   "within_90": 0.38393
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-09-01",
+   "events": 2258,
+   "within_7": 0.07396,
+   "within_30": 0.21479,
+   "within_90": 0.38884
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-10-01",
+   "events": 2361,
+   "within_7": 0.0737,
+   "within_30": 0.19695,
+   "within_90": 0.36722
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-11-01",
+   "events": 2146,
+   "within_7": 0.07735,
+   "within_30": 0.17148,
+   "within_90": 0.33691
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2025-12-01",
+   "events": 1926,
+   "within_7": 0.07217,
+   "within_30": 0.19367,
+   "within_90": 0.35826
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2026-01-01",
+   "events": 1774,
+   "within_7": 0.06313,
+   "within_30": 0.16911,
+   "within_90": 0.35344
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2026-02-01",
+   "events": 1616,
+   "within_7": 0.08354,
+   "within_30": 0.1974,
+   "within_90": 0.38552
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2026-03-01",
+   "events": 2081,
+   "within_7": 0.07112,
+   "within_30": 0.19942,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2026-04-01",
+   "events": 2047,
+   "within_7": 0.07474,
+   "within_30": 0.19638,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2026-05-01",
+   "events": 2245,
+   "within_7": 0.05702,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vandalism",
+   "month": "2026-06-01",
+   "events": 1720,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2024-07-01",
+   "events": 1763,
+   "within_7": 0.04538,
+   "within_30": 0.14634,
+   "within_90": 0.308
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2024-08-01",
+   "events": 2003,
+   "within_7": 0.04943,
+   "within_30": 0.15127,
+   "within_90": 0.31403
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2024-09-01",
+   "events": 1869,
+   "within_7": 0.04227,
+   "within_30": 0.13804,
+   "within_90": 0.2825
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2024-10-01",
+   "events": 1750,
+   "within_7": 0.05429,
+   "within_30": 0.144,
+   "within_90": 0.28629
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2024-11-01",
+   "events": 1563,
+   "within_7": 0.03583,
+   "within_30": 0.1126,
+   "within_90": 0.24184
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2024-12-01",
+   "events": 1481,
+   "within_7": 0.02971,
+   "within_30": 0.11074,
+   "within_90": 0.24916
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-01-01",
+   "events": 1331,
+   "within_7": 0.03306,
+   "within_30": 0.10969,
+   "within_90": 0.24869
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-02-01",
+   "events": 1151,
+   "within_7": 0.03823,
+   "within_30": 0.12424,
+   "within_90": 0.26759
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-03-01",
+   "events": 1285,
+   "within_7": 0.02646,
+   "within_30": 0.09728,
+   "within_90": 0.24903
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-04-01",
+   "events": 1328,
+   "within_7": 0.04066,
+   "within_30": 0.13178,
+   "within_90": 0.27861
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-05-01",
+   "events": 1423,
+   "within_7": 0.04919,
+   "within_30": 0.14406,
+   "within_90": 0.30499
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-06-01",
+   "events": 1498,
+   "within_7": 0.04139,
+   "within_30": 0.13752,
+   "within_90": 0.30107
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-07-01",
+   "events": 1665,
+   "within_7": 0.03243,
+   "within_30": 0.12492,
+   "within_90": 0.28288
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-08-01",
+   "events": 1546,
+   "within_7": 0.0414,
+   "within_30": 0.1132,
+   "within_90": 0.28072
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-09-01",
+   "events": 1379,
+   "within_7": 0.03626,
+   "within_30": 0.13416,
+   "within_90": 0.28644
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-10-01",
+   "events": 1729,
+   "within_7": 0.04743,
+   "within_30": 0.13129,
+   "within_90": 0.26027
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-11-01",
+   "events": 1419,
+   "within_7": 0.04299,
+   "within_30": 0.11769,
+   "within_90": 0.25159
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2025-12-01",
+   "events": 1446,
+   "within_7": 0.04495,
+   "within_30": 0.12586,
+   "within_90": 0.28354
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2026-01-01",
+   "events": 1327,
+   "within_7": 0.03768,
+   "within_30": 0.10776,
+   "within_90": 0.25094
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2026-02-01",
+   "events": 1334,
+   "within_7": 0.03973,
+   "within_30": 0.10945,
+   "within_90": 0.26012
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2026-03-01",
+   "events": 1516,
+   "within_7": 0.0343,
+   "within_30": 0.11148,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2026-04-01",
+   "events": 1420,
+   "within_7": 0.02535,
+   "within_30": 0.10775,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2026-05-01",
+   "events": 1650,
+   "within_7": 0.04727,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "chicago",
+   "kind": "vehicle_theft",
+   "month": "2026-06-01",
+   "events": 1388,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2024-07-01",
+   "events": 6693,
+   "within_7": 0.12625,
+   "within_30": 0.33318,
+   "within_90": 0.56253
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2024-08-01",
+   "events": 7343,
+   "within_7": 0.11807,
+   "within_30": 0.33052,
+   "within_90": 0.55536
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2024-09-01",
+   "events": 7304,
+   "within_7": 0.11624,
+   "within_30": 0.31832,
+   "within_90": 0.53834
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2024-10-01",
+   "events": 7348,
+   "within_7": 0.12058,
+   "within_30": 0.3224,
+   "within_90": 0.53048
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2024-11-01",
+   "events": 6720,
+   "within_7": 0.11905,
+   "within_30": 0.31786,
+   "within_90": 0.52054
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2024-12-01",
+   "events": 6275,
+   "within_7": 0.12876,
+   "within_30": 0.31713,
+   "within_90": 0.52653
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-01-01",
+   "events": 5971,
+   "within_7": 0.11187,
+   "within_30": 0.32072,
+   "within_90": 0.5582
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-02-01",
+   "events": 5479,
+   "within_7": 0.12502,
+   "within_30": 0.33893,
+   "within_90": 0.57474
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-03-01",
+   "events": 6912,
+   "within_7": 0.12341,
+   "within_30": 0.33782,
+   "within_90": 0.57436
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-04-01",
+   "events": 6983,
+   "within_7": 0.12487,
+   "within_30": 0.33582,
+   "within_90": 0.56709
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-05-01",
+   "events": 7490,
+   "within_7": 0.12377,
+   "within_30": 0.33418,
+   "within_90": 0.56449
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-06-01",
+   "events": 7634,
+   "within_7": 0.1251,
+   "within_30": 0.34307,
+   "within_90": 0.56301
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-07-01",
+   "events": 7466,
+   "within_7": 0.12081,
+   "within_30": 0.33311,
+   "within_90": 0.5525
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-08-01",
+   "events": 7166,
+   "within_7": 0.1249,
+   "within_30": 0.33157,
+   "within_90": 0.55191
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-09-01",
+   "events": 7131,
+   "within_7": 0.12453,
+   "within_30": 0.32828,
+   "within_90": 0.54508
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-10-01",
+   "events": 6907,
+   "within_7": 0.11814,
+   "within_30": 0.3217,
+   "within_90": 0.53482
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-11-01",
+   "events": 6640,
+   "within_7": 0.11822,
+   "within_30": 0.31762,
+   "within_90": 0.52289
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2025-12-01",
+   "events": 6089,
+   "within_7": 0.10544,
+   "within_30": 0.30777,
+   "within_90": 0.53309
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2026-01-01",
+   "events": 5769,
+   "within_7": 0.11319,
+   "within_30": 0.31739,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2026-02-01",
+   "events": 5494,
+   "within_7": 0.12559,
+   "within_30": 0.34092,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "assault",
+   "month": "2026-03-01",
+   "events": 6649,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2024-07-01",
+   "events": 965,
+   "within_7": 0.03834,
+   "within_30": 0.1057,
+   "within_90": 0.20311
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2024-08-01",
+   "events": 1184,
+   "within_7": 0.06419,
+   "within_30": 0.14696,
+   "within_90": 0.24831
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2024-09-01",
+   "events": 1103,
+   "within_7": 0.06709,
+   "within_30": 0.13781,
+   "within_90": 0.22756
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2024-10-01",
+   "events": 1127,
+   "within_7": 0.06655,
+   "within_30": 0.14641,
+   "within_90": 0.23869
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2024-11-01",
+   "events": 1093,
+   "within_7": 0.05855,
+   "within_30": 0.13083,
+   "within_90": 0.21043
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2024-12-01",
+   "events": 1080,
+   "within_7": 0.05648,
+   "within_30": 0.12222,
+   "within_90": 0.21204
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-01-01",
+   "events": 1163,
+   "within_7": 0.10232,
+   "within_30": 0.16939,
+   "within_90": 0.26397
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-02-01",
+   "events": 958,
+   "within_7": 0.06367,
+   "within_30": 0.13152,
+   "within_90": 0.21294
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-03-01",
+   "events": 1098,
+   "within_7": 0.09836,
+   "within_30": 0.16302,
+   "within_90": 0.23679
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-04-01",
+   "events": 1028,
+   "within_7": 0.07879,
+   "within_30": 0.14591,
+   "within_90": 0.24611
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-05-01",
+   "events": 1068,
+   "within_7": 0.05805,
+   "within_30": 0.147,
+   "within_90": 0.24251
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-06-01",
+   "events": 960,
+   "within_7": 0.07604,
+   "within_30": 0.15729,
+   "within_90": 0.24792
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-07-01",
+   "events": 1095,
+   "within_7": 0.09224,
+   "within_30": 0.17078,
+   "within_90": 0.26484
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-08-01",
+   "events": 1073,
+   "within_7": 0.07922,
+   "within_30": 0.16962,
+   "within_90": 0.26188
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-09-01",
+   "events": 1091,
+   "within_7": 0.08891,
+   "within_30": 0.1714,
+   "within_90": 0.25665
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-10-01",
+   "events": 1148,
+   "within_7": 0.07404,
+   "within_30": 0.15767,
+   "within_90": 0.24216
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-11-01",
+   "events": 994,
+   "within_7": 0.06137,
+   "within_30": 0.14386,
+   "within_90": 0.21026
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2025-12-01",
+   "events": 1037,
+   "within_7": 0.07715,
+   "within_30": 0.13597,
+   "within_90": 0.23144
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2026-01-01",
+   "events": 879,
+   "within_7": 0.10125,
+   "within_30": 0.18203,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2026-02-01",
+   "events": 809,
+   "within_7": 0.06675,
+   "within_30": 0.16193,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "burglary",
+   "month": "2026-03-01",
+   "events": 811,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2024-07-01",
+   "events": 1333,
+   "within_7": 0.03151,
+   "within_30": 0.10503,
+   "within_90": 0.23706
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2024-08-01",
+   "events": 1494,
+   "within_7": 0.03146,
+   "within_30": 0.11178,
+   "within_90": 0.22959
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2024-09-01",
+   "events": 1371,
+   "within_7": 0.04085,
+   "within_30": 0.12473,
+   "within_90": 0.23632
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2024-10-01",
+   "events": 1479,
+   "within_7": 0.04057,
+   "within_30": 0.12779,
+   "within_90": 0.23665
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2024-11-01",
+   "events": 1312,
+   "within_7": 0.03354,
+   "within_30": 0.10747,
+   "within_90": 0.20732
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2024-12-01",
+   "events": 1152,
+   "within_7": 0.02951,
+   "within_30": 0.10156,
+   "within_90": 0.2066
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-01-01",
+   "events": 1107,
+   "within_7": 0.03252,
+   "within_30": 0.10027,
+   "within_90": 0.2168
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-02-01",
+   "events": 965,
+   "within_7": 0.02176,
+   "within_30": 0.09741,
+   "within_90": 0.22798
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-03-01",
+   "events": 1104,
+   "within_7": 0.02899,
+   "within_30": 0.11685,
+   "within_90": 0.27174
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-04-01",
+   "events": 1225,
+   "within_7": 0.03184,
+   "within_30": 0.10449,
+   "within_90": 0.23755
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-05-01",
+   "events": 1441,
+   "within_7": 0.03609,
+   "within_30": 0.11659,
+   "within_90": 0.2408
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-06-01",
+   "events": 1396,
+   "within_7": 0.03009,
+   "within_30": 0.101,
+   "within_90": 0.23066
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-07-01",
+   "events": 1442,
+   "within_7": 0.02705,
+   "within_30": 0.1061,
+   "within_90": 0.25173
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-08-01",
+   "events": 1404,
+   "within_7": 0.03348,
+   "within_30": 0.10399,
+   "within_90": 0.25641
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-09-01",
+   "events": 1357,
+   "within_7": 0.03537,
+   "within_30": 0.11275,
+   "within_90": 0.22255
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-10-01",
+   "events": 1356,
+   "within_7": 0.02876,
+   "within_30": 0.08776,
+   "within_90": 0.191
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-11-01",
+   "events": 1193,
+   "within_7": 0.02096,
+   "within_30": 0.08718,
+   "within_90": 0.19028
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2025-12-01",
+   "events": 1045,
+   "within_7": 0.02679,
+   "within_30": 0.08995,
+   "within_90": 0.20287
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2026-01-01",
+   "events": 1007,
+   "within_7": 0.01688,
+   "within_30": 0.09037,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2026-02-01",
+   "events": 910,
+   "within_7": 0.02637,
+   "within_30": 0.09451,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "robbery",
+   "month": "2026-03-01",
+   "events": 996,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2024-07-01",
+   "events": 12050,
+   "within_7": 0.37859,
+   "within_30": 0.54788,
+   "within_90": 0.69635
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2024-08-01",
+   "events": 13824,
+   "within_7": 0.38983,
+   "within_30": 0.55346,
+   "within_90": 0.70334
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2024-09-01",
+   "events": 13280,
+   "within_7": 0.37982,
+   "within_30": 0.54947,
+   "within_90": 0.69992
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2024-10-01",
+   "events": 13687,
+   "within_7": 0.38095,
+   "within_30": 0.55118,
+   "within_90": 0.68876
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2024-11-01",
+   "events": 13066,
+   "within_7": 0.38673,
+   "within_30": 0.54975,
+   "within_90": 0.68315
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2024-12-01",
+   "events": 12545,
+   "within_7": 0.35672,
+   "within_30": 0.52092,
+   "within_90": 0.67342
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-01-01",
+   "events": 11835,
+   "within_7": 0.37068,
+   "within_30": 0.53773,
+   "within_90": 0.69345
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-02-01",
+   "events": 10986,
+   "within_7": 0.37311,
+   "within_30": 0.54469,
+   "within_90": 0.69989
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-03-01",
+   "events": 12561,
+   "within_7": 0.3655,
+   "within_30": 0.53857,
+   "within_90": 0.70496
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-04-01",
+   "events": 12248,
+   "within_7": 0.35451,
+   "within_30": 0.53592,
+   "within_90": 0.69775
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-05-01",
+   "events": 13098,
+   "within_7": 0.33585,
+   "within_30": 0.5184,
+   "within_90": 0.69324
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-06-01",
+   "events": 12417,
+   "within_7": 0.33068,
+   "within_30": 0.51027,
+   "within_90": 0.68616
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-07-01",
+   "events": 13452,
+   "within_7": 0.33794,
+   "within_30": 0.51502,
+   "within_90": 0.6877
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-08-01",
+   "events": 13418,
+   "within_7": 0.32635,
+   "within_30": 0.50939,
+   "within_90": 0.67566
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-09-01",
+   "events": 13067,
+   "within_7": 0.31507,
+   "within_30": 0.49376,
+   "within_90": 0.65646
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-10-01",
+   "events": 13155,
+   "within_7": 0.34094,
+   "within_30": 0.5141,
+   "within_90": 0.6713
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-11-01",
+   "events": 12407,
+   "within_7": 0.3494,
+   "within_30": 0.52349,
+   "within_90": 0.67494
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2025-12-01",
+   "events": 11814,
+   "within_7": 0.31386,
+   "within_30": 0.49399,
+   "within_90": 0.64728
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2026-01-01",
+   "events": 10877,
+   "within_7": 0.33281,
+   "within_30": 0.49793,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2026-02-01",
+   "events": 9094,
+   "within_7": 0.33781,
+   "within_30": 0.51375,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "theft",
+   "month": "2026-03-01",
+   "events": 10175,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2024-07-01",
+   "events": 3108,
+   "within_7": 0.06371,
+   "within_30": 0.17181,
+   "within_90": 0.32947
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2024-08-01",
+   "events": 3403,
+   "within_7": 0.0573,
+   "within_30": 0.15957,
+   "within_90": 0.32119
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2024-09-01",
+   "events": 3308,
+   "within_7": 0.06137,
+   "within_30": 0.16778,
+   "within_90": 0.32648
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2024-10-01",
+   "events": 3311,
+   "within_7": 0.06856,
+   "within_30": 0.16793,
+   "within_90": 0.30474
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2024-11-01",
+   "events": 3012,
+   "within_7": 0.06408,
+   "within_30": 0.16833,
+   "within_90": 0.30412
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2024-12-01",
+   "events": 2834,
+   "within_7": 0.06598,
+   "within_30": 0.16867,
+   "within_90": 0.32392
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-01-01",
+   "events": 2697,
+   "within_7": 0.06526,
+   "within_30": 0.17575,
+   "within_90": 0.34186
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-02-01",
+   "events": 2736,
+   "within_7": 0.07237,
+   "within_30": 0.18238,
+   "within_90": 0.34832
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-03-01",
+   "events": 3160,
+   "within_7": 0.06361,
+   "within_30": 0.16076,
+   "within_90": 0.3212
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-04-01",
+   "events": 3013,
+   "within_7": 0.06572,
+   "within_30": 0.16661,
+   "within_90": 0.32094
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-05-01",
+   "events": 3133,
+   "within_7": 0.06033,
+   "within_30": 0.16661,
+   "within_90": 0.3195
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-06-01",
+   "events": 3054,
+   "within_7": 0.06418,
+   "within_30": 0.16667,
+   "within_90": 0.33759
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-07-01",
+   "events": 3136,
+   "within_7": 0.04943,
+   "within_30": 0.14509,
+   "within_90": 0.30517
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-08-01",
+   "events": 3162,
+   "within_7": 0.05503,
+   "within_30": 0.15939,
+   "within_90": 0.31151
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-09-01",
+   "events": 3003,
+   "within_7": 0.05994,
+   "within_30": 0.15984,
+   "within_90": 0.31235
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-10-01",
+   "events": 2970,
+   "within_7": 0.05286,
+   "within_30": 0.15421,
+   "within_90": 0.28889
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-11-01",
+   "events": 2812,
+   "within_7": 0.05121,
+   "within_30": 0.16856,
+   "within_90": 0.30725
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2025-12-01",
+   "events": 2564,
+   "within_7": 0.05421,
+   "within_30": 0.1486,
+   "within_90": 0.29251
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2026-01-01",
+   "events": 2474,
+   "within_7": 0.05618,
+   "within_30": 0.1536,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2026-02-01",
+   "events": 2238,
+   "within_7": 0.05273,
+   "within_30": 0.15416,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "vandalism",
+   "month": "2026-03-01",
+   "events": 2638,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2024-07-01",
+   "events": 1198,
+   "within_7": 0.01252,
+   "within_30": 0.04841,
+   "within_90": 0.1227
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2024-08-01",
+   "events": 1418,
+   "within_7": 0.02327,
+   "within_30": 0.05994,
+   "within_90": 0.14034
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2024-09-01",
+   "events": 1287,
+   "within_7": 0.01943,
+   "within_30": 0.04895,
+   "within_90": 0.10878
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2024-10-01",
+   "events": 1275,
+   "within_7": 0.01647,
+   "within_30": 0.04549,
+   "within_90": 0.09961
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2024-11-01",
+   "events": 1141,
+   "within_7": 0.01665,
+   "within_30": 0.04733,
+   "within_90": 0.10517
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2024-12-01",
+   "events": 915,
+   "within_7": 0.01202,
+   "within_30": 0.03716,
+   "within_90": 0.11148
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-01-01",
+   "events": 899,
+   "within_7": 0.01557,
+   "within_30": 0.04449,
+   "within_90": 0.11568
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-02-01",
+   "events": 842,
+   "within_7": 0.01069,
+   "within_30": 0.04513,
+   "within_90": 0.10689
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-03-01",
+   "events": 1032,
+   "within_7": 0.01163,
+   "within_30": 0.04845,
+   "within_90": 0.12209
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-04-01",
+   "events": 1206,
+   "within_7": 0.0199,
+   "within_30": 0.06136,
+   "within_90": 0.13765
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-05-01",
+   "events": 1238,
+   "within_7": 0.01858,
+   "within_30": 0.05574,
+   "within_90": 0.14136
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-06-01",
+   "events": 1256,
+   "within_7": 0.01433,
+   "within_30": 0.05971,
+   "within_90": 0.13694
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-07-01",
+   "events": 1383,
+   "within_7": 0.01518,
+   "within_30": 0.05857,
+   "within_90": 0.1222
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-08-01",
+   "events": 1336,
+   "within_7": 0.01347,
+   "within_30": 0.03967,
+   "within_90": 0.09805
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-09-01",
+   "events": 1143,
+   "within_7": 0.0175,
+   "within_30": 0.05949,
+   "within_90": 0.12861
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-10-01",
+   "events": 1127,
+   "within_7": 0.0213,
+   "within_30": 0.05856,
+   "within_90": 0.11091
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-11-01",
+   "events": 1016,
+   "within_7": 0.01772,
+   "within_30": 0.05118,
+   "within_90": 0.11024
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2025-12-01",
+   "events": 972,
+   "within_7": 0.01132,
+   "within_30": 0.02881,
+   "within_90": 0.08333
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2026-01-01",
+   "events": 842,
+   "within_7": 0.00713,
+   "within_30": 0.03919,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2026-02-01",
+   "events": 782,
+   "within_7": 0.01407,
+   "within_30": 0.05115,
+   "within_90": null
+  },
+  {
+   "city": "nyc",
+   "kind": "vehicle_theft",
+   "month": "2026-03-01",
+   "events": 969,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2024-07-01",
+   "events": 467,
+   "within_7": 0.17131,
+   "within_30": 0.4197,
+   "within_90": 0.63169
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2024-08-01",
+   "events": 547,
+   "within_7": 0.17367,
+   "within_30": 0.44607,
+   "within_90": 0.64168
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2024-09-01",
+   "events": 593,
+   "within_7": 0.17201,
+   "within_30": 0.43676,
+   "within_90": 0.63575
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2024-10-01",
+   "events": 578,
+   "within_7": 0.15571,
+   "within_30": 0.38581,
+   "within_90": 0.58997
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2024-11-01",
+   "events": 464,
+   "within_7": 0.13793,
+   "within_30": 0.36207,
+   "within_90": 0.57543
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2024-12-01",
+   "events": 490,
+   "within_7": 0.17755,
+   "within_30": 0.40408,
+   "within_90": 0.62041
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-01-01",
+   "events": 490,
+   "within_7": 0.14694,
+   "within_30": 0.36735,
+   "within_90": 0.57755
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-02-01",
+   "events": 458,
+   "within_7": 0.16812,
+   "within_30": 0.36681,
+   "within_90": 0.55459
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-03-01",
+   "events": 495,
+   "within_7": 0.15152,
+   "within_30": 0.37576,
+   "within_90": 0.57778
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-04-01",
+   "events": 440,
+   "within_7": 0.11136,
+   "within_30": 0.34773,
+   "within_90": 0.56364
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-05-01",
+   "events": 472,
+   "within_7": 0.14619,
+   "within_30": 0.36017,
+   "within_90": 0.56356
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-06-01",
+   "events": 480,
+   "within_7": 0.15208,
+   "within_30": 0.40625,
+   "within_90": 0.60833
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-07-01",
+   "events": 489,
+   "within_7": 0.13906,
+   "within_30": 0.39877,
+   "within_90": 0.60327
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-08-01",
+   "events": 449,
+   "within_7": 0.14031,
+   "within_30": 0.4098,
+   "within_90": 0.59243
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-09-01",
+   "events": 499,
+   "within_7": 0.19238,
+   "within_30": 0.43687,
+   "within_90": 0.63126
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-10-01",
+   "events": 539,
+   "within_7": 0.18367,
+   "within_30": 0.41929,
+   "within_90": 0.59369
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-11-01",
+   "events": 444,
+   "within_7": 0.12387,
+   "within_30": 0.3491,
+   "within_90": 0.58108
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2025-12-01",
+   "events": 402,
+   "within_7": 0.15174,
+   "within_30": 0.37065,
+   "within_90": 0.5995
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2026-01-01",
+   "events": 455,
+   "within_7": 0.12308,
+   "within_30": 0.38681,
+   "within_90": 0.6044
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2026-02-01",
+   "events": 409,
+   "within_7": 0.16626,
+   "within_30": 0.41565,
+   "within_90": 0.60391
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2026-03-01",
+   "events": 514,
+   "within_7": 0.16148,
+   "within_30": 0.39883,
+   "within_90": 0.607
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2026-04-01",
+   "events": 433,
+   "within_7": 0.12933,
+   "within_30": 0.39261,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2026-05-01",
+   "events": 505,
+   "within_7": 0.16436,
+   "within_30": 0.41188,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "assault",
+   "month": "2026-06-01",
+   "events": 445,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2024-07-01",
+   "events": 577,
+   "within_7": 0.12825,
+   "within_30": 0.29636,
+   "within_90": 0.47487
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2024-08-01",
+   "events": 510,
+   "within_7": 0.11569,
+   "within_30": 0.25686,
+   "within_90": 0.42353
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2024-09-01",
+   "events": 517,
+   "within_7": 0.10832,
+   "within_30": 0.23211,
+   "within_90": 0.41393
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2024-10-01",
+   "events": 493,
+   "within_7": 0.09533,
+   "within_30": 0.22718,
+   "within_90": 0.39757
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2024-11-01",
+   "events": 411,
+   "within_7": 0.08273,
+   "within_30": 0.21898,
+   "within_90": 0.3747
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2024-12-01",
+   "events": 421,
+   "within_7": 0.10926,
+   "within_30": 0.24228,
+   "within_90": 0.42518
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-01-01",
+   "events": 423,
+   "within_7": 0.09693,
+   "within_30": 0.22459,
+   "within_90": 0.37116
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-02-01",
+   "events": 366,
+   "within_7": 0.10929,
+   "within_30": 0.20765,
+   "within_90": 0.36885
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-03-01",
+   "events": 362,
+   "within_7": 0.0884,
+   "within_30": 0.18508,
+   "within_90": 0.34254
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-04-01",
+   "events": 353,
+   "within_7": 0.13881,
+   "within_30": 0.28612,
+   "within_90": 0.41643
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-05-01",
+   "events": 375,
+   "within_7": 0.08267,
+   "within_30": 0.18133,
+   "within_90": 0.33867
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-06-01",
+   "events": 283,
+   "within_7": 0.08127,
+   "within_30": 0.20141,
+   "within_90": 0.35689
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-07-01",
+   "events": 325,
+   "within_7": 0.08,
+   "within_30": 0.20615,
+   "within_90": 0.37538
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-08-01",
+   "events": 388,
+   "within_7": 0.10567,
+   "within_30": 0.2268,
+   "within_90": 0.34536
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-09-01",
+   "events": 371,
+   "within_7": 0.11051,
+   "within_30": 0.26415,
+   "within_90": 0.37197
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-10-01",
+   "events": 348,
+   "within_7": 0.12931,
+   "within_30": 0.24425,
+   "within_90": 0.36207
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-11-01",
+   "events": 290,
+   "within_7": 0.09655,
+   "within_30": 0.19655,
+   "within_90": 0.34483
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2025-12-01",
+   "events": 325,
+   "within_7": 0.08308,
+   "within_30": 0.17846,
+   "within_90": 0.33846
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2026-01-01",
+   "events": 257,
+   "within_7": 0.03891,
+   "within_30": 0.15175,
+   "within_90": 0.28405
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2026-02-01",
+   "events": 249,
+   "within_7": 0.08032,
+   "within_30": 0.15261,
+   "within_90": 0.33333
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2026-03-01",
+   "events": 321,
+   "within_7": 0.1215,
+   "within_30": 0.22118,
+   "within_90": 0.36449
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2026-04-01",
+   "events": 302,
+   "within_7": 0.0894,
+   "within_30": 0.20861,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2026-05-01",
+   "events": 291,
+   "within_7": 0.09966,
+   "within_30": 0.19588,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "burglary",
+   "month": "2026-06-01",
+   "events": 212,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2024-07-01",
+   "events": 133,
+   "within_7": 0.08271,
+   "within_30": 0.25564,
+   "within_90": 0.51128
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2024-08-01",
+   "events": 190,
+   "within_7": 0.08947,
+   "within_30": 0.26316,
+   "within_90": 0.45789
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2024-09-01",
+   "events": 190,
+   "within_7": 0.13158,
+   "within_30": 0.25263,
+   "within_90": 0.44737
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2024-10-01",
+   "events": 178,
+   "within_7": 0.07865,
+   "within_30": 0.22472,
+   "within_90": 0.44382
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2024-11-01",
+   "events": 187,
+   "within_7": 0.12834,
+   "within_30": 0.24599,
+   "within_90": 0.42246
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2024-12-01",
+   "events": 154,
+   "within_7": 0.07792,
+   "within_30": 0.20779,
+   "within_90": 0.42208
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-01-01",
+   "events": 157,
+   "within_7": 0.07643,
+   "within_30": 0.21656,
+   "within_90": 0.4586
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-02-01",
+   "events": 169,
+   "within_7": 0.06509,
+   "within_30": 0.22485,
+   "within_90": 0.39645
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-03-01",
+   "events": 151,
+   "within_7": 0.08609,
+   "within_30": 0.24503,
+   "within_90": 0.43046
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-04-01",
+   "events": 131,
+   "within_7": 0.03053,
+   "within_30": 0.1145,
+   "within_90": 0.38168
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-05-01",
+   "events": 125,
+   "within_7": 0.096,
+   "within_30": 0.192,
+   "within_90": 0.464
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-06-01",
+   "events": 125,
+   "within_7": 0.048,
+   "within_30": 0.176,
+   "within_90": 0.416
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-07-01",
+   "events": 139,
+   "within_7": 0.03597,
+   "within_30": 0.11511,
+   "within_90": 0.33813
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-08-01",
+   "events": 162,
+   "within_7": 0.0679,
+   "within_30": 0.23457,
+   "within_90": 0.42593
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-09-01",
+   "events": 157,
+   "within_7": 0.11465,
+   "within_30": 0.26752,
+   "within_90": 0.44586
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-10-01",
+   "events": 147,
+   "within_7": 0.08844,
+   "within_30": 0.26531,
+   "within_90": 0.43537
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-11-01",
+   "events": 125,
+   "within_7": 0.064,
+   "within_30": 0.192,
+   "within_90": 0.328
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2025-12-01",
+   "events": 109,
+   "within_7": 0.05505,
+   "within_30": 0.18349,
+   "within_90": 0.3578
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2026-01-01",
+   "events": 107,
+   "within_7": 0.07477,
+   "within_30": 0.18692,
+   "within_90": 0.38318
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2026-02-01",
+   "events": 83,
+   "within_7": 0.01205,
+   "within_30": 0.12048,
+   "within_90": 0.36145
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2026-03-01",
+   "events": 130,
+   "within_7": 0.03846,
+   "within_30": 0.16923,
+   "within_90": 0.38462
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2026-04-01",
+   "events": 121,
+   "within_7": 0.09917,
+   "within_30": 0.21488,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2026-05-01",
+   "events": 129,
+   "within_7": 0.06977,
+   "within_30": 0.21705,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "robbery",
+   "month": "2026-06-01",
+   "events": 108,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2024-07-01",
+   "events": 1794,
+   "within_7": 0.26644,
+   "within_30": 0.53902,
+   "within_90": 0.72854
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2024-08-01",
+   "events": 1940,
+   "within_7": 0.28351,
+   "within_30": 0.5268,
+   "within_90": 0.72526
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2024-09-01",
+   "events": 1783,
+   "within_7": 0.30791,
+   "within_30": 0.51598,
+   "within_90": 0.73079
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2024-10-01",
+   "events": 1837,
+   "within_7": 0.26184,
+   "within_30": 0.49755,
+   "within_90": 0.69788
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2024-11-01",
+   "events": 1697,
+   "within_7": 0.26458,
+   "within_30": 0.52622,
+   "within_90": 0.71892
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2024-12-01",
+   "events": 1730,
+   "within_7": 0.23179,
+   "within_30": 0.47514,
+   "within_90": 0.68497
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-01-01",
+   "events": 1523,
+   "within_7": 0.20552,
+   "within_30": 0.46093,
+   "within_90": 0.67498
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-02-01",
+   "events": 1405,
+   "within_7": 0.2484,
+   "within_30": 0.47687,
+   "within_90": 0.69395
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-03-01",
+   "events": 1477,
+   "within_7": 0.23968,
+   "within_30": 0.47393,
+   "within_90": 0.67976
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-04-01",
+   "events": 1397,
+   "within_7": 0.26915,
+   "within_30": 0.50179,
+   "within_90": 0.69506
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-05-01",
+   "events": 1549,
+   "within_7": 0.28147,
+   "within_30": 0.50936,
+   "within_90": 0.70626
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-06-01",
+   "events": 1515,
+   "within_7": 0.27723,
+   "within_30": 0.49307,
+   "within_90": 0.69373
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-07-01",
+   "events": 1470,
+   "within_7": 0.27687,
+   "within_30": 0.50884,
+   "within_90": 0.7068
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-08-01",
+   "events": 1567,
+   "within_7": 0.29994,
+   "within_30": 0.51627,
+   "within_90": 0.70708
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-09-01",
+   "events": 1470,
+   "within_7": 0.30544,
+   "within_30": 0.52177,
+   "within_90": 0.71293
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-10-01",
+   "events": 1451,
+   "within_7": 0.27085,
+   "within_30": 0.50724,
+   "within_90": 0.69056
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-11-01",
+   "events": 1411,
+   "within_7": 0.2849,
+   "within_30": 0.50035,
+   "within_90": 0.69596
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2025-12-01",
+   "events": 1548,
+   "within_7": 0.32106,
+   "within_30": 0.51421,
+   "within_90": 0.69186
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2026-01-01",
+   "events": 1279,
+   "within_7": 0.26427,
+   "within_30": 0.45973,
+   "within_90": 0.65051
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2026-02-01",
+   "events": 1085,
+   "within_7": 0.26175,
+   "within_30": 0.46636,
+   "within_90": 0.67281
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2026-03-01",
+   "events": 1163,
+   "within_7": 0.26311,
+   "within_30": 0.50903,
+   "within_90": 0.68444
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2026-04-01",
+   "events": 1151,
+   "within_7": 0.25022,
+   "within_30": 0.48306,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2026-05-01",
+   "events": 1255,
+   "within_7": 0.29163,
+   "within_30": 0.47809,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "theft",
+   "month": "2026-06-01",
+   "events": 873,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2024-07-01",
+   "events": 514,
+   "within_7": 0.08366,
+   "within_30": 0.25292,
+   "within_90": 0.46109
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2024-08-01",
+   "events": 540,
+   "within_7": 0.07963,
+   "within_30": 0.23148,
+   "within_90": 0.43519
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2024-09-01",
+   "events": 536,
+   "within_7": 0.10448,
+   "within_30": 0.26866,
+   "within_90": 0.45336
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2024-10-01",
+   "events": 547,
+   "within_7": 0.09324,
+   "within_30": 0.27971,
+   "within_90": 0.46618
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2024-11-01",
+   "events": 456,
+   "within_7": 0.0614,
+   "within_30": 0.21711,
+   "within_90": 0.43421
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2024-12-01",
+   "events": 460,
+   "within_7": 0.05217,
+   "within_30": 0.24348,
+   "within_90": 0.39783
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-01-01",
+   "events": 488,
+   "within_7": 0.08811,
+   "within_30": 0.20082,
+   "within_90": 0.39754
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-02-01",
+   "events": 417,
+   "within_7": 0.11511,
+   "within_30": 0.23981,
+   "within_90": 0.45324
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-03-01",
+   "events": 443,
+   "within_7": 0.06095,
+   "within_30": 0.20316,
+   "within_90": 0.45372
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-04-01",
+   "events": 432,
+   "within_7": 0.07639,
+   "within_30": 0.21991,
+   "within_90": 0.40046
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-05-01",
+   "events": 484,
+   "within_7": 0.07851,
+   "within_30": 0.20868,
+   "within_90": 0.39256
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-06-01",
+   "events": 408,
+   "within_7": 0.10294,
+   "within_30": 0.23529,
+   "within_90": 0.40441
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-07-01",
+   "events": 445,
+   "within_7": 0.0809,
+   "within_30": 0.2,
+   "within_90": 0.38652
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-08-01",
+   "events": 432,
+   "within_7": 0.10185,
+   "within_30": 0.23843,
+   "within_90": 0.41435
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-09-01",
+   "events": 430,
+   "within_7": 0.08372,
+   "within_30": 0.21395,
+   "within_90": 0.39535
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-10-01",
+   "events": 423,
+   "within_7": 0.08983,
+   "within_30": 0.22222,
+   "within_90": 0.38298
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-11-01",
+   "events": 405,
+   "within_7": 0.07654,
+   "within_30": 0.2321,
+   "within_90": 0.40494
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2025-12-01",
+   "events": 401,
+   "within_7": 0.07232,
+   "within_30": 0.20948,
+   "within_90": 0.41147
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2026-01-01",
+   "events": 329,
+   "within_7": 0.07903,
+   "within_30": 0.22492,
+   "within_90": 0.43161
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2026-02-01",
+   "events": 332,
+   "within_7": 0.06024,
+   "within_30": 0.17771,
+   "within_90": 0.35241
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2026-03-01",
+   "events": 360,
+   "within_7": 0.06389,
+   "within_30": 0.21111,
+   "within_90": 0.41111
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2026-04-01",
+   "events": 373,
+   "within_7": 0.05094,
+   "within_30": 0.1689,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2026-05-01",
+   "events": 324,
+   "within_7": 0.07099,
+   "within_30": 0.20679,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "vandalism",
+   "month": "2026-06-01",
+   "events": 310,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2024-07-01",
+   "events": 596,
+   "within_7": 0.10403,
+   "within_30": 0.24664,
+   "within_90": 0.43792
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2024-08-01",
+   "events": 602,
+   "within_7": 0.07641,
+   "within_30": 0.19934,
+   "within_90": 0.3887
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2024-09-01",
+   "events": 559,
+   "within_7": 0.0805,
+   "within_30": 0.20215,
+   "within_90": 0.37388
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2024-10-01",
+   "events": 511,
+   "within_7": 0.07632,
+   "within_30": 0.18395,
+   "within_90": 0.36008
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2024-11-01",
+   "events": 423,
+   "within_7": 0.04965,
+   "within_30": 0.14657,
+   "within_90": 0.3026
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2024-12-01",
+   "events": 454,
+   "within_7": 0.03084,
+   "within_30": 0.14537,
+   "within_90": 0.34361
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-01-01",
+   "events": 426,
+   "within_7": 0.03521,
+   "within_30": 0.15493,
+   "within_90": 0.30047
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-02-01",
+   "events": 366,
+   "within_7": 0.06284,
+   "within_30": 0.16393,
+   "within_90": 0.27869
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-03-01",
+   "events": 356,
+   "within_7": 0.07303,
+   "within_30": 0.15169,
+   "within_90": 0.32022
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-04-01",
+   "events": 290,
+   "within_7": 0.05172,
+   "within_30": 0.16897,
+   "within_90": 0.32759
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-05-01",
+   "events": 350,
+   "within_7": 0.05143,
+   "within_30": 0.11143,
+   "within_90": 0.31143
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-06-01",
+   "events": 308,
+   "within_7": 0.03896,
+   "within_30": 0.12662,
+   "within_90": 0.26948
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-07-01",
+   "events": 324,
+   "within_7": 0.03704,
+   "within_30": 0.10185,
+   "within_90": 0.25926
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-08-01",
+   "events": 323,
+   "within_7": 0.08359,
+   "within_30": 0.15789,
+   "within_90": 0.30031
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-09-01",
+   "events": 315,
+   "within_7": 0.0381,
+   "within_30": 0.15238,
+   "within_90": 0.29206
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-10-01",
+   "events": 295,
+   "within_7": 0.0339,
+   "within_30": 0.14237,
+   "within_90": 0.30508
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-11-01",
+   "events": 264,
+   "within_7": 0.04545,
+   "within_30": 0.11742,
+   "within_90": 0.25379
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2025-12-01",
+   "events": 267,
+   "within_7": 0.0412,
+   "within_30": 0.14981,
+   "within_90": 0.26217
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2026-01-01",
+   "events": 253,
+   "within_7": 0.02372,
+   "within_30": 0.11858,
+   "within_90": 0.23715
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2026-02-01",
+   "events": 248,
+   "within_7": 0.04032,
+   "within_30": 0.10484,
+   "within_90": 0.29032
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2026-03-01",
+   "events": 258,
+   "within_7": 0.02713,
+   "within_30": 0.15891,
+   "within_90": 0.31008
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2026-04-01",
+   "events": 273,
+   "within_7": 0.03663,
+   "within_30": 0.11722,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2026-05-01",
+   "events": 265,
+   "within_7": 0.06792,
+   "within_30": 0.15094,
+   "within_90": null
+  },
+  {
+   "city": "sf",
+   "kind": "vehicle_theft",
+   "month": "2026-06-01",
+   "events": 224,
+   "within_7": null,
+   "within_30": null,
+   "within_90": null
+  }
+ ]
+}

@@ -258,7 +258,7 @@ export function MapSection() {
           <div className="inline-block rounded-lg bg-background/80 px-4 py-3 backdrop-blur">
             <ChapterIntro>
               <Reveal>
-                <p className="text-sm uppercase tracking-[0.3em] text-muted">Chapter 03 &middot; The City</p>
+                <p className="text-sm uppercase tracking-[0.3em] text-muted">By neighborhood</p>
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 className="mt-2 max-w-xl font-display text-3xl font-medium tracking-tight sm:text-4xl">

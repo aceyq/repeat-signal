@@ -50,7 +50,7 @@ export function TrendsSection({
     <section id="chapter-4" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-32">
       <ChapterIntro>
         <Reveal>
-          <p className="text-sm uppercase tracking-[0.3em] text-muted">Chapter 04 &middot; The Data</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-muted">Over time</p>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="mt-4 max-w-xl font-display text-3xl font-medium tracking-tight sm:text-4xl">
@@ -95,8 +95,7 @@ export function TrendsSection({
           <MonthlyTrendChart data={monthlyTrends} entranceDelay={700} />
         </div>
         <p className="mt-3 text-sm text-muted">
-          Complete months only. New York&apos;s public data ended in March 2026 when this was
-          downloaded, three months before the other two cities.
+          Complete months only. New York&apos;s file ended in March 2026 when this was downloaded.
         </p>
       </Reveal>
 

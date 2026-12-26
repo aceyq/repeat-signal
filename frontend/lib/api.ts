@@ -37,22 +37,33 @@ async function apiFetch<T>(path: string, params?: Record<string, string | number
   return response.json() as Promise<T>;
 }
 
+type AggregateFilters = {
+  city?: City;
+  category?: string;
+  neighborhood_id?: string;
+  start_date?: string;
+  end_date?: string;
+};
+
+const PAGE_SIZE = 20000; // the API's maximum per request
+
 export const api = {
+  /** Every matching row. One city can have more rows than the API returns at once, and
+   * stopping at the first page made the totals too low (Chicago showed 384,297 of 474,941). */
+  getAllAggregates: async (filters?: AggregateFilters): Promise<AggregateRow[]> => {
+    const rows: AggregateRow[] = [];
+    for (;;) {
+      const page = await apiFetch<AggregateRow[]>("/api/aggregates", { ...filters, limit: PAGE_SIZE, offset: rows.length });
+      rows.push(...page);
+      if (page.length < PAGE_SIZE) return rows;
+    }
+  },
   getSummary: () => apiFetch<Summary>("/api/summary"),
   getCities: () => apiFetch<CityStats[]>("/api/cities"),
   getCategories: () => apiFetch<CategoryStats[]>("/api/categories"),
   getNeighborhoods: (city?: City) =>
     apiFetch<NeighborhoodSummary[]>("/api/neighborhoods", { city }),
   getNeighborhood: (id: string) => apiFetch<NeighborhoodDetail>(`/api/neighborhoods/${id}`),
-  getAggregates: (filters?: {
-    city?: City;
-    category?: string;
-    neighborhood_id?: string;
-    start_date?: string;
-    end_date?: string;
-    limit?: number;
-    offset?: number;
-  }) => apiFetch<AggregateRow[]>("/api/aggregates", filters),
   getMonthlyTrends: (filters?: { city?: City; category?: string }) =>
     apiFetch<MonthlyTrend[]>("/api/trends/monthly", filters),
   getCategoryTrends: (city?: City) => apiFetch<CategoryTrend[]>("/api/trends/categories", { city }),

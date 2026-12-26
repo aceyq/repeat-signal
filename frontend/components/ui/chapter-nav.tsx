@@ -6,10 +6,13 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 const CHAPTERS = [
   { id: "chapter-1", number: "01", label: "The Call" },
   { id: "chapter-2", number: "02", label: "The Response" },
-  { id: "chapter-3", number: "03", label: "The City" },
-  { id: "chapter-4", number: "04", label: "The Data" },
-  { id: "chapter-5", number: "05", label: "The Stories" },
-  { id: "chapter-6", number: "06", label: "Explore" },
+  { id: "chapter-3", number: "03", label: "The Record" },
+  { id: "chapter-4", number: "04", label: "The Crowd" },
+  { id: "chapter-5", number: "05", label: "The Shuffle" },
+  { id: "chapter-6", number: "06", label: "The Signal" },
+  { id: "chapter-7", number: "07", label: "The Doubt" },
+  { id: "chapter-8", number: "08", label: "The Decision" },
+  { id: "chapter-9", number: "09", label: "The Stories" },
 ];
 
 /**

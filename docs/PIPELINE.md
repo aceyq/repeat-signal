@@ -89,7 +89,7 @@ python3 build_aggregates.py
 > **Correction, 2026-12-25.** San Francisco's "Missing Person" label was mapped to `kidnapping`,
 > which put 4,794 missing-person reports in that category. It now maps to `other_administrative`.
 > `scripts/correct_sf_missing_person.py` applied the same change to the committed aggregate table,
-> which went from 98,759 to 97,975 rows. The total is still 1,652,117. See `docs/AI_OVERSIGHT.md`.
+> which went from 98,759 to 97,975 rows. The total is still 1,652,117. See `docs/DATA_QUALITY.md`.
 
 ## Category taxonomy
 

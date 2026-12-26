@@ -1,5 +1,7 @@
 # Data Dictionary — Milestone 1 Findings
 
+> **Correction, 2026-12-26.** San Francisco's file has one row per offense code, not per report. `row_id` is the 7-digit report id followed by a 5-digit code. See [DATA_QUALITY.md](DATA_QUALITY.md) for this and other source problems.
+
 Generated from live API samples (20,000 rows per city, most-recent-first) pulled and explored in `notebooks/01_chicago_data_exploration.ipynb`, `02_nyc_data_exploration.ipynb`, and `03_sf_data_exploration.ipynb` on 2026-07-03. This documents what the data **actually** looks like, superseding any assumptions in earlier drafts of `docs/DATA_SOURCES.md`.
 
 ## Cross-city comparison

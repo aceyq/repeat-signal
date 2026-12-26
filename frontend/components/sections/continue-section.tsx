@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { DispatchBadge } from "@/components/dispatch/dispatch-badge";
@@ -88,8 +87,7 @@ export function ContinueSection() {
 
       <Reveal delay={0.2} className="mt-16 border-t border-border pt-8">
         <p className="text-sm text-muted">
-          Built end to end &mdash; data pipeline, backend, and this page &mdash; and documented at
-          every step in the project&apos;s{" "}
+          The analysis, its tests, and how AI tools were used are documented in the project&apos;s{" "}
           <a
             href="https://github.com/aceyq/repeat-signal"
             target="_blank"
@@ -98,10 +96,6 @@ export function ContinueSection() {
           >
             GitHub repository
           </a>
-          .{" "}
-          <Link href="/oversight" className="underline decoration-border underline-offset-4 hover:text-accent">
-            See how AI-written claims are checked against the data
-          </Link>
           .
         </p>
       </Reveal>

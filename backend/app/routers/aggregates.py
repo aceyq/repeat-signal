@@ -39,7 +39,7 @@ def list_aggregates(
     if end_date is not None:
         query = query.where(MonthlyAggregate.year_month <= end_date)
 
-    query = query.order_by(MonthlyAggregate.year_month).limit(limit).offset(offset)
+    query = query.order_by(MonthlyAggregate.year_month, MonthlyAggregate.id).limit(limit).offset(offset)
     rows = db.execute(query).scalars().all()
     return [AggregateRowOut.model_validate(row) for row in rows]
 
