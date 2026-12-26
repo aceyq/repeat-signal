@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
@@ -9,6 +9,10 @@ from app.models import MonthlyAggregate
 from app.schemas import CategoryTrendOut, MonthlyTrendOut
 
 router = APIRouter(prefix="/api/trends", tags=["trends"])
+
+# Update both when the pipeline is re-run. Keep in step with scripts/ai_checks/coverage.py.
+DATA_WINDOW_START = date(2024, 7, 5)
+DATA_PULLED = date(2026, 7, 5)
 
 
 @router.get("/monthly", response_model=list[MonthlyTrendOut])
@@ -22,13 +26,14 @@ def get_monthly_trends(
     category, unless one is specified). Shaped directly for the Milestone 7 time-series
     chart -- small enough (city-months, not city-neighborhood-months) to fetch in full.
 
-    Excludes the current calendar month: whichever month the pipeline was last run in
-    is necessarily incomplete (only however many days had elapsed at pull time), which
-    showed up as e.g. San Francisco's "July 2026" bucket sitting at ~430 incidents
-    against a normal month of ~7,500-8,000 -- not a real drop, just a partial month. A
-    monthly time series should only ever plot fully-elapsed months.
+    Leaves out partial months: the month the two-year window opened in and the month
+    the data was pulled in. This is measured against DATA_PULLED, not today's date.
+    It used to skip "the current month", which only worked until the calendar moved
+    on: from August 2026 the chart showed San Francisco falling to 427 reports, when
+    the data simply held a few days of July.
     """
-    current_month_start = date.today().replace(day=1)
+    first_full_month = (DATA_WINDOW_START.replace(day=1) + timedelta(days=32)).replace(day=1)
+    pull_month = DATA_PULLED.replace(day=1)
 
     query = (
         select(
@@ -36,7 +41,8 @@ def get_monthly_trends(
             MonthlyAggregate.year_month,
             func.sum(MonthlyAggregate.incident_count).label("incident_count"),
         )
-        .where(MonthlyAggregate.year_month < current_month_start)
+        .where(MonthlyAggregate.year_month >= first_full_month)
+        .where(MonthlyAggregate.year_month < pull_month)
         .group_by(MonthlyAggregate.city, MonthlyAggregate.year_month)
     )
     if city is not None:

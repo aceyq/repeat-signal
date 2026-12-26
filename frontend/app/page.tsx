@@ -1,4 +1,5 @@
-import { api } from "@/lib/api";
+import snapshot from "@/data/site-snapshot.json";
+import type { CategoryStats, CategoryTrend, MonthlyTrend, Summary } from "@/lib/types";
 import { FilterProvider } from "@/lib/filter-context";
 import { ChapterNav } from "@/components/ui/chapter-nav";
 import { CallChapter } from "@/components/sections/call-chapter";
@@ -12,14 +13,18 @@ import { CaseStudiesSection } from "@/components/sections/case-studies-section";
 import { ExploreChapter } from "@/components/sections/explore-chapter";
 import { ContinueSection } from "@/components/sections/continue-section";
 
-export default async function Home() {
-  const [summary, monthlyTrends, categoryTrends, categories] = await Promise.all([
-    api.getSummary(),
-    api.getMonthlyTrends(),
-    api.getCategoryTrends(),
-    api.getCategories(),
-  ]);
+// The data only changes when the pipeline is re-run, so the homepage reads a committed
+// snapshot of it and loads right away, even while the free-tier backend is asleep. The
+// map and filters still call the API. backend/tests/test_trends.py checks that this
+// snapshot and the API agree.
+const { summary, monthlyTrends, categoryTrends, categories } = snapshot as {
+  summary: Summary;
+  monthlyTrends: MonthlyTrend[];
+  categoryTrends: CategoryTrend[];
+  categories: CategoryStats[];
+};
 
+export default function Home() {
   return (
     <FilterProvider>
       <ChapterNav />

@@ -1,0 +1,740 @@
+{
+ "summary": {
+  "total_incidents": 1652117,
+  "date_range_start": "2024-07-01",
+  "date_range_end": "2026-07-01",
+  "cities": [
+   {
+    "city": "chicago",
+    "incident_count": 474941,
+    "date_range_start": "2024-07-01",
+    "date_range_end": "2026-06-01",
+    "chicago_domestic_flag_count": 89561
+   },
+   {
+    "city": "nyc",
+    "incident_count": 985445,
+    "date_range_start": "2024-07-01",
+    "date_range_end": "2026-03-01",
+    "chicago_domestic_flag_count": null
+   },
+   {
+    "city": "sf",
+    "incident_count": 191731,
+    "date_range_start": "2024-07-01",
+    "date_range_end": "2026-07-01",
+    "chicago_domestic_flag_count": null
+   }
+  ]
+ },
+ "monthlyTrends": [
+  {
+   "city": "chicago",
+   "year_month": "2024-08-01",
+   "incident_count": 23007
+  },
+  {
+   "city": "chicago",
+   "year_month": "2024-09-01",
+   "incident_count": 22990
+  },
+  {
+   "city": "chicago",
+   "year_month": "2024-10-01",
+   "incident_count": 22497
+  },
+  {
+   "city": "chicago",
+   "year_month": "2024-11-01",
+   "incident_count": 19738
+  },
+  {
+   "city": "chicago",
+   "year_month": "2024-12-01",
+   "incident_count": 19616
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-01-01",
+   "incident_count": 18521
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-02-01",
+   "incident_count": 16547
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-03-01",
+   "incident_count": 19791
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-04-01",
+   "incident_count": 19670
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-05-01",
+   "incident_count": 20512
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-06-01",
+   "incident_count": 21131
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-07-01",
+   "incident_count": 22672
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-08-01",
+   "incident_count": 21338
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-09-01",
+   "incident_count": 20356
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-10-01",
+   "incident_count": 20998
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-11-01",
+   "incident_count": 18427
+  },
+  {
+   "city": "chicago",
+   "year_month": "2025-12-01",
+   "incident_count": 17518
+  },
+  {
+   "city": "chicago",
+   "year_month": "2026-01-01",
+   "incident_count": 16918
+  },
+  {
+   "city": "chicago",
+   "year_month": "2026-02-01",
+   "incident_count": 16479
+  },
+  {
+   "city": "chicago",
+   "year_month": "2026-03-01",
+   "incident_count": 19030
+  },
+  {
+   "city": "chicago",
+   "year_month": "2026-04-01",
+   "incident_count": 18991
+  },
+  {
+   "city": "chicago",
+   "year_month": "2026-05-01",
+   "incident_count": 20841
+  },
+  {
+   "city": "chicago",
+   "year_month": "2026-06-01",
+   "incident_count": 16554
+  },
+  {
+   "city": "nyc",
+   "year_month": "2024-08-01",
+   "incident_count": 50194
+  },
+  {
+   "city": "nyc",
+   "year_month": "2024-09-01",
+   "incident_count": 48873
+  },
+  {
+   "city": "nyc",
+   "year_month": "2024-10-01",
+   "incident_count": 50626
+  },
+  {
+   "city": "nyc",
+   "year_month": "2024-11-01",
+   "incident_count": 47250
+  },
+  {
+   "city": "nyc",
+   "year_month": "2024-12-01",
+   "incident_count": 44438
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-01-01",
+   "incident_count": 46423
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-02-01",
+   "incident_count": 42330
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-03-01",
+   "incident_count": 48970
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-04-01",
+   "incident_count": 48757
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-05-01",
+   "incident_count": 51031
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-06-01",
+   "incident_count": 49009
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-07-01",
+   "incident_count": 50163
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-08-01",
+   "incident_count": 49436
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-09-01",
+   "incident_count": 48962
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-10-01",
+   "incident_count": 49434
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-11-01",
+   "incident_count": 46176
+  },
+  {
+   "city": "nyc",
+   "year_month": "2025-12-01",
+   "incident_count": 42890
+  },
+  {
+   "city": "nyc",
+   "year_month": "2026-01-01",
+   "incident_count": 43539
+  },
+  {
+   "city": "nyc",
+   "year_month": "2026-02-01",
+   "incident_count": 38681
+  },
+  {
+   "city": "nyc",
+   "year_month": "2026-03-01",
+   "incident_count": 44004
+  },
+  {
+   "city": "sf",
+   "year_month": "2024-08-01",
+   "incident_count": 9533
+  },
+  {
+   "city": "sf",
+   "year_month": "2024-09-01",
+   "incident_count": 9150
+  },
+  {
+   "city": "sf",
+   "year_month": "2024-10-01",
+   "incident_count": 9238
+  },
+  {
+   "city": "sf",
+   "year_month": "2024-11-01",
+   "incident_count": 8035
+  },
+  {
+   "city": "sf",
+   "year_month": "2024-12-01",
+   "incident_count": 8102
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-01-01",
+   "incident_count": 8403
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-02-01",
+   "incident_count": 7768
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-03-01",
+   "incident_count": 8301
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-04-01",
+   "incident_count": 7780
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-05-01",
+   "incident_count": 8185
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-06-01",
+   "incident_count": 7457
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-07-01",
+   "incident_count": 7975
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-08-01",
+   "incident_count": 8217
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-09-01",
+   "incident_count": 7845
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-10-01",
+   "incident_count": 8211
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-11-01",
+   "incident_count": 7811
+  },
+  {
+   "city": "sf",
+   "year_month": "2025-12-01",
+   "incident_count": 7488
+  },
+  {
+   "city": "sf",
+   "year_month": "2026-01-01",
+   "incident_count": 7273
+  },
+  {
+   "city": "sf",
+   "year_month": "2026-02-01",
+   "incident_count": 6654
+  },
+  {
+   "city": "sf",
+   "year_month": "2026-03-01",
+   "incident_count": 7492
+  },
+  {
+   "city": "sf",
+   "year_month": "2026-04-01",
+   "incident_count": 7411
+  },
+  {
+   "city": "sf",
+   "year_month": "2026-05-01",
+   "incident_count": 8066
+  },
+  {
+   "city": "sf",
+   "year_month": "2026-06-01",
+   "incident_count": 6470
+  }
+ ],
+ "categoryTrends": [
+  {
+   "city": "chicago",
+   "category": "arson",
+   "incident_count": 773
+  },
+  {
+   "city": "chicago",
+   "category": "assault_battery",
+   "incident_count": 128194
+  },
+  {
+   "city": "chicago",
+   "category": "burglary",
+   "incident_count": 21003
+  },
+  {
+   "city": "chicago",
+   "category": "criminal_damage_vandalism",
+   "incident_count": 52086
+  },
+  {
+   "city": "chicago",
+   "category": "domestic_family_related",
+   "incident_count": 3051
+  },
+  {
+   "city": "chicago",
+   "category": "fraud_deception",
+   "incident_count": 29115
+  },
+  {
+   "city": "chicago",
+   "category": "homicide",
+   "incident_count": 951
+  },
+  {
+   "city": "chicago",
+   "category": "human_trafficking",
+   "incident_count": 39
+  },
+  {
+   "city": "chicago",
+   "category": "kidnapping",
+   "incident_count": 192
+  },
+  {
+   "city": "chicago",
+   "category": "motor_vehicle_theft",
+   "incident_count": 36371
+  },
+  {
+   "city": "chicago",
+   "category": "narcotics_drug",
+   "incident_count": 13500
+  },
+  {
+   "city": "chicago",
+   "category": "other_administrative",
+   "incident_count": 34171
+  },
+  {
+   "city": "chicago",
+   "category": "prostitution_commercial_sex",
+   "incident_count": 432
+  },
+  {
+   "city": "chicago",
+   "category": "public_order_disorderly",
+   "incident_count": 2561
+  },
+  {
+   "city": "chicago",
+   "category": "robbery",
+   "incident_count": 12445
+  },
+  {
+   "city": "chicago",
+   "category": "sexual_offense",
+   "incident_count": 6000
+  },
+  {
+   "city": "chicago",
+   "category": "stalking_harassment",
+   "incident_count": 1510
+  },
+  {
+   "city": "chicago",
+   "category": "theft",
+   "incident_count": 110129
+  },
+  {
+   "city": "chicago",
+   "category": "trespass",
+   "incident_count": 10498
+  },
+  {
+   "city": "chicago",
+   "category": "weapons",
+   "incident_count": 11920
+  },
+  {
+   "city": "nyc",
+   "category": "arson",
+   "incident_count": 786
+  },
+  {
+   "city": "nyc",
+   "category": "assault_battery",
+   "incident_count": 158910
+  },
+  {
+   "city": "nyc",
+   "category": "burglary",
+   "incident_count": 22712
+  },
+  {
+   "city": "nyc",
+   "category": "criminal_damage_vandalism",
+   "incident_count": 62383
+  },
+  {
+   "city": "nyc",
+   "category": "domestic_family_related",
+   "incident_count": 230
+  },
+  {
+   "city": "nyc",
+   "category": "fraud_deception",
+   "incident_count": 24428
+  },
+  {
+   "city": "nyc",
+   "category": "homicide",
+   "incident_count": 564
+  },
+  {
+   "city": "nyc",
+   "category": "kidnapping",
+   "incident_count": 240
+  },
+  {
+   "city": "nyc",
+   "category": "motor_vehicle_theft",
+   "incident_count": 26955
+  },
+  {
+   "city": "nyc",
+   "category": "narcotics_drug",
+   "incident_count": 31632
+  },
+  {
+   "city": "nyc",
+   "category": "other_administrative",
+   "incident_count": 66138
+  },
+  {
+   "city": "nyc",
+   "category": "prostitution_commercial_sex",
+   "incident_count": 943
+  },
+  {
+   "city": "nyc",
+   "category": "public_order_disorderly",
+   "incident_count": 31246
+  },
+  {
+   "city": "nyc",
+   "category": "robbery",
+   "incident_count": 26106
+  },
+  {
+   "city": "nyc",
+   "category": "sexual_offense",
+   "incident_count": 18205
+  },
+  {
+   "city": "nyc",
+   "category": "stalking_harassment",
+   "incident_count": 147454
+  },
+  {
+   "city": "nyc",
+   "category": "theft",
+   "incident_count": 292835
+  },
+  {
+   "city": "nyc",
+   "category": "traffic",
+   "incident_count": 50985
+  },
+  {
+   "city": "nyc",
+   "category": "trespass",
+   "incident_count": 7075
+  },
+  {
+   "city": "nyc",
+   "category": "weapons",
+   "incident_count": 15618
+  },
+  {
+   "city": "sf",
+   "category": "arson",
+   "incident_count": 556
+  },
+  {
+   "city": "sf",
+   "category": "assault_battery",
+   "incident_count": 14879
+  },
+  {
+   "city": "sf",
+   "category": "burglary",
+   "incident_count": 9546
+  },
+  {
+   "city": "sf",
+   "category": "criminal_damage_vandalism",
+   "incident_count": 12407
+  },
+  {
+   "city": "sf",
+   "category": "domestic_family_related",
+   "incident_count": 3191
+  },
+  {
+   "city": "sf",
+   "category": "fraud_deception",
+   "incident_count": 7747
+  },
+  {
+   "city": "sf",
+   "category": "homicide",
+   "incident_count": 91
+  },
+  {
+   "city": "sf",
+   "category": "human_trafficking",
+   "incident_count": 24
+  },
+  {
+   "city": "sf",
+   "category": "motor_vehicle_theft",
+   "incident_count": 15302
+  },
+  {
+   "city": "sf",
+   "category": "narcotics_drug",
+   "incident_count": 13450
+  },
+  {
+   "city": "sf",
+   "category": "other_administrative",
+   "incident_count": 57994
+  },
+  {
+   "city": "sf",
+   "category": "prostitution_commercial_sex",
+   "incident_count": 209
+  },
+  {
+   "city": "sf",
+   "category": "public_order_disorderly",
+   "incident_count": 5122
+  },
+  {
+   "city": "sf",
+   "category": "robbery",
+   "incident_count": 3731
+  },
+  {
+   "city": "sf",
+   "category": "sexual_offense",
+   "incident_count": 227
+  },
+  {
+   "city": "sf",
+   "category": "theft",
+   "incident_count": 41694
+  },
+  {
+   "city": "sf",
+   "category": "traffic",
+   "incident_count": 2604
+  },
+  {
+   "city": "sf",
+   "category": "weapons",
+   "incident_count": 2957
+  }
+ ],
+ "categories": [
+  {
+   "category": "theft",
+   "incident_count": 444658
+  },
+  {
+   "category": "assault_battery",
+   "incident_count": 301983
+  },
+  {
+   "category": "other_administrative",
+   "incident_count": 158303
+  },
+  {
+   "category": "stalking_harassment",
+   "incident_count": 148964
+  },
+  {
+   "category": "criminal_damage_vandalism",
+   "incident_count": 126876
+  },
+  {
+   "category": "motor_vehicle_theft",
+   "incident_count": 78628
+  },
+  {
+   "category": "fraud_deception",
+   "incident_count": 61290
+  },
+  {
+   "category": "narcotics_drug",
+   "incident_count": 58582
+  },
+  {
+   "category": "traffic",
+   "incident_count": 53589
+  },
+  {
+   "category": "burglary",
+   "incident_count": 53261
+  },
+  {
+   "category": "robbery",
+   "incident_count": 42282
+  },
+  {
+   "category": "public_order_disorderly",
+   "incident_count": 38929
+  },
+  {
+   "category": "weapons",
+   "incident_count": 30495
+  },
+  {
+   "category": "sexual_offense",
+   "incident_count": 24432
+  },
+  {
+   "category": "trespass",
+   "incident_count": 17573
+  },
+  {
+   "category": "domestic_family_related",
+   "incident_count": 6472
+  },
+  {
+   "category": "arson",
+   "incident_count": 2115
+  },
+  {
+   "category": "homicide",
+   "incident_count": 1606
+  },
+  {
+   "category": "prostitution_commercial_sex",
+   "incident_count": 1584
+  },
+  {
+   "category": "kidnapping",
+   "incident_count": 432
+  },
+  {
+   "category": "human_trafficking",
+   "incident_count": 63
+  }
+ ]
+}

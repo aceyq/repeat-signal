@@ -94,6 +94,10 @@ export function TrendsSection({
         <div className="mt-4 rounded-lg border border-border bg-surface p-4">
           <MonthlyTrendChart data={monthlyTrends} entranceDelay={700} />
         </div>
+        <p className="mt-3 text-sm text-muted">
+          Complete months only. New York&apos;s public data ended in March 2026 when this was
+          downloaded, three months before the other two cities.
+        </p>
       </Reveal>
 
       <div className="mt-28">

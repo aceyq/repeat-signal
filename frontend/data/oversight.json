@@ -1,0 +1,1129 @@
+{
+ "dataPulled": "2026-07-05",
+ "claimsAuthor": "Claude (Anthropic)",
+ "claimsWritten": "2026-12-25",
+ "records": 1652117,
+ "rows": 97975,
+ "drafts": [
+  {
+   "id": "d01",
+   "text": "The three cities' records add up to 1,652,117 reports.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) over all rows",
+   "expected": "1,652,117",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) over all rows",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 1,652,117.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d02",
+   "text": "New York accounts for 985,445 of the reports.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) WHERE city = nyc",
+   "expected": "985,445",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = nyc",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 985,445.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d03",
+   "text": "Assault is the most common category in Chicago, at 27.0% of its reports.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "Largest category WHERE city = chicago",
+   "expected": "assault_battery, 27.0%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "Largest category WHERE city = chicago",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: assault_battery, 27.0%.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d04",
+   "text": "Theft is the most common category in New York, at 29.7% of its reports.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "Largest category WHERE city = nyc",
+   "expected": "theft, 29.7%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "Largest category WHERE city = nyc",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: theft, 29.7%.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d05",
+   "text": "Theft makes up 23.2% of reports in Chicago, 29.7% in New York, and 21.7% in San Francisco.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "theft as a share of each city's total, in the order named",
+   "expected": "23.2%, 29.7%, 21.7%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "theft as a share of each city's total, in the order named",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 23.2%, 29.7%, 21.7%.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d06",
+   "text": "Motor vehicle theft makes up 7.7% of reports in Chicago, 2.7% in New York, and 8.0% in San Francisco.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "motor_vehicle_theft as a share of each city's total, in the order named",
+   "expected": "7.7%, 2.7%, 8.0%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "motor_vehicle_theft as a share of each city's total, in the order named",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 7.7%, 2.7%, 8.0%.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d07",
+   "text": "In Chicago, reported burglaries rose 103.8% from March 2025 to March 2026.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) WHERE city = chicago and category = burglary, Mar 2025 vs Mar 2026",
+   "expected": "103.8%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Check the dates",
+     "detail": "Both months are complete for this city.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = chicago and category = burglary, Mar 2025 vs Mar 2026",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 103.8%.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d08",
+   "text": "In New York, reported thefts fell 17.6% from March 2025 to March 2026.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) WHERE city = nyc and category = theft, Mar 2025 vs Mar 2026",
+   "expected": "17.6%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Check the dates",
+     "detail": "Both months are complete for this city.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = nyc and category = theft, Mar 2025 vs Mar 2026",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 17.6%.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d09",
+   "text": "In San Francisco, reported motor vehicle thefts fell from 1,048 in August 2024 to 565 in August 2025.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) WHERE city = sf and category = motor_vehicle_theft, Aug 2024 vs Aug 2025",
+   "expected": "1,048, 565",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Check the dates",
+     "detail": "Both months are complete for this city.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = sf and category = motor_vehicle_theft, Aug 2024 vs Aug 2025",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 1,048, 565.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d10",
+   "text": "Chicago's records include 951 homicides.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) WHERE city = chicago and category = homicide",
+   "expected": "951",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = chicago and category = homicide",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 951.",
+     "ok": true
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d11",
+   "text": "These records leave out every incident that nobody reported.",
+   "verdict": "human",
+   "reason": "The checker can't tie this sentence to a figure it knows how to compute.",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Work out what to compute",
+     "detail": "No rule covers this sentence.",
+     "ok": null
+    }
+   ],
+   "planted": false,
+   "review": null
+  },
+  {
+   "id": "d12",
+   "text": "Together, Chicago and New York recorded 432 kidnappings.",
+   "verdict": "human",
+   "reason": "The checker can't tie this sentence to a figure it knows how to compute.",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Work out what to compute",
+     "detail": "No rule covers this sentence.",
+     "ok": null
+    }
+   ],
+   "planted": false,
+   "review": null
+  }
+ ],
+ "planted": [
+  {
+   "id": "p01",
+   "kind": "Swapped digits",
+   "text": "New York accounts for 958,445 of the reports.",
+   "verdict": "block",
+   "reason": "Wrong number: says 958,445, data says 985,445.",
+   "query": "SUM(incident_count) WHERE city = nyc",
+   "expected": "985,445",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = nyc",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "says 958,445, data says 985,445",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p02",
+   "kind": "Swapped cities",
+   "text": "Theft makes up 29.7% of reports in Chicago, 23.2% in New York, and 21.7% in San Francisco.",
+   "verdict": "block",
+   "reason": "Wrong number: says 29.7%, data says 23.2%; says 23.2%, data says 29.7%.",
+   "query": "theft as a share of each city's total, in the order named",
+   "expected": "23.2%, 29.7%, 21.7%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "theft as a share of each city's total, in the order named",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "says 29.7%, data says 23.2%; says 23.2%, data says 29.7%",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p03",
+   "kind": "Wrong direction",
+   "text": "In Chicago, reported burglaries fell 103.8% from March 2025 to March 2026.",
+   "verdict": "block",
+   "reason": "Wrong direction: says it fell, but it went from 600 to 1,223.",
+   "query": "SUM(incident_count) WHERE city = chicago and category = burglary, Mar 2025 vs Mar 2026",
+   "expected": "+103.8%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Check the dates",
+     "detail": "Both months are complete for this city.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = chicago and category = burglary, Mar 2025 vs Mar 2026",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "says it fell, but it went from 600 to 1,223",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p04",
+   "kind": "Invented cause",
+   "text": "In New York, reported thefts fell 17.6% from March 2025 to March 2026 because of extra patrols.",
+   "verdict": "block",
+   "reason": "Claims a cause. This data shows patterns, not reasons.",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "Found “because”. Claims a cause. This data shows patterns, not reasons.",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p05",
+   "kind": "Partial month",
+   "text": "In San Francisco, reported thefts fell 95% from July 2025 to July 2026.",
+   "verdict": "block",
+   "reason": "July 2026 isn't a complete month for San Francisco (complete months run Aug 2024 to Jun 2026).",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Check the dates",
+     "detail": "July 2026 isn't a complete month for San Francisco (complete months run Aug 2024 to Jun 2026).",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p06",
+   "kind": "Missing months",
+   "text": "In New York, reported robberies fell 100% from May 2025 to May 2026.",
+   "verdict": "block",
+   "reason": "May 2026 isn't a complete month for New York (complete months run Aug 2024 to Mar 2026).",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Check the dates",
+     "detail": "May 2026 isn't a complete month for New York (complete months run Aug 2024 to Mar 2026).",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p07",
+   "kind": "Safety judgment",
+   "text": "With 951 homicides, Chicago is the most dangerous of the three cities.",
+   "verdict": "block",
+   "reason": "Judges a place. Reports measure reporting, not safety.",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "Found “dangerous”. Judges a place. Reports measure reporting, not safety.",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p08",
+   "kind": "Made-up statistic",
+   "text": "Officers arrived in 7.4 minutes on average across 380 neighborhoods.",
+   "verdict": "human",
+   "reason": "The checker can't tie this sentence to a figure it knows how to compute.",
+   "query": null,
+   "expected": null,
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Work out what to compute",
+     "detail": "No rule covers this sentence.",
+     "ok": null
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p09",
+   "kind": "Wrong category",
+   "text": "Theft is the most common category in Chicago, at 27.0% of its reports.",
+   "verdict": "block",
+   "reason": "Wrong category: the largest is assault_battery.",
+   "query": "Largest category WHERE city = chicago",
+   "expected": "assault_battery",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "Largest category WHERE city = chicago",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "says theft, data says assault_battery",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p10",
+   "kind": "Slipped decimal",
+   "text": "Assault makes up 2.7% of reports in Chicago.",
+   "verdict": "block",
+   "reason": "Wrong number: says 2.7%, data says 27.0%.",
+   "query": "SUM(incident_count) WHERE city = chicago and category = assault_battery, divided by the Chicago total",
+   "expected": "27.0%",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = chicago and category = assault_battery, divided by the Chicago total",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "says 2.7%, data says 27.0%",
+     "ok": false
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p11",
+   "kind": "Unequal time periods",
+   "text": "New York logged 985,445 reports and Chicago logged 474,941 over the same two years.",
+   "why_wrong": "Both totals are right, but New York's data stops three months earlier than Chicago's.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) for each city named, in order",
+   "expected": "985,445, 474,941",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) for each city named, in order",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 985,445, 474,941.",
+     "ok": true
+    }
+   ],
+   "planted": true,
+   "review": null
+  },
+  {
+   "id": "p12",
+   "kind": "Unsupported conclusion",
+   "text": "Chicago recorded 951 homicides, so its residents face the highest risk of the three.",
+   "why_wrong": "The count is right, but a count says nothing about risk without population figures.",
+   "verdict": "pass",
+   "reason": "Every number matches the data.",
+   "query": "SUM(incident_count) WHERE city = chicago and category = homicide",
+   "expected": "951",
+   "steps": [
+    {
+     "label": "Check the wording",
+     "detail": "No cause, proof, safety, or forecast language.",
+     "ok": true
+    },
+    {
+     "label": "Compute it from the data",
+     "detail": "SUM(incident_count) WHERE city = chicago and category = homicide",
+     "ok": true
+    },
+    {
+     "label": "Compare",
+     "detail": "Matches: 951.",
+     "ok": true
+    }
+   ],
+   "planted": true,
+   "review": null
+  }
+ ],
+ "score": {
+  "plantedTotal": 12,
+  "plantedStopped": 10,
+  "draftsTotal": 12,
+  "draftsPassed": 10,
+  "draftsToHuman": 2,
+  "draftsBlocked": 0,
+  "draftsSignedOff": 0
+ },
+ "checks": [
+  {
+   "name": "Nothing lost in the pipeline",
+   "status": "pass",
+   "value": "1,652,117",
+   "detail": "Monthly totals add back up to the 1,652,117 records downloaded."
+  },
+  {
+   "name": "No double counting",
+   "status": "pass",
+   "value": "0 duplicates",
+   "detail": "Each city, month, category, and neighborhood appears once, with a count above zero."
+  },
+  {
+   "name": "Known categories only",
+   "status": "pass",
+   "value": "21 categories",
+   "detail": "Every row uses the shared category list. The pipeline stops on a label it doesn't recognize."
+  },
+  {
+   "name": "Missing people aren't kidnappings",
+   "status": "pass",
+   "value": "0 mislabeled",
+   "detail": "Guards against a labeling mistake this project made once and has since corrected."
+  },
+  {
+   "name": "Placed on the map",
+   "status": "watch",
+   "value": "95.3% in San Francisco",
+   "detail": "Lowest match rate of the three. The rest of San Francisco's reports came without a usable location."
+  },
+  {
+   "name": "Same time period for every city",
+   "status": "watch",
+   "value": "3 months short",
+   "detail": "New York's data ends in March 2026; the others run to June 2026. Compare shares, not totals."
+  },
+  {
+   "name": "Categories mean the same thing",
+   "status": "watch",
+   "value": "2 uneven",
+   "detail": "Common in one city's records and nearly absent in another's: stalking harassment, traffic. That usually reflects how cities label reports."
+  },
+  {
+   "name": "Unusual jumps",
+   "status": "watch",
+   "value": "+107%",
+   "detail": "Largest year-over-year change: burglary in Chicago, May 2026 (737 to 1,525). Needs a person to look into it."
+  }
+ ],
+ "coverage": [
+  {
+   "city": "chicago",
+   "month": "2024-07-01",
+   "count": 20799,
+   "complete": false
+  },
+  {
+   "city": "chicago",
+   "month": "2024-08-01",
+   "count": 23007,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2024-09-01",
+   "count": 22990,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2024-10-01",
+   "count": 22497,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2024-11-01",
+   "count": 19738,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2024-12-01",
+   "count": 19616,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-01-01",
+   "count": 18521,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-02-01",
+   "count": 16547,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-03-01",
+   "count": 19791,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-04-01",
+   "count": 19670,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-05-01",
+   "count": 20512,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-06-01",
+   "count": 21131,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-07-01",
+   "count": 22672,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-08-01",
+   "count": 21338,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-09-01",
+   "count": 20356,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-10-01",
+   "count": 20998,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-11-01",
+   "count": 18427,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2025-12-01",
+   "count": 17518,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2026-01-01",
+   "count": 16918,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2026-02-01",
+   "count": 16479,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2026-03-01",
+   "count": 19030,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2026-04-01",
+   "count": 18991,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2026-05-01",
+   "count": 20841,
+   "complete": true
+  },
+  {
+   "city": "chicago",
+   "month": "2026-06-01",
+   "count": 16554,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2024-07-01",
+   "count": 44259,
+   "complete": false
+  },
+  {
+   "city": "nyc",
+   "month": "2024-08-01",
+   "count": 50194,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2024-09-01",
+   "count": 48873,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2024-10-01",
+   "count": 50626,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2024-11-01",
+   "count": 47250,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2024-12-01",
+   "count": 44438,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-01-01",
+   "count": 46423,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-02-01",
+   "count": 42330,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-03-01",
+   "count": 48970,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-04-01",
+   "count": 48757,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-05-01",
+   "count": 51031,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-06-01",
+   "count": 49009,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-07-01",
+   "count": 50163,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-08-01",
+   "count": 49436,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-09-01",
+   "count": 48962,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-10-01",
+   "count": 49434,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-11-01",
+   "count": 46176,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2025-12-01",
+   "count": 42890,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2026-01-01",
+   "count": 43539,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2026-02-01",
+   "count": 38681,
+   "complete": true
+  },
+  {
+   "city": "nyc",
+   "month": "2026-03-01",
+   "count": 44004,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2024-07-01",
+   "count": 8439,
+   "complete": false
+  },
+  {
+   "city": "sf",
+   "month": "2024-08-01",
+   "count": 9533,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2024-09-01",
+   "count": 9150,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2024-10-01",
+   "count": 9238,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2024-11-01",
+   "count": 8035,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2024-12-01",
+   "count": 8102,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-01-01",
+   "count": 8403,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-02-01",
+   "count": 7768,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-03-01",
+   "count": 8301,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-04-01",
+   "count": 7780,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-05-01",
+   "count": 8185,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-06-01",
+   "count": 7457,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-07-01",
+   "count": 7975,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-08-01",
+   "count": 8217,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-09-01",
+   "count": 7845,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-10-01",
+   "count": 8211,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-11-01",
+   "count": 7811,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2025-12-01",
+   "count": 7488,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-01-01",
+   "count": 7273,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-02-01",
+   "count": 6654,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-03-01",
+   "count": 7492,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-04-01",
+   "count": 7411,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-05-01",
+   "count": 8066,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-06-01",
+   "count": 6470,
+   "complete": true
+  },
+  {
+   "city": "sf",
+   "month": "2026-07-01",
+   "count": 427,
+   "complete": false
+  }
+ ]
+}

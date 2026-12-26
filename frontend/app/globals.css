@@ -29,6 +29,11 @@
   --accent-sf: #8a4fc1;
 
   --accent: #9c611c;
+
+  /* Verdicts on /oversight. Always paired with a word, never color alone. */
+  --pass: #2c6e49;
+  --block: #b3362b;
+  --ask: #86601a;
 }
 
 .dark {
@@ -43,6 +48,10 @@
   --accent-sf: #b083e0;
 
   --accent: #e0a35c;
+
+  --pass: #7cc79a;
+  --block: #f08a7d;
+  --ask: #e3bd6b;
 }
 
 @theme inline {
@@ -55,6 +64,9 @@
   --color-accent-chicago: var(--accent-chicago);
   --color-accent-nyc: var(--accent-nyc);
   --color-accent-sf: var(--accent-sf);
+  --color-pass: var(--pass);
+  --color-block: var(--block);
+  --color-ask: var(--ask);
 
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-inter);

@@ -150,7 +150,9 @@ SF_CATEGORY_MAP = {
     "Drug Offense": "narcotics_drug",
     "Drug Violation": "narcotics_drug",
     "Lost Property": OTHER_ADMINISTRATIVE,
-    "Missing Person": "kidnapping",
+    # Corrected 2026-12-25: this was mapped to "kidnapping", which overstated San
+    # Francisco kidnappings (4,794 vs. 240 in all of NYC). See docs/AI_OVERSIGHT.md.
+    "Missing Person": OTHER_ADMINISTRATIVE,
     "Robbery": "robbery",
     "Suspicious Occ": OTHER_ADMINISTRATIVE,
     "Suspicious": OTHER_ADMINISTRATIVE,

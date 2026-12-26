@@ -6,18 +6,28 @@ def test_monthly_trends_all_cities(client) -> None:
     assert {r["city"] for r in rows} == {"chicago", "nyc", "sf"}
 
 
-def test_monthly_trends_excludes_current_partial_month(client) -> None:
-    """The current calendar month is always incomplete at pull/query time -- e.g. San
-    Francisco's real first days of a new month sat at ~430 incidents against a normal
-    month of ~7,500-8,000, which would misleadingly look like a huge drop in a time
-    series. See routers/trends.py."""
-    from datetime import date
+def test_monthly_trends_excludes_partial_months_whatever_the_date(client) -> None:
+    """July 2024 and July 2026 are partial in this data pull. The old version compared
+    against today's date, so July 2026 reappeared as a false drop once August began."""
+    rows = client.get("/api/trends/monthly").json()
+    months = {r["year_month"] for r in rows}
+    assert min(months) == "2024-08-01"
+    assert max(months) == "2026-06-01"
 
-    current_month_start = date.today().replace(day=1).isoformat()
-    response = client.get("/api/trends/monthly")
-    assert response.status_code == 200
-    rows = response.json()
-    assert all(r["year_month"] < current_month_start for r in rows)
+
+def test_homepage_snapshot_matches_the_api(client) -> None:
+    """The homepage reads a committed snapshot so it loads without waiting for this API."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "frontend" / "data" / "site-snapshot.json"
+    snapshot = json.loads(path.read_text())
+    assert snapshot["monthlyTrends"] == client.get("/api/trends/monthly").json()
+    assert snapshot["categoryTrends"] == client.get("/api/trends/categories").json()
+    assert snapshot["categories"] == client.get("/api/categories").json()
+    live = client.get("/api/summary").json()
+    order = lambda s: {**s, "cities": sorted(s["cities"], key=lambda c: c["city"])}
+    assert order(snapshot["summary"]) == order(live)
 
 
 def test_monthly_trends_filtered_by_city(client) -> None:

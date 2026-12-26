@@ -9,9 +9,15 @@ export function SiteHeader() {
           Repeat Signal
         </Link>
         <nav className="flex items-center gap-6">
-          <span className="hidden text-sm text-muted sm:inline">
+          <span className="hidden text-sm text-muted md:inline">
             Chicago &middot; New York &middot; San Francisco
           </span>
+          <Link
+            href="/oversight"
+            className="text-sm underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+          >
+            Checking the AI
+          </Link>
           <ThemeToggle />
         </nav>
       </div>

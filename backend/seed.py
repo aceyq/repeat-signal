@@ -21,6 +21,8 @@ PROCESSED_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"
 
 def seed_neighborhoods(session) -> None:
     df = pd.read_parquet(PROCESSED_DIR / "neighborhoods.parquet")
+    # Aggregates reference neighborhoods, so they have to go first on a re-seed.
+    session.execute(delete(MonthlyAggregate))
     session.execute(delete(Neighborhood))
     for row in df.itertuples(index=False):
         geometry_geojson = mapping(wkt.loads(row.geometry_wkt))  # WKT -> GeoJSON dict

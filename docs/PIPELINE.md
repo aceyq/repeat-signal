@@ -86,6 +86,11 @@ python3 build_aggregates.py
   "Offences Against The Family And Children") and undercounts real domestic-related
   incidents substantially. Never conflate the two in the site's narrative.
 
+> **Correction, 2026-12-25.** San Francisco's "Missing Person" label was mapped to `kidnapping`,
+> which put 4,794 missing-person reports in that category. It now maps to `other_administrative`.
+> `scripts/correct_sf_missing_person.py` applied the same change to the committed aggregate table,
+> which went from 98,759 to 97,975 rows. The total is still 1,652,117. See `docs/AI_OVERSIGHT.md`.
+
 ## Category taxonomy
 
 21 shared categories (`scripts/category_mapping.py`), built from every real distinct

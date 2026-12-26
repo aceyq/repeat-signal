@@ -2,7 +2,7 @@
 
 *A working title — an interactive data-storytelling project exploring patterns in public police report and 911 call-for-service data across multiple U.S. cities.*
 
-**Live:** [repeat-signal.vercel.app](https://repeat-signal.vercel.app/) — first load may take 30-50s if the backend has been idle (Render's free tier spins down after 15 minutes; the site's own loading state was designed for exactly this).
+**Live:** [repeat-signal.vercel.app](https://repeat-signal.vercel.app/) — the story loads right away from a committed snapshot. The map and filters use the live API, which can take 30-50s to wake if it has been idle (Render's free tier sleeps after 15 minutes).
 
 > **Status:** ✅ Deployed — all 10 milestones complete. A full six-chapter documentary experience (cold open, animated timeline, interactive map, D3 trend/comparison charts, three cited case studies, and a free-form explorer), a cinematic emotional-storytelling pass (reactive waveform, scroll-glow timeline, single-neighborhood-first map reveal, narrative-led statistics, blur-into-focus chapter transitions, and a closing sequence that bookends the opening cold open), and a floating chapter navigator — accessibility-audited, responsive-checked, and performance-tuned. Live on Vercel (frontend), Render (backend), and Neon (database, free tier).
 
@@ -19,6 +19,18 @@ The project was inspired by a recurring pattern in true crime reporting: victims
 - What do specific, already-public case studies teach us about the human side of these patterns?
 
 This project does **not** claim to identify individual victims, does not attempt to re-identify anyone from redacted public data, and does not draw causal or political conclusions. See [docs/ETHICS.md](docs/ETHICS.md) for the full statement on data limitations and responsible use.
+
+## Checking the AI
+
+AI tools helped build this project, so it includes a page that tests AI-written claims against the data: [/oversight](https://repeat-signal.vercel.app/oversight). A rule-based checker recomputes each figure, blocks wording the ethics policy rules out, and sends anything it can't verify to a person. In a small test it stopped 10 of 12 planted errors; the two it missed are shown on the page. Building it also exposed three problems in the live site, listed there with their fixes.
+
+```bash
+python -m scripts.ai_checks.review            # approve or reject each AI-written sentence
+python -m scripts.ai_checks.build_site_data   # run every check and rebuild the page's data
+python -m pytest scripts/tests                # test the checker and monitor
+```
+
+Method and limits: [docs/AI_OVERSIGHT.md](docs/AI_OVERSIGHT.md).
 
 ## Cities covered
 
