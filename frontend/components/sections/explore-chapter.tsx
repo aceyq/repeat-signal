@@ -36,6 +36,9 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
     rows: { neighborhood_name: string | null; incident_count: number }[];
   } | null>(null);
 
+  const [failed, setFailed] = useState<string | null>(null);
+  const asked = `${city}:${category}`;
+
   useEffect(() => {
     let cancelled = false;
     api.getAllAggregates({ city, category: category ?? undefined }).then((data) => {
@@ -45,11 +48,13 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
         category,
         rows: data.map((r) => ({ neighborhood_name: r.neighborhood_name, incident_count: r.incident_count })),
       });
+    }).catch(() => {
+      if (!cancelled) setFailed(asked);
     });
     return () => {
       cancelled = true;
     };
-  }, [city, category]);
+  }, [city, category, asked]);
 
   const loading = result === null || result.city !== city || result.category !== category;
   const rows = useMemo(() => (!result || loading ? [] : result.rows), [loading, result]);
@@ -72,7 +77,7 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
   const maxCount = topNeighborhoods[0]?.[1] ?? 1;
 
   return (
-    <section id="chapter-6" className="mx-auto max-w-3xl scroll-mt-24 px-6 py-32">
+    <section id="lookup" className="mx-auto max-w-3xl scroll-mt-24 px-6 py-32">
       <ChapterIntro>
         <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-muted">Look it up</p>
@@ -85,9 +90,7 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
       </ChapterIntro>
       <Reveal delay={0.2}>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          Pick a city and a category from the full taxonomy &mdash; not just the ones already
-          charted above &mdash; and see which neighborhoods it shows up in most, over the full
-          two-year window.
+          Pick a city and a category to see which neighborhoods it was reported in most over the two years.
         </p>
       </Reveal>
 
@@ -111,6 +114,7 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
         </div>
 
         <select
+          aria-label="Category"
           value={category ?? ""}
           onChange={(e) => setCategory(e.target.value || null)}
           className="mt-4 w-full max-w-sm rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-foreground"
@@ -126,7 +130,9 @@ export function ExploreChapter({ categories }: { categories: CategoryStats[] }) 
 
       <Reveal delay={0.4} className="mt-10 rounded-lg border border-border bg-surface p-6">
         {loading ? (
-          <p className="text-sm text-muted">Loading&hellip;</p>
+          <p className="text-muted" role="status">
+            {failed === asked ? "The data server didn't answer. It sleeps when nobody is using it, so wait a moment and choose again." : "Loading…"}
+          </p>
         ) : (
           <>
             <p className="text-sm text-muted">

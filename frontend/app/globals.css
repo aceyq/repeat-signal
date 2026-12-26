@@ -10,39 +10,50 @@
   prefers-color-scheme only) so next-themes can toggle it explicitly.
 */
 @custom-variant dark (&:where(.dark, .dark *));
+/* A phone with its browser bars showing. */
+@custom-variant short (@media (max-height: 760px) and (max-width: 639px));
 
 :root {
-  --background: #f7f5f0;
-  --foreground: #17181c;
-  --muted: #6b6d76;
-  --border: #ddd9d0;
-  --surface: #ffffff;
+  --background: #efe8da;
+  --foreground: #1b1713;
+  --muted: #5f564a;
+  --border: #cdc2ae;
+  --surface: #f8f3e8;
+  /* Two analytical colors, used the same way everywhere: what happened, and what chance
+     alone would give. */
+  --signal: #b03f17;
+  --chance: #44606f;
+  --faint: #a89c88;
 
-  /* Per-city accent hues -- used as text (city labels, links) as well as graphical
-     fills (map choropleth, chart bars/lines), so these need to clear WCAG AA's 4.5:1
-     text-contrast threshold, not just the 3:1 non-text threshold -- verified via
-     /tmp/contrast_check.mjs during the Milestone 9 accessibility audit. The original
-     --accent-chicago (#c17a2b, 3.45:1 on white) and --accent-nyc (#2b7ac1, 4.51:1,
-     right at the edge) were darkened; --accent-sf already passed at 4.86:1+. */
-  --accent-chicago: #9c611c;
+  --accent-chicago: #8a5316;
   --accent-nyc: #1c6091;
-  --accent-sf: #8a4fc1;
-
-  --accent: #9c611c;
+  --accent-sf: #7c43b0;
+  --accent: var(--signal);
 }
 
+/* The story is always dark. The reference pages follow the reader's theme. `.paper` is a
+   lit document inside the dark story. */
 .dark {
-  --background: #0b0c0f;
-  --foreground: #ede9e2;
-  --muted: #9a9ba3;
-  --border: #26282f;
-  --surface: #131418;
+  --background: #0f0d0a;
+  --foreground: #ece4d5;
+  --muted: #a89d8d;
+  --border: #302a22;
+  --surface: #181510;
+  --signal: #f57f4f;
+  --chance: #8fa9ba;
+  --faint: #6b6153;
 
   --accent-chicago: #e0a35c;
   --accent-nyc: #5ca3e0;
   --accent-sf: #b083e0;
-
-  --accent: #e0a35c;
+  --accent: var(--signal);
+}
+.paper {
+  --background: #e9e0cd;
+  --foreground: #1b1713;
+  --muted: #5f564a;
+  --border: #bfb299;
+  --signal: #a83a14;
 }
 
 @theme inline {
@@ -52,12 +63,16 @@
   --color-border: var(--border);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-chance: var(--chance);
+  --color-faint: var(--faint);
   --color-accent-chicago: var(--accent-chicago);
   --color-accent-nyc: var(--accent-nyc);
   --color-accent-sf: var(--accent-sf);
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-inter);
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-public-sans);
+  --font-mono: var(--font-plex-mono);
 }
 
 body {
@@ -108,28 +123,118 @@ body {
   border-left-color: var(--surface) !important;
 }
 
-/*
-  Cinematic/documentary visual language, introduced for the Chapter 1 "The
-  Call" dispatch scene and reusable by later chapters. Pure CSS -- no image
-  assets -- consistent with the rest of the project's ambient effects
-  (ui/signal-field.tsx). Purely decorative, so all three are aria-hidden by
-  the components that use them.
-*/
-.film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+/* The story */
+.story {
+  background: var(--background);
+  color: var(--foreground);
 }
-
-.scene-vignette {
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.6) 100%);
+/* Lines up with the centered pages even where a scene fills the screen. */
+.gutter {
+  padding-inline: 1.25rem;
 }
-
-.cursor-spotlight {
-  background: radial-gradient(
-    600px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(255, 255, 255, 0.06),
-    transparent 60%
-  );
+@media (min-width: 640px) {
+  .gutter {
+    padding-inline: max(2.5rem, calc((100vw - 110rem) / 2 + 2.5rem));
+  }
+}
+.beats {
+  display: grid;
+}
+.beat {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.beat[data-on="true"] {
+  opacity: 1;
+  transition-delay: 0.18s;
+  pointer-events: auto;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--foreground);
+  font-size: 0.98rem;
+  line-height: 1.25;
+  text-align: left;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+.btn-main {
+  background: var(--foreground);
+  color: var(--background);
+}
+@media (hover: hover) {
+  .btn-main:hover:not(:disabled) {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: #14100b;
+  }
+}
+.btn:disabled {
+  opacity: 0.4;
+}
+.text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 0.25em;
+}
+.text-link:hover {
+  color: var(--signal);
+}
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+/* Text inside charts that shrink with the screen. */
+.svg-note {
+  font-size: 28px;
+}
+.svg-name {
+  font-size: 31px;
+}
+@media (min-width: 640px) {
+  .svg-note {
+    font-size: 16px;
+  }
+  .svg-name {
+    font-size: 19px;
+  }
+}
+/* The closing scene lets everything but the first two calls go. */
+.night > * {
+  transition: opacity 0.9s ease;
+}
+.night-quiet > *:not(:first-child) {
+  opacity: 0;
+}
+.night-quiet > *:first-child > p {
+  opacity: 0;
+}
+.night-quiet > *:first-child {
+  border-color: transparent;
+}
+/* One incident, one mark. The wordmark, the timelines, and the field all use it. */
+.mark {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story *,
+  .story *::before {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
 }

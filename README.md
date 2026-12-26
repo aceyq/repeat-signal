@@ -6,7 +6,7 @@ An interactive investigation of 969,671 reported incidents in Chicago, New York,
 
 **[repeat-signal.vercel.app](https://repeat-signal.vercel.app/)**
 
-![After a burglary, the chance of another is highest the next day and fades within two months](docs/images/decay.png)
+![The title, drawn with 12,563 marks, one for each burglary Chicago recorded in two years](docs/images/title.png)
 
 ## What it found
 
@@ -17,6 +17,10 @@ An interactive investigation of 969,671 reported incidents in Chicago, New York,
 - **The strictest test cuts the burglary effect to 1.3× to 1.5×.** It doesn't remove it.
 
 A repeat is still uncommon. Of every 1,000 Chicago burglaries, 36 were followed by another on the block within a week, against 17 by chance.
+
+![Every Chicago burglary grouped by place, with 448 quick repeats lit, beside 101 shuffles that never reach that number](docs/images/deal.png)
+
+The site lets readers guess before they see an answer, run the study's test on real data in their browser, and try to break the result. [frontend/README.md](frontend/README.md) explains each scene.
 
 ## How it works
 
@@ -33,13 +37,14 @@ analysis/quality.py       13 checks that stop the run if they fail
 analysis/recurrence.py    shuffle test, cluster bootstrap, Kaplan-Meier (Numba)
 analysis/robustness.py    eight versions of the headline test
 analysis/run.py           writes analysis/output/results.json and frontend/data/findings.json
+analysis/story.py         prepares the marks, place histories, and map that the site draws
 frontend/                 Next.js site; text and charts read the same findings file
 ```
 
 | Part | Tools |
 |---|---|
 | Analysis | DuckDB SQL, Python, NumPy, pandas, Numba |
-| Site | Next.js, TypeScript, Tailwind, Framer Motion, D3, MapLibre |
+| Site | Next.js, TypeScript, Tailwind, Canvas, D3, Framer Motion, MapLibre |
 | Data API for `/data` | FastAPI, PostgreSQL |
 | Hosting | Vercel, Render, Neon |
 
@@ -51,7 +56,8 @@ pip install -r requirements.txt
 
 python scripts/run_pipeline.py      # downloads about 1.65M rows, then builds the /data tables
 python -m analysis.run              # the study, about 6 minutes
-python -m pytest analysis/tests     # 25 tests
+python -m analysis.story            # data the site draws, about a minute
+python -m pytest analysis/tests     # 29 tests
 
 cd frontend && npm install && npm run dev
 ```

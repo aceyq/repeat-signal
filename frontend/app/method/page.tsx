@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ConcentrationChart } from "@/components/findings/concentration-chart";
+import { DecayChart } from "@/components/findings/decay-chart";
 import { DataTable } from "@/components/findings/figure";
+import { RepeatChart } from "@/components/findings/repeat-chart";
 import { CITIES, CITY_NAME, count, findings, KINDS, KIND_LABEL, pct, repeatOf, times } from "@/lib/findings";
 
 export const metadata: Metadata = {
@@ -91,7 +94,8 @@ export default function MethodPage() {
         <p>
           For one city and one kind of incident, the dates are dealt back out to the same incidents at random.
           Every place keeps its number of incidents and every date keeps its citywide number. That was done{" "}
-          {shuffles} times. An incident counts toward a window only if the file covers all of that window
+          {shuffles}{" "}
+          times. An incident counts toward a window only if the file covers all of that window
           afterward, so a burglary in the last week isn&apos;t treated as one that never repeated.
         </p>
         <p>
@@ -116,12 +120,22 @@ export default function MethodPage() {
         </div>
       </Part>
 
+      <Part id="charts" title="Every city, kind, and window">
+        <p>The investigation shows one path through these results. Here are the rest.</p>
+        <div className="text-foreground [&_figure]:my-12">
+          <RepeatChart />
+          <DecayChart />
+          <ConcentrationChart />
+        </div>
+      </Part>
+
       <Part id="checks" title="How the answer was checked">
         <ul className="list-disc space-y-2 pl-5">
           <li>On made-up data with very uneven places and a busy season but no memory, the method reports no signal. When a signal is planted, it finds it.</li>
           <li>The shuffled rate was worked out a second way, with a formula, and matches.</li>
+          <li>The marks in the <Link href="/#deal">second chapter</Link> are the real Chicago burglaries, and dealing them runs the same test in your browser. It gives back the published figures.</li>
           <li>The repeat rates are counted twice, once in Python and once in plain SQL. All 72 agree.</li>
-          <li>Eight versions of the test change one assumption each. They&apos;re in the <Link href="/#fig-doubt">chapter on doubt</Link>.</li>
+          <li>Eight versions of the test change one assumption each. They&apos;re in the <Link href="/#doubt">chapter on doubt</Link>.</li>
           <li>Thirteen data checks run first. If one fails, nothing is written.</li>
         </ul>
         <p>

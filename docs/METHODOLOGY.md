@@ -2,7 +2,7 @@
 
 **Question.** When something is reported at a place, does it mean more is coming, or is that place just busy?
 
-Reproduce everything with `python -m analysis.run`. Tests: `python -m pytest analysis/tests`.
+Reproduce everything with `python -m analysis.run`, then `python -m analysis.story` for the files the site draws. Tests: `python -m pytest analysis/tests`.
 
 ## Definitions
 

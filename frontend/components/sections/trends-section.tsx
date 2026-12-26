@@ -47,7 +47,7 @@ export function TrendsSection({
     topCategoryByCity.length > 1 && topCategoryByCity.every((row) => row.category === topCategoryByCity[0].category);
 
   return (
-    <section id="chapter-4" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-32">
+    <section id="trends" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-32">
       <ChapterIntro>
         <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-muted">Over time</p>
@@ -61,7 +61,7 @@ export function TrendsSection({
       <Reveal delay={0.2}>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           Monthly incident counts across the full window, one line per city. Watch for
-          seasonality, sudden jumps, and the gap between cities of very different sizes &mdash;
+          seasonality, sudden jumps, and the gap between cities of very different sizes:
           the shapes matter more here than the absolute totals. Click a city below to isolate its
           line, or a category in the chart further down to filter both charts and the map above.
         </p>
@@ -110,7 +110,7 @@ export function TrendsSection({
         </Reveal>
         <Reveal delay={0.2}>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Shown as each category&apos;s share of that city&apos;s own total &mdash; not raw
+            Shown as each category&apos;s share of that city&apos;s own total, not raw
             counts, since New York&apos;s volume alone would otherwise drown out Chicago and San
             Francisco entirely. The top 8 categories by combined volume across all three cities.
           </p>

@@ -39,4 +39,7 @@ Decided 2026-07-03. This is the most sensitive methodological area in the projec
 - A dedicated "About this data" / limitations section will be a first-class part of the narrative, not a buried footnote.
 - Case studies drawn from public reporting will be clearly cited to their original public source.
 
+- `frontend/public/story/field.json` holds the dates of Chicago burglaries grouped by place, with no place name, order, or location. The four place histories use days since the first incident and no dates.
+- The neighborhood map shows totals for whole neighborhoods and leaves out any with too few incidents to measure. It says on the page that it doesn't show how safe a place is.
+
 This document will grow as we get further into the data and encounter specific edge cases worth documenting.

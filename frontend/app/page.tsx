@@ -1,33 +1,31 @@
-import { ChapterNav } from "@/components/ui/chapter-nav";
-import { CallChapter } from "@/components/sections/call-chapter";
-import { ResponseChapter } from "@/components/sections/response-chapter";
-import { PremiseSection } from "@/components/sections/premise-section";
-import {
-  CrowdChapter,
-  DecisionChapter,
-  DoubtChapter,
-  RecordChapter,
-  ShuffleChapter,
-  SignalChapter,
-} from "@/components/sections/investigation";
-import { CaseStudiesSection } from "@/components/sections/case-studies-section";
-import { ContinueSection } from "@/components/sections/continue-section";
+import { Back } from "@/components/story/back";
+import { Deal } from "@/components/story/deal";
+import { Doubt } from "@/components/story/doubt";
+import { NextOne } from "@/components/story/next-one";
+import { Opening } from "@/components/story/opening";
+import { Predict } from "@/components/story/predict";
+import { RecordToField } from "@/components/story/record-to-field";
+import { Use } from "@/components/story/use";
+import { Where } from "@/components/story/where";
+
+/** Without JavaScript the pinned scenes unfold into ordinary text. */
+const PLAIN = `.stage{height:auto!important}.stage-pin{position:static!important;height:auto!important;overflow:visible!important}.stage-pin *{position:static!important;transform:none!important}.stage-pin canvas,.stage-pin button{display:none}.beats{display:block}.beat{opacity:1!important;margin-bottom:2.5rem}`;
 
 export default function Home() {
   return (
-    <>
-      <ChapterNav />
-      <CallChapter />
-      <ResponseChapter />
-      <PremiseSection />
-      <RecordChapter />
-      <CrowdChapter />
-      <ShuffleChapter />
-      <SignalChapter />
-      <DoubtChapter />
-      <DecisionChapter />
-      <CaseStudiesSection />
-      <ContinueSection />
-    </>
+    <div className="story dark">
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: PLAIN }} />
+      </noscript>
+      <Opening />
+      <RecordToField />
+      <Predict />
+      <Deal />
+      <NextOne />
+      <Where />
+      <Doubt />
+      <Use />
+      <Back />
+    </div>
   );
 }

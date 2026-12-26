@@ -50,3 +50,31 @@ retellings. The user reviewed and approved all three before the section was buil
 - Did not invent, embellish, or infer any fact beyond what these sources state.
 - Did not attempt to connect any of these cases to specific rows in this project's own incident-level data — the case studies and the dataset are presented side by side, explicitly not as proof of each other (see `components/sections/continue-section.tsx`).
 - Did not select cases to make a political point about any city, department, or demographic — all three were chosen because they were the best-documented, most independently-verifiable examples found per city, and two of the three (NYC, SF) are anonymized specifically to avoid the ethical weight of naming a real victim where it isn't necessary to make the point.
+
+## Opening and ending rebuilt (December 2026)
+
+The San Francisco review was read again before the opening was rebuilt, and three things on the site were wrong or unsupported:
+
+- **The quotation had an added word.** The report's quotation of the 10:10 p.m. call begins "getting a little bit more, um, scared". The site had put "I'm" in front of it. It now matches the report, small "g" included.
+- **"Every call got a response" wasn't true.** The 8:37 call was logged as needing no police, and nobody came after the 9:14 call until after a third call at 9:33. That heading is gone.
+- **The release time was approximate for no reason.** The report gives 3:41 a.m. exactly.
+
+What the scene uses, all from the report's chronology:
+
+| On screen | In the report |
+|---|---|
+| 8:37, 9:14, 9:33, 10:10 p.m., and two calls at 4:00 a.m. | Stated times. These are her six calls. |
+| A roommate's call, outlined at 9:19 | "Five minutes later" than 9:14 |
+| Police at the door, outlined just after 9:33 | "Within minutes" |
+| Police at the door, 10:20 p.m. | Stated |
+| Police at the door, outlined at 4:03 a.m. | Within three minutes of the 4:00 call |
+| In a cell, 11:30 p.m. to 3:41 a.m. | Stated |
+| 4:55 a.m. | "Approximately" |
+| "heads up – we've been there before" | Quoted text message between officers |
+| Flag an address after a second call within 24 hours | Recommendation 6 |
+
+**Where accounts differ.** The Chronicle's 2017 investigation, which drew on the recordings, counts eight calls from her and gives some different times. The site follows the city's report and says so in its sources. News reports at the time said she died in a hospital days later, while the report says only that both were killed. The site says "Both died."
+
+**Audio.** The Chronicle's page includes a recorded clip. It isn't used. The site says there is no audio, and nothing on it looks or sounds like a recording.
+
+**What moved.** The three case-study cards are gone. The Illinois and New York facts are now two sentences in the sources at the end, and the two women named in the Illinois reporting are no longer named here.

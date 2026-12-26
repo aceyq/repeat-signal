@@ -25,7 +25,7 @@ def place_to_neighborhood(con) -> pd.DataFrame:
     """).df()
 
 
-def by_neighborhood(events: pd.DataFrame, lookup: pd.DataFrame, permutations: int) -> dict:
+def by_neighborhood(events: pd.DataFrame, lookup: pd.DataFrame, permutations: int, keep_ids: bool = False) -> dict:
     rows = []
     for city, city_events in events.groupby("city"):
         parts = []
@@ -41,7 +41,8 @@ def by_neighborhood(events: pd.DataFrame, lookup: pd.DataFrame, permutations: in
                   .groupby("neighborhood_id")[["events", "repeats", "expected"]].sum())
         totals = totals[totals["expected"] >= MIN_EXPECTED]
         for row in totals.itertuples():
-            rows.append({"city": city, "events": int(row.events), "ratio": float(row.repeats / row.expected)})
+            rows.append({"city": city, "events": int(row.events), "ratio": float(row.repeats / row.expected),
+                         **({"id": row.Index} if keep_ids else {})})
     frame = pd.DataFrame(rows)
     correlation = {c: float(np.corrcoef(np.log(g["events"]), np.log(g["ratio"]))[0, 1]) for c, g in frame.groupby("city")}
     return {"points": rows, "above_one": int((frame["ratio"] > 1).sum()), "total": len(frame), "correlation": correlation}

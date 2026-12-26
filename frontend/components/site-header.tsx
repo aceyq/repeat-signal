@@ -1,25 +1,108 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { CHAPTERS } from "@/components/story/chapter";
 import { ThemeToggle } from "./theme-toggle";
 
+const LINKS = [
+  { href: "/", label: "Investigation" },
+  { href: "/summary", label: "In one minute" },
+  { href: "/method", label: "Method" },
+  { href: "/data", label: "Data" },
+];
+const GITHUB = "https://github.com/aceyq/repeat-signal";
+
 export function SiteHeader() {
+  const path = usePathname();
+  const story = path === "/";
+  const menu = useRef<HTMLDetailsElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!story) return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      let at = 0;
+      CHAPTERS.forEach((c, i) => {
+        const el = document.getElementById(c.id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) at = i;
+      });
+      setCurrent(at);
+    };
+    const onScroll = () => (frame ||= requestAnimationFrame(read));
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [story]);
+
+  useEffect(() => {
+    const close = (e: Event) => {
+      if (!menu.current?.open) return;
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menu.current.contains(e.target as Node)) menu.current.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, []);
+  const shut = () => {
+    if (menu.current) menu.current.open = false;
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="font-display text-lg tracking-tight">
+    <header className={`${story ? "dark fixed inset-x-0" : "sticky"} top-0 z-50 border-b border-border bg-background text-foreground`}>
+      <div className="mx-auto flex h-14 max-w-[110rem] items-center justify-between gap-6 px-5 sm:px-10">
+        <Link href="/" className="flex items-center gap-2 font-display text-xl tracking-tight">
+          <span aria-hidden className="flex gap-[3px] text-signal"><i className="mark h-4" /><i className="mark h-4" /></span>
           Repeat Signal
         </Link>
-        <nav className="flex items-center gap-6">
-          <Link href="/#question" className="hidden text-sm text-muted transition-colors hover:text-foreground sm:inline">
-            The short version
-          </Link>
-          <Link href="/method" className="text-sm text-muted transition-colors hover:text-foreground">
-            Method
-          </Link>
-          <Link href="/data" className="text-sm text-muted transition-colors hover:text-foreground">
-            Data
-          </Link>
-          <ThemeToggle />
-        </nav>
+        <div className="flex items-center gap-7 text-[0.95rem]">
+          <nav aria-label="Pages" className="hidden items-center gap-7 md:flex">
+            {LINKS.slice(1).map((l) => (
+              <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined} className={`hover:text-signal ${path === l.href ? "text-foreground" : "text-muted"}`}>{l.label}</Link>
+            ))}
+            <a href={GITHUB} target="_blank" rel="noreferrer" className="text-muted hover:text-signal">GitHub</a>
+          </nav>
+          {!story && <ThemeToggle />}
+          <details ref={menu} className={`relative ${story ? "" : "md:hidden"}`}>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 hover:text-signal [&::-webkit-details-marker]:hidden">
+              {story ? (
+                <>
+                  <span className="hidden sm:inline">{CHAPTERS[current].title}</span>
+                  <span className="sm:hidden">Menu</span>
+                  <span aria-hidden className="flex items-end gap-[3px]">
+                    {CHAPTERS.map((c, i) => <i key={c.id} className="w-[3px] transition-all" style={{ height: i === current ? 18 : 10, background: i <= current ? "var(--signal)" : "var(--faint)" }} />)}
+                  </span>
+                </>
+              ) : "Menu"}
+            </summary>
+            <div className="absolute right-0 top-full w-72 border border-border bg-background p-5 shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+              {story && (
+                <ol>
+                  {CHAPTERS.map((c, i) => (
+                    <li key={c.id}>
+                      <a href={`#${c.id}`} onClick={shut} aria-current={i === current ? "true" : undefined} className={`flex min-h-10 items-center gap-3 hover:text-signal ${i === current ? "" : "text-muted"}`}>
+                        <span aria-hidden className="mark h-4" style={{ background: i === current ? "var(--signal)" : "var(--faint)" }} />{c.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <ul className={`md:hidden ${story ? "mt-3 border-t border-border pt-3" : ""}`}>
+                {LINKS.map((l) => <li key={l.href}><Link href={l.href} onClick={shut} className="flex min-h-10 items-center hover:text-signal">{l.label}</Link></li>)}
+                <li><a href={GITHUB} target="_blank" rel="noreferrer" className="flex min-h-10 items-center hover:text-signal">GitHub</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
       </div>
     </header>
   );
