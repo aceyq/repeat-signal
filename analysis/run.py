@@ -1,7 +1,7 @@
 """
 Runs the whole analysis and writes the numbers the website uses.
 
-    python -m analysis.run            full run (about 6 to 10 minutes)
+    python -m analysis.run            full run (about 6 minutes)
     python -m analysis.run --quick    fewer shuffles, for development; writes nothing
 
 Writes analysis/output/results.json (everything) and frontend/data/findings.json (what the

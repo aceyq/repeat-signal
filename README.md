@@ -50,8 +50,8 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python scripts/run_pipeline.py      # downloads about 1.65M rows, then builds the /data tables
-python -m analysis.run              # the study, about 6 to 10 minutes
-python -m pytest analysis/tests     # 24 tests
+python -m analysis.run              # the study, about 6 minutes
+python -m pytest analysis/tests     # 25 tests
 
 cd frontend && npm install && npm run dev
 ```

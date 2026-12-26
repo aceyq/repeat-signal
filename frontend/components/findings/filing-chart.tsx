@@ -22,7 +22,7 @@ export function FilingChart() {
       id="fig-filing"
       title={
         <>
-          Chicago&apos;s burglary count doubled. <span className="whitespace-nowrap">Break-ins</span> at buildings didn&apos;t rise
+          Chicago&apos;s burglary count doubled. <span className="whitespace-nowrap">Break-ins</span>{" "}at buildings didn&apos;t rise
         </>
       }
       lead="Monthly reports filed as burglary. The rise comes from car break-ins, which Chicago began filing under that heading in August 2024."

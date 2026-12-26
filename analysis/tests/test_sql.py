@@ -75,3 +75,13 @@ def test_gap_to_next_event(con):
 def test_real_checks_run_on_the_fixture(con):
     failed = [name for name, passed, _ in run_checks(con) if not passed and "label exists" not in name]
     assert failed == []
+
+
+def test_one_event_per_place_and_day_has_a_fixed_label():
+    """any_value() let two full runs disagree, so labels must be chosen by a rule."""
+    from pathlib import Path
+
+    sql = Path("sql/04_events.sql").read_text()
+    for column in ("grid_place", "setting"):
+        assert f"any_value({column})" not in sql
+        assert f"min({column})" in sql
