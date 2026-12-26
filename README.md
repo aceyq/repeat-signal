@@ -23,8 +23,8 @@ The site is interactive. Readers click through one documented night, guess befor
 - **Most repetition is ordinary.** After a theft on a Chicago block, there's a 45.4% chance of another within 30 days. With the dates shuffled at random, it's 44.1%.
 - **Burglary is different, in all three cities.** Another within a week is 1.79× (New York) to 2.15× (San Francisco) as likely as chance. The next day it's 2.6× to 4.7×, and it is close to 1× after two months.
 - **It's strongest where nobody is looking.** Places with only two or three burglaries on record show the largest effect.
-- **Simple alerts mostly find busy places.** Flag any place with three thefts in two weeks, and 93% of the alerts are what chance would produce.
-- **The strictest test cuts the burglary effect to 1.3× to 1.5×.** It doesn't remove it.
+- **Simple alerts mostly track busy places.** A rule that flags three thefts at a place in two weeks fires 93% as often when the dates are shuffled. That is an estimate for the whole group. It doesn't mean 93% of individual alerts were false.
+- **Under the strictest test, burglary is 1.3× to 1.5×.** That version also allows for places having good and bad seasons (see [Method](#method)).
 
 A repeat is still uncommon. Of every 1,000 Chicago burglaries, 36 were followed by another on the block within a week, against 17 by chance.
 
@@ -44,7 +44,9 @@ The opening follows one documented night from a [San Francisco city report](docs
 
 ## Method
 
-A busy place repeats often without any pattern. So the test keeps every place's count and every date's count, shuffles which goes with which 499 times, and compares the real repeat rate with the shuffled one. The ratio is how far timing goes beyond busyness. Intervals come from resampling whole places. Seven other versions of the test try to explain the result away, including one that shuffles only within the same three months.
+A busy place repeats often without any pattern. So the test keeps every place's count and every date's count, shuffles which goes with which 499 times, and compares the real repeat rate with the shuffled one. The ratio is how far timing goes beyond busyness. Intervals come from resampling whole places.
+
+**Why burglary has two numbers.** The main test shuffles dates across the whole two years, so the comparison allows for how busy a place is overall. It gives about 2×. But a place can have a bad few months, and the main test counts that as repetition too. The strictest test shuffles only within the same three months. The real rate doesn't change (3.6% in Chicago), but the comparison rate rises from 1.7% to 2.5%, so the ratio falls to 1.3× to 1.5×. The first number measures all clustering in time. The second measures what is left after a place's better and worse seasons. Six more versions are in [Methodology](docs/METHODOLOGY.md).
 
 ![The opening timeline: her fourth call to 911, at 10:10 p.m., with her earlier calls and the first police visit marked](docs/images/night.png)
 
@@ -112,6 +114,8 @@ These are reports, not everything that happened. Places are blocks and intersect
 - Repeat the study with a police department's household-level records, under their privacy rules.
 - Add exposure, such as foot traffic or number of homes per block.
 
-## How AI was used
+## Credits and AI use
 
-AI tools, including ChatGPT and Claude, wrote much of the code and helped draft and edit the text. The method, tests, and data checks are documented so the results can be verified without trusting the tool that produced them.
+Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. The method, tests, and data checks are documented so the results can be verified without trusting the tool that produced them.
+
+A side experiment tests AI-written sentences against the data with ordinary code: [the page](https://repeat-signal.vercel.app/oversight) and [how it works](docs/AI_OVERSIGHT.md).

@@ -100,7 +100,7 @@ export function Back() {
               reported in 2024 that more than 60% of people killed by a partner had no earlier contact with a city agency.
             </p>
             <p>
-              <strong>Made by</strong> Acelynn Qiao. AI tools, including ChatGPT and Claude, wrote much of the code and helped with the text. <Link href="/method#ai">More on that</Link>.
+              <strong>Credits.</strong> Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. <Link href="/method#ai">More on that</Link>.
             </p>
           </div>
         </div>

@@ -36,6 +36,7 @@ const STEPS = [
 
 export function Use() {
   const theft = findings.alarms.find((a) => a.kind === "theft")!;
+  const burglary = findings.alarms.find((a) => a.kind === "burglary")!;
   return (
     <section id="use" className="scroll-mt-10 border-t border-border bg-surface py-24 sm:py-36">
       <div className={wrap}>
@@ -43,15 +44,15 @@ export function Use() {
           n={6}
           lead={
             <p>
-              The burglary result held up. Acting on it is another matter. A common shortcut is an alert: tell me when a place has three incidents in two weeks. Each row below is 50 marks, standing for every alert of that kind in the three cities.{" "}
-              <strong>As many as are outlined would have gone off with the dates shuffled.</strong>
+              The burglary result held up, though smaller under the strictest test. Acting on it is another matter. A common shortcut is an alert: tell me when a place has three incidents in two weeks. Each row below is 50 marks, standing for every alert of that kind in the three cities.{" "}
+              <strong>The outlined share is how many go off when the dates are shuffled.</strong>
             </p>
           }
         >
           Arriving in time
         </ChapterTitle>
 
-        <div className="mt-14 space-y-3" role="img" aria-label={`Share of alerts expected by chance: ${findings.alarms.map((a) => `${KIND_LABEL[a.kind]} ${pct(a.share)}`).join(", ")}`}>
+        <div className="mt-14 space-y-3" role="img" aria-label={`Alerts set off by shuffled dates, as a share of real alerts: ${findings.alarms.map((a) => `${KIND_LABEL[a.kind]} ${pct(a.share)}`).join(", ")}`}>
           {[...findings.alarms].sort((a, b) => b.share - a.share).map((a) => (
             <div key={a.kind} className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1 border-t border-border pt-3 sm:grid-cols-[9rem_1fr_9rem]">
               <span className="sm:text-lg">{KIND_LABEL[a.kind]}</span>
@@ -61,13 +62,16 @@ export function Use() {
                   return <span key={i} className="h-9 w-[4px] border sm:h-11 sm:w-[7px]" style={{ borderColor: chance ? "var(--faint)" : "var(--signal)", background: chance ? "transparent" : "var(--signal)" }} />;
                 })}
               </span>
-              <span className="text-right font-mono text-[0.95rem]">{pct(a.share)} chance</span>
+              <span className="text-right font-mono text-[0.95rem]">{pct(a.share)} as many</span>
             </div>
           ))}
         </div>
         <p className="mt-10 max-w-4xl font-display text-[1.75rem] leading-[1.16] sm:text-4xl">
-          For theft, {pct(theft.share)}{" "}
-          of those alerts say only that a busy place is busy. For burglary, more than half say something.
+          For theft, random dates set off {pct(theft.share)}{" "}
+          as many alerts as the real ones. For burglary, they set off {pct(burglary.share)}.
+        </p>
+        <p className={`${body} mt-5`}>
+          This is an estimate for each group, not a verdict on any one alert. It can&apos;t say which alerts were coincidence.
         </p>
 
         <h3 className="mt-28 font-display text-4xl leading-[1.04] sm:text-5xl">Three things worth trying</h3>

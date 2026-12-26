@@ -15,6 +15,7 @@ npx tsc --noEmit && npm run lint && npm run build
 | `/` | The investigation: nine scenes, always dark |
 | `/summary` | The whole project in about a minute |
 | `/method` | Definitions, exclusions, the test, every result |
+| `/oversight` | A side experiment: code that checks AI-written sentences against the data. Linked from `/method` |
 | `/data` | Neighborhood map, monthly trends, and lookup for all 21 categories |
 
 ## Where the numbers come from

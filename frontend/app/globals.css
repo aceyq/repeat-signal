@@ -22,6 +22,10 @@
   --signal: #b03f17;
   --chance: #44606f;
   --faint: #a89c88;
+  /* Checker results, used only on /oversight. */
+  --pass: #2c6e49;
+  --block: #b3362b;
+  --ask: #7d5614;
 
   --accent-chicago: #8a5316;
   --accent-nyc: #1c6091;
@@ -40,6 +44,9 @@
   --signal: #f57f4f;
   --chance: #8fa9ba;
   --faint: #6b6153;
+  --pass: #7cc79a;
+  --block: #f08a7d;
+  --ask: #e3bd6b;
 
   --accent-chicago: #e0a35c;
   --accent-nyc: #5ca3e0;

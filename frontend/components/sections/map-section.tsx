@@ -129,6 +129,7 @@ export function MapSection() {
   const { selectedCategory, toggleCategory } = useFilter();
   const [activeIndex, setActiveIndex] = useState(0);
   const [mapReady, setMapReady] = useState(false);
+  const [noMap, setNoMap] = useState(false);
   // Set only during the very first paint of the very first city: names the
   // single most-reported neighborhood so the map can start on it alone
   // before broadening into the full choropleth (see the effect below). Null
@@ -147,13 +148,20 @@ export function MapSection() {
     const isDark = resolvedTheme === "dark";
     const initialStyle = isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT;
     currentStyleUrlRef.current = initialStyle;
-    const map = new maplibregl.Map({
+    // Some browsers have 3D graphics turned off. The rest of the page has to survive that.
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: initialStyle,
       center: [-95, 40],
       zoom: 3,
       attributionControl: { compact: true },
-    });
+      });
+    } catch {
+      queueMicrotask(() => setNoMap(true));
+      return;
+    }
     map.scrollZoom.disable();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     popupRef.current = new maplibregl.Popup({ closeButton: false, closeOnClick: false });
@@ -188,8 +196,7 @@ export function MapSection() {
   }, [resolvedTheme, mapReady]);
 
   // Fetch + render whichever city is active as the user scrolls, or whichever
-  // category is selected (click a category below to
-  // filter this choropleth too). Only fly the camera when the city itself
+  // category is selected. Only fly the camera when the city itself
   // changes -- a category change just recolors the same neighborhoods.
   useEffect(() => {
     const map = mapRef.current;
@@ -243,6 +250,17 @@ export function MapSection() {
       if (revealTimer) clearTimeout(revealTimer);
     };
   }, [activeIndex, mapReady, selectedCategory]);
+
+  if (noMap) {
+    return (
+      <section id="map" ref={sectionRef} className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="font-display text-3xl">By neighborhood</h2>
+        <p className="mt-3 max-w-xl leading-relaxed text-muted">
+          The map needs 3D graphics (WebGL), and this browser has them turned off. The lookup below has the same totals.
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section id="map" ref={sectionRef} className="relative" style={{ height: `${CITY_ORDER.length * 100}vh` }}>

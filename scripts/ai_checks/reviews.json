@@ -1,0 +1,86 @@
+{
+  "d01": {
+    "text": "The three cities' records add up to 1,652,117 reports.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d02": {
+    "text": "New York accounts for 985,445 of the reports.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d03": {
+    "text": "Assault is the most common category in Chicago, at 27.0% of its reports.",
+    "decision": "reject",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d04": {
+    "text": "Theft is the most common category in New York, at 29.7% of its reports.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d05": {
+    "text": "Theft makes up 23.2% of reports in Chicago, 29.7% in New York, and 21.7% in San Francisco.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d06": {
+    "text": "Motor vehicle theft makes up 7.7% of reports in Chicago, 2.7% in New York, and 8.0% in San Francisco.",
+    "decision": "reject",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d07": {
+    "text": "In Chicago, reported burglaries rose 103.8% from March 2025 to March 2026.",
+    "decision": "reject",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d08": {
+    "text": "In New York, reported thefts fell 17.6% from March 2025 to March 2026.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d09": {
+    "text": "In San Francisco, reported motor vehicle thefts fell from 1,048 in August 2024 to 565 in August 2025.",
+    "decision": "reject",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d10": {
+    "text": "Chicago's records include 951 homicides.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d11": {
+    "text": "These records leave out every incident that nobody reported.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  },
+  "d12": {
+    "text": "Together, Chicago and New York recorded 432 kidnappings.",
+    "decision": "approve",
+    "reviewer": "Acelynn Qiao",
+    "date": "2026-12-25",
+    "note": ""
+  }
+}

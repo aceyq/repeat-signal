@@ -57,8 +57,8 @@ export default function SummaryPage() {
       <Row title="Findings">
         <p>After a theft on a Chicago block, {pct(theft.observed, 1)} are followed by another within 30 days. With the dates shuffled it&apos;s {pct(theft.expected, 1)}.</p>
         <p>The burglary signal is highest the next day and nearly gone after two months. It&apos;s strongest where only two or three burglaries were ever recorded, at {times(Math.min(...quiet))} to {times(Math.max(...quiet))} chance.</p>
-        <p>Under the strictest version of the test it falls to {times(Math.min(...strict))} to {times(Math.max(...strict))}. It stays above chance in all 24 versions.</p>
-        <p>Alerts can mislead. Flag every place with three thefts in two weeks, and {pct(findings.alarms.find((a) => a.kind === "theft")!.share)} of the flags are what chance would produce.</p>
+        <p>The strictest test also allows for places having good and bad seasons. By that measure burglary is {times(Math.min(...strict))} to {times(Math.max(...strict))} chance. It stays above chance in all 24 versions.</p>
+        <p>Alerts can mislead. Flag every place with three thefts in two weeks, and {pct(findings.alarms.find((a) => a.kind === "theft")!.share)} as many flags appear when the dates are shuffled. That&apos;s an estimate for the group, not a verdict on any one flag.</p>
       </Row>
       <Row title="Method">
         <p>
@@ -76,7 +76,7 @@ export default function SummaryPage() {
         <p><Link href="/">The full story</Link>, <Link href="/method">the method</Link>, <a href={`${GITHUB}/blob/main/docs/METHODOLOGY.md`} target="_blank" rel="noreferrer">every result</a>, <a href={`${GITHUB}/tree/main/sql`} target="_blank" rel="noreferrer">the SQL</a>, <a href={GITHUB} target="_blank" rel="noreferrer">all the code</a></p>
       </Row>
       <Row title="About">
-        <p>Made by Acelynn Qiao, who studies data science at UC San Diego. AI tools, including ChatGPT and Claude, wrote much of the code and helped with the text.</p>
+        <p>Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. She studies data science at UC San Diego.</p>
       </Row>
     </article>
   );

@@ -1,7 +1,8 @@
 """
 Loads data/processed/neighborhoods.parquet and monthly_aggregates.parquet (produced by
-../scripts/run_pipeline.py) into the database. Safe to re-run -- truncates both tables
-first, so this is idempotent, not an append.
+../scripts/run_pipeline.py) into the database. Safe to re-run: it DELETES every row in both tables and loads them
+again from those files. Everything happens in one transaction, so if it fails partway the
+old rows are still there. Nothing else is stored in this database.
 
 Usage: python seed.py (run alembic migrations first: alembic upgrade head)
 """
@@ -29,14 +30,13 @@ def seed_neighborhoods(session) -> None:
         session.add(
             Neighborhood(id=row.neighborhood_id, city=row.city, name=row.name, geometry=geometry_geojson)
         )
-    session.commit()
-    print(f"Seeded {len(df):,} neighborhoods")
+    session.flush()
+    print(f"Loaded {len(df):,} neighborhoods")
 
 
 def seed_monthly_aggregates(session) -> None:
     df = pd.read_parquet(PROCESSED_DIR / "monthly_aggregates.parquet")
     session.execute(delete(MonthlyAggregate))
-    session.commit()
 
     records = df.to_dict(orient="records")
     for record in records:
@@ -50,8 +50,7 @@ def seed_monthly_aggregates(session) -> None:
         else:
             record["chicago_domestic_flag_count"] = int(record["chicago_domestic_flag_count"])
     session.bulk_insert_mappings(MonthlyAggregate, records)
-    session.commit()
-    print(f"Seeded {len(records):,} monthly aggregate rows")
+    print(f"Loaded {len(records):,} monthly aggregate rows")
 
 
 def main() -> None:
@@ -61,6 +60,8 @@ def main() -> None:
         seed_neighborhoods(session)
         print("Seeding monthly aggregates ...")
         seed_monthly_aggregates(session)
+        session.commit()
+        print("Saved.")
     finally:
         session.close()
 

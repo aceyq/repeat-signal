@@ -43,7 +43,20 @@ Intervals resample whole places 1,000 times, because events at one place are not
 | First half only | 1.82 (1.61–2.04) | 1.72 (1.41–2.16) | 1.81 (1.57–2.07) |
 | Second half only | 2.04 (1.77–2.32) | 1.56 (1.36–1.85) | 2.18 (1.93–2.48) |
 
-"Allow for places that change" is the strictest. It shuffles only within a quarter, so a place that was busier for one season can't produce a signal. It removes more than half of the excess. The main result is best read as an upper figure and this as a lower one.
+"Allow for places that change" is the strictest. It shuffles only within a quarter, so a place that was busier for one season can't produce a signal. It removes more than half of the excess.
+
+The two tests answer different questions, and neither is the "right" one:
+
+| | Main test | Strictest test |
+|---|---|---|
+| Dates are shuffled | Across the whole period | Only within the same calendar quarter |
+| So the comparison allows for | How busy the place is overall, and the city's calendar | Those, and the place's own busier and quieter quarters |
+| What is left | All clustering in time, slow or fast | Clustering within a quarter |
+| Chicago burglary | 3.6% vs 1.7% = 2.14× | 3.6% vs 2.5% = 1.45× |
+| New York burglary | 7.4% vs 4.1% = 1.79× | 7.4% vs 5.6% = 1.32× |
+| San Francisco burglary | 10.1% vs 4.7% = 2.15× | 10.1% vs 6.8% = 1.49× |
+
+The real rate is the same in both columns. Only the comparison changes. The main result is best read as an upper figure and the strict one as a lower one, because a burst of related burglaries can itself make a quarter look busy.
 
 The first-half and second-half rows are each shuffled within their own shorter period, so both can fall below the full-period figure.
 
@@ -53,7 +66,7 @@ The first-half and second-half rows are each shuffled within their own shorter p
 - **Persistence.** Places are ranked in August 2024 to March 2025 and measured again in the same months a year later. That avoids both season and the regression to the mean that comes from ranking and measuring on the same data.
 - **By history.** Burglary ratios for places with 2–3, 4–9, and 10+ burglaries. Grouping by a place's final total is safe here only because the shuffle keeps that same total.
 - **Neighborhoods.** Real and expected repeats summed by neighborhood for four kinds, keeping those with at least 8 expected. 206 of 207 are above 1. Correlation of the ratio with volume (both logged): Chicago -0.14, New York -0.08, San Francisco -0.41.
-- **Alerts.** Non-overlapping sets of three events within 14 days, in real and shuffled data.
+- **Alerts.** Non-overlapping sets of three events within 14 days, in real records and in 199 shuffles using the main test's baseline. For theft the rule fires 44,842 times in the real records and 41,567 times on average in shuffled ones, or 93% as many. This is a comparison of totals under the null model. It doesn't identify which alerts are coincidence, and it doesn't show that 93% of them were false.
 - **Domestic-flagged reports.** Chicago only, any of the six kinds, block level.
 
 ## Time to the next event

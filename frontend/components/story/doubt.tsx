@@ -73,7 +73,7 @@ function Filing() {
 }
 
 const DOUBTS: Record<string, [string, string]> = {
-  quarter: ["What if a place just had a bad season?", "Dates are dealt only within the same three months, so a rough autumn can't pass for a signal. This does the most damage of any version. Some of the effect was slow change."],
+  quarter: ["What if a place just had a bad season?", "Dates are dealt only within the same three months, so a rough autumn can't pass for a signal. The real rate stays the same, but the comparison rate rises (from 1.7% to 2.5% in Chicago), so the ratio falls further than in any other version. Some of the effect was slow change."],
   skip_next_day: ["What if one long night was filed as two?", "The next day is thrown out, and only days 2 to 7 count."],
   one_per_day: ["What if one building reported several at once?", "Everything at a place on one day becomes a single incident."],
   no_top_places: ["What if a few places carry it all?", "The busiest 1% of places are removed."],

@@ -36,6 +36,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 
 export default function MethodPage() {
   const { counts, windows, shuffles } = findings;
+  const alarm = findings.alarms.find((a) => a.kind === "theft")!;
   const ledger = (city: string, outcome: string) => counts.ledger.find((r) => r.city === city && r.outcome === outcome)?.n ?? 0;
 
   return (
@@ -120,6 +121,41 @@ export default function MethodPage() {
         </div>
       </Part>
 
+      <Part id="two-answers" title="Why burglary has two answers">
+        <p>
+          The main test puts burglary at about twice chance. The strictest one puts it at 1.3× to 1.5×. Both use the
+          same real repeat rate. What changes is the rate it is compared with.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>The main test</strong> shuffles dates across the whole period. The comparison allows for how busy a place is overall. If a place had a few bad months, that counts toward the signal.</li>
+          <li><strong>The strictest test</strong> shuffles only within the same three months. The comparison also allows for a place&apos;s busier and quieter seasons, so only clustering inside a season is left.</li>
+        </ul>
+        <div className="overflow-x-auto">
+          <DataTable
+            head={["Burglary within 7 days", "Happened", "Main shuffle", "Main ratio", "Strict shuffle", "Strict ratio"]}
+            rows={CITIES.map((c) => {
+              const row = (key: string) => findings.robustness.rows.find((r) => r.city === c && r.kind === "burglary" && r.key === key)!;
+              return [CITY_NAME[c], pct(row("main").observed, 1), pct(row("main").expected, 1), times(row("main").ratio, 2), pct(row("quarter").expected, 1), times(row("quarter").ratio, 2)];
+            })}
+          />
+        </div>
+        <p>
+          Read the first as an upper figure and the second as a lower one. The strict test may remove some real signal,
+          because a burst of related burglaries can make a season look busy.
+        </p>
+      </Part>
+
+      <Part id="alerts" title="What the alert figure means">
+        <p>
+          A rule that flags three thefts at one place in two weeks fires {count(alarm.observed)} times in the real records. With the
+          dates shuffled it fires {count(Math.round(alarm.expected))} times on average, or {pct(alarm.share)} as often.
+        </p>
+        <p>
+          <strong>That doesn&apos;t mean {pct(alarm.share)} of the alerts were false.</strong> It compares two totals under the main test&apos;s
+          baseline. It can&apos;t say whether any one alert was coincidence, and the thefts behind each one were real reports.
+        </p>
+      </Part>
+
       <Part id="charts" title="Every city, kind, and window">
         <p>The investigation shows one path through these results. Here are the rest.</p>
         <div className="text-foreground [&_figure]:my-12">
@@ -159,11 +195,14 @@ export default function MethodPage() {
         </p>
       </Part>
 
-      <Part id="ai" title="How AI was used">
+      <Part id="ai" title="Credits and AI use">
         <p>
-          AI tools, including ChatGPT and Claude, wrote much of this project&apos;s code and helped draft and edit
-          its text. The analysis is documented and tested so that anyone can check it without trusting the tool
-          that wrote it.
+          Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. The analysis
+          is documented and tested so that anyone can check it without trusting the tool that wrote it.
+        </p>
+        <p>
+          A side experiment, <Link href="/oversight">checking AI-written claims</Link>, tests sentences against the data with ordinary
+          code and shows what it misses.
         </p>
         <p>
           More detail: <a href={`${REPO}/docs/METHODOLOGY.md`} target="_blank" rel="noreferrer">full methodology</a>,{" "}
