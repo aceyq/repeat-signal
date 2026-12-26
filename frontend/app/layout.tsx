@@ -38,10 +38,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${newsreader.variable} ${publicSans.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">
+      {/* Browser extensions such as Grammarly add attributes here before React starts. */}
+      <body suppressHydrationWarning className="flex min-h-full flex-col font-sans">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <SiteHeader />
           <main className="flex-1">{children}</main>

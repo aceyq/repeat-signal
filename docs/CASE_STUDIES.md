@@ -56,7 +56,7 @@ retellings. The user reviewed and approved all three before the section was buil
 The San Francisco review was read again before the opening was rebuilt, and three things on the site were wrong or unsupported:
 
 - **The quotation had an added word.** The report's quotation of the 10:10 p.m. call begins "getting a little bit more, um, scared". The site had put "I'm" in front of it. It now matches the report, small "g" included.
-- **"Every call got a response" wasn't true.** The 8:37 call was logged as needing no police, and nobody came after the 9:14 call until after a third call at 9:33. That heading is gone.
+- **"Every call got a response" wasn't true.** No officers were sent after the 8:37 call, because by the end of it she said none were needed. That heading is gone.
 - **The release time was approximate for no reason.** The report gives 3:41 a.m. exactly.
 
 What the scene uses, all from the report's chronology:
@@ -65,7 +65,7 @@ What the scene uses, all from the report's chronology:
 |---|---|
 | 8:37, 9:14, 9:33, 10:10 p.m., and two calls at 4:00 a.m. | Stated times. These are her six calls. |
 | A roommate's call, outlined at 9:19 | "Five minutes later" than 9:14 |
-| Police at the door, outlined just after 9:33 | "Within minutes" |
+| First police visit, outlined just after 9:33 | "Within minutes". The call-taker told her during the 9:33 call that officers were on scene, so they may have arrived slightly before the mark. |
 | Police at the door, 10:20 p.m. | Stated |
 | Police at the door, outlined at 4:03 a.m. | Within three minutes of the 4:00 call |
 | In a cell, 11:30 p.m. to 3:41 a.m. | Stated |
@@ -78,3 +78,9 @@ What the scene uses, all from the report's chronology:
 **Audio.** The Chronicle's page includes a recorded clip. It isn't used. The site says there is no audio, and nothing on it looks or sounds like a recording.
 
 **What moved.** The three case-study cards are gone. The Illinois and New York facts are now two sentences in the sources at the end, and the two women named in the Illinois reporting are no longer named here.
+
+**Read again for the click-through version.** Each event now has its own screen, so more of the chronology is used: that she said he was leaving at the end of the first call, that they had fought the night before, that officers found him between the gate and the front door, that the arrest was for public intoxication because officers found no grounds for a domestic violence arrest, that she planned to seek a restraining order that morning, and that the last officers told him not to return.
+
+Left out on purpose: the allegation about food, the reports of something in his pocket, the street, his license address, and details of the apartment. They bear on the review's findings about police work, but they aren't needed here, and some would bring readers closer to the people involved.
+
+"What the last officers were sent" rests on two statements in the report: the text gave no other context, and there is no information that the officers had further awareness of the evening beyond what he told them himself.

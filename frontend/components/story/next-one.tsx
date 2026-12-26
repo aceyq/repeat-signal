@@ -166,7 +166,7 @@ export function NextOne() {
         {done && (
           <div className="mt-12">
             <p className="max-w-3xl font-display text-[1.7rem] leading-[1.18] sm:text-4xl">
-              Both blocks are a 3 in any table that counts. One had all of its burglaries in ten days. The other went most of a year between the first two.
+              Both blocks are a 3 in any table that counts. One had all of its burglaries in ten days. The other went most of a year between the first two. It may have been one household three times, or three neighbors once each. The file can&apos;t say.
             </p>
             <div className="mt-12 grid gap-10 lg:grid-cols-2">
               <Strip name={OTHERS[0].name} days={OTHERS[0].days} total={1} note={`One burglary and no other in the two years. ${count(OTHERS[0].places_like_this)} places look like this.`} />

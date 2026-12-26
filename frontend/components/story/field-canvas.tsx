@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import type { FieldData } from "@/lib/field";
 
-export type FieldLayout = "hidden" | "log" | "places" | "bands" | "title";
+export type FieldLayout = "one" | "log" | "places" | "bands" | "title";
 interface Box {
   x: number;
   y: number;
@@ -59,7 +59,15 @@ function place(data: FieldData, layout: FieldLayout, box: Box, family: string): 
   const size = (p: number) => offsets[p + 1] - offsets[p];
   const places = offsets.length - 1;
 
-  if (layout === "log" || layout === "hidden") {
+  if (layout === "one") {
+    // Every mark waits behind this one, so the field can open out of it.
+    const h = Math.min(180, box.h * 0.6);
+    x.fill(box.x + box.w / 2 - 6);
+    y.fill(box.y + (box.h - h) / 2);
+    return { x, y, w: 12, h, ties, labels };
+  }
+
+  if (layout === "log") {
     const { cell, cols } = fit(box, 1.75, 0, (c) => Math.ceil(n / c));
     const high = Math.min((cell * 1.75 * box.h) / (Math.ceil(n / cols) * cell * 1.75), cell * 2.3);
     for (let i = 0; i < n; i++) {
@@ -142,6 +150,9 @@ export function FieldCanvas({
   marks = null,
   lit = null,
   litColor = "--signal",
+  focus = null,
+  onPick,
+  slot,
   box,
   label,
   className = "",
@@ -152,17 +163,46 @@ export function FieldCanvas({
   marks?: Int32Array | null;
   lit?: Uint8Array | null;
   litColor?: "--signal" | "--chance";
-  /** Where the marks may go, given the canvas size. */
-  box: (w: number, h: number) => Box;
+  /** A place to outline, by its position in the data. */
+  focus?: number | null;
+  /** Called with a place when the reader chooses one of its marks. */
+  onPick?: (place: number) => void;
+  /** An element the marks should fill. The page lays it out, so marks and text can't overlap. */
+  slot?: RefObject<HTMLElement | null>;
+  /** Or the area itself, given the canvas size. */
+  box?: (w: number, h: number) => Box;
   label: string;
   className?: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const live = useRef<{ x: Float32Array; y: Float32Array; w: number; h: number; alpha: number } | null>(null);
   const boxRef = useRef(box);
+  const focusRef = useRef(focus);
+  const redraw = useRef<(() => void) | null>(null);
   useEffect(() => {
     boxRef.current = box;
+    focusRef.current = focus;
+    redraw.current?.();
   });
+
+  const pick = (e: React.PointerEvent) => {
+    const now = live.current;
+    const canvas = ref.current;
+    if (!onPick || !data || !now || !canvas) return;
+    const area = canvas.getBoundingClientRect();
+    const px = e.clientX - area.left;
+    const py = e.clientY - area.top;
+    let best = -1;
+    let reach = 26 ** 2;
+    for (let i = 0; i < data.offsets[data.repeated]; i++) {
+      const d = (now.x[i] + now.w / 2 - px) ** 2 + (now.y[i] + now.h / 2 - py) ** 2;
+      if (d < reach) [reach, best] = [d, i];
+    }
+    if (best < 0) return;
+    let place = 0;
+    while (data.offsets[place + 1] <= best) place++;
+    onPick(place);
+  };
 
   useEffect(() => {
     const canvas = ref.current;
@@ -181,7 +221,10 @@ export function FieldCanvas({
       const style = getComputedStyle(canvas);
       const color = (name: string) => style.getPropertyValue(name).trim();
       const [plain, bright, hot] = [color("--faint"), color("--foreground"), color(litColor)];
-      const goal = place(data, layout, boxRef.current(width, height), getComputedStyle(canvas.parentElement!).getPropertyValue("--font-newsreader") || "Georgia, serif");
+      const own = canvas.getBoundingClientRect();
+      const area = slot?.current?.getBoundingClientRect();
+      const room = area ? { x: area.left - own.left + 9, y: area.top - own.top + 9, w: area.width - 18, h: area.height - 18 } : boxRef.current!(width, height);
+      const goal = place(data, layout, room, getComputedStyle(canvas.parentElement!).getPropertyValue("--font-newsreader") || "Georgia, serif");
 
       // Slot positions become mark positions. The dated and title views don't use slots.
       const tx = new Float32Array(n);
@@ -199,7 +242,7 @@ export function FieldCanvas({
       const sy = start.y;
       const x = Float32Array.from(sx);
       const y = Float32Array.from(sy);
-      const alphaTo = layout === "hidden" ? 0 : 1;
+      const alphaTo = 1;
       const moving = bySlot || live.current?.alpha ? 1150 : 700;
       const spread = 450;
       const length = instant ? 0 : moving + spread;
@@ -223,7 +266,7 @@ export function FieldCanvas({
         ctx.clearRect(0, 0, width, height);
         if (alpha <= 0.001) return finish(whole);
         const isHot = (i: number) => lit?.[i] === 1;
-        const isBright = (i: number) => layout === "title" || (layout === "log" ? false : many[i] === 1);
+        const isBright = (i: number) => layout === "title" || layout === "one" || (layout === "log" ? false : many[i] === 1);
         ctx.globalAlpha = alpha * (layout === "log" ? 1 : 0.62);
         ctx.fillStyle = layout === "log" ? color("--muted") : plain;
         for (let i = 0; i < n; i++) if (!isBright(i) && !isHot(i)) ctx.fillRect(x[i], y[i], w, h);
@@ -256,7 +299,19 @@ export function FieldCanvas({
           ctx.font = `13px ${style.getPropertyValue("--font-public-sans") || "sans-serif"}`;
           goal.labels.forEach((l) => ctx.fillText(l.text, l.x, l.y));
         }
+        const chosen = focusRef.current;
+        if (chosen !== null && settled) {
+          const a = offsets[chosen];
+          const b = offsets[chosen + 1] - 1;
+          ctx.globalAlpha = settled;
+          ctx.strokeStyle = bright;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x[a] - 7, y[a] - 7, x[b] - x[a] + w + 14, h + 14);
+        }
         finish(whole);
+      };
+      redraw.current = () => {
+        if (live.current && performance.now() - began >= length) draw(began + length);
       };
       const finish = (whole: number) => {
         if (whole < 1) frame = requestAnimationFrame(draw);
@@ -275,10 +330,11 @@ export function FieldCanvas({
     });
     watcher.observe(canvas);
     return () => {
+      redraw.current = null;
       cancelAnimationFrame(frame);
       watcher.disconnect();
     };
-  }, [data, layout, marks, lit, litColor]);
+  }, [data, layout, marks, lit, litColor, slot]);
 
-  return <canvas ref={ref} role="img" aria-label={label} className={`block h-full w-full ${className}`} />;
+  return <canvas ref={ref} onPointerDown={onPick ? pick : undefined} role="img" aria-label={label} className={`block h-full w-full ${onPick ? "cursor-pointer" : ""} ${className}`} />;
 }

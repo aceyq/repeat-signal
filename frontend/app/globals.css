@@ -10,8 +10,6 @@
   prefers-color-scheme only) so next-themes can toggle it explicitly.
 */
 @custom-variant dark (&:where(.dark, .dark *));
-/* A phone with its browser bars showing. */
-@custom-variant short (@media (max-height: 760px) and (max-width: 639px));
 
 :root {
   --background: #efe8da;
@@ -128,28 +126,34 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
-/* Lines up with the centered pages even where a scene fills the screen. */
-.gutter {
-  padding-inline: 1.25rem;
-}
-@media (min-width: 640px) {
-  .gutter {
-    padding-inline: max(2.5rem, calc((100vw - 110rem) / 2 + 2.5rem));
+/* A new scene settles in. If this never runs, the scene is simply there. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
-.beats {
-  display: grid;
+.scene-in {
+  animation: settle 0.38s ease-out;
 }
-.beat {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
 }
-.beat[data-on="true"] {
-  opacity: 1;
-  transition-delay: 0.18s;
-  pointer-events: auto;
+.ruler-tick {
+  transform-origin: bottom;
+  animation: grow 0.28s ease-out backwards;
+}
+.timeline-mark {
+  transition: transform 0.15s;
+}
+.timeline-mark:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+.timeline-mark > span {
+  transform-origin: bottom;
+  animation: grow 0.35s ease-out;
 }
 .btn {
   display: inline-flex;
@@ -180,6 +184,13 @@ body {
     color: #14100b;
   }
 }
+.btn-on {
+  background: color-mix(in oklab, var(--foreground) 16%, var(--background));
+  box-shadow: inset 0 -3px 0 var(--signal);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
 .btn:disabled {
   opacity: 0.4;
 }
@@ -209,19 +220,6 @@ body {
   .svg-name {
     font-size: 19px;
   }
-}
-/* The closing scene lets everything but the first two calls go. */
-.night > * {
-  transition: opacity 0.9s ease;
-}
-.night-quiet > *:not(:first-child) {
-  opacity: 0;
-}
-.night-quiet > *:first-child > p {
-  opacity: 0;
-}
-.night-quiet > *:first-child {
-  border-color: transparent;
 }
 /* One incident, one mark. The wordmark, the timelines, and the field all use it. */
 .mark {

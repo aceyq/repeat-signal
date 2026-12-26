@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CHAPTERS } from "@/components/story/chapter";
+import { intro, sceneIndex, SCENES, useIntro } from "@/lib/intro";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
@@ -18,7 +19,10 @@ export function SiteHeader() {
   const path = usePathname();
   const story = path === "/";
   const menu = useRef<HTMLDetailsElement>(null);
-  const [current, setCurrent] = useState(0);
+  const { scene } = useIntro();
+  const [below, setBelow] = useState(0);
+  // The first two chapters share one screen, so the introduction says which of them is showing.
+  const current = below > 1 ? below : SCENES[scene].part === "night" ? 0 : 1;
 
   useEffect(() => {
     if (!story) return;
@@ -30,7 +34,7 @@ export function SiteHeader() {
         const el = document.getElementById(c.id);
         if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) at = i;
       });
-      setCurrent(at);
+      setBelow(at);
     };
     const onScroll = () => (frame ||= requestAnimationFrame(read));
     read();
@@ -89,7 +93,11 @@ export function SiteHeader() {
                 <ol>
                   {CHAPTERS.map((c, i) => (
                     <li key={c.id}>
-                      <a href={`#${c.id}`} onClick={shut} aria-current={i === current ? "true" : undefined} className={`flex min-h-10 items-center gap-3 hover:text-signal ${i === current ? "" : "text-muted"}`}>
+                      <a href={`#${c.id}`} onClick={() => {
+                        if (i === 0) intro.go(0);
+                        if (i === 1) intro.go(sceneIndex("account"));
+                        shut();
+                      }} aria-current={i === current ? "true" : undefined} className={`flex min-h-10 items-center gap-3 hover:text-signal ${i === current ? "" : "text-muted"}`}>
                         <span aria-hidden className="mark h-4" style={{ background: i === current ? "var(--signal)" : "var(--faint)" }} />{c.title}
                       </a>
                     </li>

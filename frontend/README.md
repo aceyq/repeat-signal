@@ -21,7 +21,7 @@ npx tsc --noEmit && npm run lint && npm run build
 
 Nothing is typed in by hand. `data/findings.json` is written by `python -m analysis.run`, and `public/story/*.json` by `python -m analysis.story`. Components read them through `lib/findings.ts` and `lib/field.ts`. `analysis/tests/test_story.py` checks that the story files give back the published results.
 
-The 2014 case is the one exception. Its times and wording are in `lib/night.ts` and `components/story/opening.tsx`, and each is sourced in [`docs/CASE_STUDIES.md`](../docs/CASE_STUDIES.md).
+The 2014 case is the one exception. Its times and wording are in `lib/night.ts` and `components/intro/`, and each is sourced in [`docs/CASE_STUDIES.md`](../docs/CASE_STUDIES.md).
 
 ## Design
 
@@ -33,10 +33,10 @@ The 2014 case is the one exception. Its times and wording are in `lib/night.ts` 
 
 ## The scenes
 
-| Scene | File in `components/story/` | What the reader does | What they learn |
+| Scene | File in `components/story/` unless noted | What the reader does | What they learn |
 |---|---|---|---|
-| The night | `opening`, `night-timeline` | Steps through six calls on a timeline drawn to scale | A second call changes what the first one meant |
-| The record | `record-to-field`, `field-canvas` | Turns the night into a row, then rows into 12,563 marks, then joins the ones that share a place | What a record drops, and that counting rows hides repeats |
+| The night | `intro/` | Clicks through eleven documented events, goes back to any mark, then compares what was on record with what the last officers were sent | Each call was known to someone. Together they say something none of them says alone |
+| The record | `intro/` | Switches between the account and a record, arranges 12,563 real records, lights up the quick repeats, and inspects one place | What a record drops, and what shows only when rows are compared |
 | A hundred thefts | `predict` | Guesses a repeat rate, says what the answer means, then tests that reading | A high repeat rate can be nothing but a busy block |
 | Deal the dates again | `deal` | Runs the study's shuffle on real data, once or hundreds of times | How the test works, and how far burglary sits from chance |
 | Until the next one | `next-one` | Follows two real blocks with the same count, then picks when to go back | A count hides timing, and the signal fades fast |
@@ -45,16 +45,25 @@ The 2014 case is the one exception. Its times and wording are in `lib/night.ts` 
 | Arriving in time | `use` | Reads three proposals and what each would need | What the finding supports, and what is untested |
 | Back to that night | `back` | Returns to the opening timeline | What connecting records can and can't do |
 
-## How the pinned scenes work
+## How the introduction works
 
-`stage.tsx` holds a scene in place while its steps go by. The step is always read from the scroll position, so scrolling, the buttons, and the arrow keys move the same thing and can be undone. Nothing takes over the scroll wheel.
+The introduction is a list of scenes and one number. `lib/night.ts` holds the documented events as data: time, how certain the time is, track, words, source, and the label of the button that leaves it. `lib/intro.ts` turns those into `SCENES` and stores which one the reader is on. The clock, text, timeline, buttons, and site header all read that number.
+
+- **Only the current scene is rendered.** Nothing is hidden with CSS, so a missing stylesheet or a stopped animation can't show a later scene. An earlier version kept all scenes in the page and relied on one CSS rule. When a running dev server served an old stylesheet, every scene appeared at once.
+- **The page grid keeps regions apart.** Progress, scene, timeline, and controls are rows in normal flow. If text needs more room, the page gets taller and scrolls.
+- **The timeline draws only what it's given,** the events reached so far.
+- The ending uses the same timeline with other views.
+
+`npm run test:intro` plays the introduction in a real browser at twelve sizes and checks each scene: one scene in the page, the right clock and marks, no overlap, the button on screen. It also covers going back, fast clicks, resizing, refresh, keyboard, touch, reduced motion, larger text, and no stylesheet. It needs a running build on port 3100 and Playwright (`npm install --no-save playwright && npx playwright install chromium`).
 
 `field-canvas.tsx` draws every mark on one canvas and moves each from its old position to its new one. In the shuffle, a mark is one burglary with its date, and dealing sends it to a new slot. `lib/field.ts` counts repeats by the same rule as `analysis/recurrence.py`.
 
 - **Reduced motion:** every change happens at once, with the same content.
-- **Keyboard:** arrow keys step through a scene, the guessing grid is a slider, everything else is a button or link.
-- **Screen readers:** every step's text stays in the page. Charts have descriptions or a table.
-- **No JavaScript:** the scenes unfold into ordinary text.
-- **Short phone screens:** the opening timeline drops two lanes that the text already covers (`short:` in `globals.css`).
+- **Keyboard:** arrow keys move through the introduction, timeline marks are buttons, the guessing grid is a slider.
+- **Screen readers:** each new scene is announced. Charts have descriptions or a table.
+- **No JavaScript:** the documented account appears as ordinary text.
+- **Phones:** marks a few minutes apart also get evenly spaced buttons under the timeline.
+
+**After switching branches,** stop the dev server and delete `.next` before starting it again. A server left running can keep serving the old stylesheet.
 
 One trap: a line break after `{value}` in JSX text can swallow the space in the build. Write `{value}{" "}` instead.

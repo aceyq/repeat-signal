@@ -37,6 +37,77 @@ function Runs({ runs, real }: { runs: number[]; real: number }) {
   );
 }
 
+const WINDOWS = [7, 14, 30, 90];
+
+/** The reader changes what counts as a repeat, and watches the raw rate and the signal move apart. */
+function Definition() {
+  const [days, setDays] = useState(7);
+  const [raw, setRaw] = useState(false);
+  const burglary = repeatOf("chicago", "burglary", days);
+  return (
+    <div className={`${wrap} mt-28`}>
+      <h3 className="max-w-4xl font-display text-3xl leading-[1.06] sm:text-5xl">What should count as a repeat?</h3>
+      <div className="mt-6 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div>
+          <p className="leading-relaxed text-muted sm:text-lg">A week was a choice. Allow more time and more things count.</p>
+          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Days allowed for a repeat">
+            {WINDOWS.map((w) => (
+              <button key={w} type="button" aria-pressed={days === w} onClick={() => setDays(w)} className={`btn ${days === w ? "btn-on" : ""}`}>{w} days</button>
+            ))}
+          </div>
+          <p className="mt-6 text-[1.1rem] leading-relaxed sm:text-xl" aria-live="polite">
+            {`Within ${days} days, ${pct(burglary.observed, 1)} of Chicago burglaries repeat, and chance would give ${pct(burglary.expected, 1)}. `}
+            {days === 7 ? "Try a longer window." : `The rate is higher than at 7 days, and the signal is weaker: ${times(burglary.ratio, 2)} chance, down from ${times(repeatOf("chicago", "burglary").ratio, 2)}.`}
+          </p>
+          <p className="mt-4 leading-relaxed text-muted">
+            The study ran the shuffle {findings.shuffles}{" "}
+            times for each kind and city, across {count(findings.counts.events)}{" "}
+            incidents.
+          </p>
+        </div>
+        <div>
+          <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Show">
+            {[false, true].map((v) => (
+              <button key={String(v)} type="button" aria-pressed={raw === v} onClick={() => setRaw(v)} className={`btn ${raw === v ? "btn-on" : ""}`}>{v ? "Raw repeat rate" : "Compared with chance"}</button>
+            ))}
+          </div>
+          <table className="w-full table-fixed border-collapse text-left tabular-nums">
+            <caption className="sr-only">{`Repeats within ${days} days, ${raw ? "as a share of incidents" : "as a multiple of chance"}`}</caption>
+            <thead>
+              <tr className="text-[0.95rem] text-muted">
+                <th scope="col" className="w-[27%] pb-2 font-normal">{`Within ${days} days`}</th>
+                {CITIES.map((c) => <th key={c} scope="col" className="pb-2 font-normal">{CITY_NAME[c]}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {KINDS.map((k) => (
+                <tr key={k} className="border-t border-border">
+                  <th scope="row" className="py-2.5 pr-2 font-normal sm:text-lg">{KIND_LABEL[k]}</th>
+                  {CITIES.map((c) => {
+                    const r = repeatOf(c, k, days);
+                    const width = raw ? r.observed / 0.8 : (r.ratio - 1) / 1.25;
+                    return (
+                      <td key={c} className="py-2.5 pr-3">
+                        <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                          <span className="w-14 font-mono text-[0.92rem]">{raw ? pct(r.observed) : times(r.ratio, 2)}</span>
+                          <span aria-hidden className="relative h-4 flex-1 border-l border-chance">
+                            <span className="absolute inset-y-0.5 left-0 transition-[width] duration-700" style={{ width: `${Math.max(0, Math.min(100, width * 100))}%`, background: k === "burglary" ? "var(--signal)" : "var(--faint)" }} />
+                          </span>
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-[0.98rem] text-muted">{raw ? "By raw rate, theft looks like the one to worry about." : "The line at the left of each bar is chance, 1×."}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Deal() {
   const ref = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
@@ -68,7 +139,6 @@ export function Deal() {
   };
   const full = runs.length >= MOST;
   const volume = findings.burglary_by_volume.chicago;
-  const week = repeatOf("chicago", "burglary");
 
   return (
     <section id="deal" ref={ref} className="scroll-mt-10 border-t border-border bg-surface py-24 sm:py-36">
@@ -77,7 +147,7 @@ export function Deal() {
           n={2}
           lead={
             <p>
-              Theft failed the test. Here is burglary, with every one of Chicago&apos;s in place.{" "}
+              Theft failed the test. Here is burglary, the {data ? count(data.n) : "12,563"} marks from the start.{" "}
               <strong>The lit marks were followed by another burglary at the same place within a week.</strong> The next move is yours.
             </p>
           }
@@ -160,50 +230,7 @@ export function Deal() {
         </div>
       </div>
 
-      <div className={`${wrap} mt-24`}>
-        <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <div>
-            <h3 className="font-display text-3xl leading-[1.08] sm:text-4xl">The same order in three cities</h3>
-            <p className="mt-4 leading-relaxed text-muted">
-              The study ran this test {findings.shuffles}{" "}
-              times for each of six kinds of incident in three cities, {count(findings.counts.events)}{" "}
-              incidents in all. 1× is chance. For Chicago burglary, {pct(week.observed, 1)}{" "}
-              repeated within a week against {pct(week.expected, 1)}{" "}
-              shuffled, which is {times(week.ratio, 2)}. Repeats are still rare: {Math.round(1000 * week.observed)}{" "}
-              in every 1,000.
-            </p>
-          </div>
-          <table className="w-full table-fixed border-collapse text-left tabular-nums">
-            <caption className="sr-only">Repeats within seven days, as a multiple of chance</caption>
-            <thead>
-              <tr className="text-[0.95rem] text-muted">
-                <th scope="col" className="w-[27%] pb-2 font-normal">Within 7 days</th>
-                {CITIES.map((c) => <th key={c} scope="col" className="pb-2 font-normal">{CITY_NAME[c]}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {KINDS.map((k) => (
-                <tr key={k} className="border-t border-border">
-                  <th scope="row" className="py-2.5 pr-2 font-normal sm:text-lg">{KIND_LABEL[k]}</th>
-                  {CITIES.map((c) => {
-                    const r = repeatOf(c, k).ratio;
-                    return (
-                      <td key={c} className="py-2.5 pr-3">
-                        <span className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-                          <span className="w-14 font-mono text-[0.92rem]">{times(r, 2)}</span>
-                          <span aria-hidden className="relative h-4 flex-1 border-l border-chance">
-                            <span className="absolute inset-y-0.5 left-0" style={{ width: `${Math.min(100, ((r - 1) / 1.25) * 100)}%`, background: k === "burglary" ? "var(--signal)" : "var(--faint)" }} />
-                          </span>
-                        </span>
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Definition />
     </section>
   );
 }

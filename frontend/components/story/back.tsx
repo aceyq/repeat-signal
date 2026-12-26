@@ -1,46 +1,71 @@
 "use client";
 
 import Link from "next/link";
-import { Beat, Stage, StageControls } from "@/components/story/stage";
-import { NightTimeline } from "@/components/story/night-timeline";
+import { useState } from "react";
+import { Timeline, type Lens } from "@/components/intro/timeline";
 import { wrap } from "@/components/story/chapter";
-import { KILLING, REPORT_URL } from "@/lib/night";
+import { EVENTS, REPORT_URL } from "@/lib/night";
 
-const STEPS = 3;
-const line = "max-w-4xl text-balance font-display text-[1.8rem] short:text-[1.55rem] leading-[1.14] sm:text-[3rem] sm:leading-[1.08]";
-const more = "short:mt-3 mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-muted sm:text-xl sm:leading-relaxed";
+/** The opening's timeline again, read three ways. Only the chosen reading is in the page. */
+const READINGS: { lens: Lens; tab: string; line: string; more: string; next: string }[] = [
+  {
+    lens: "loose",
+    tab: "In public files",
+    line: "In files like the ones used here, that night might be one row. It might be several, or none.",
+    more: "They hold police reports, not calls. Nothing in them would say that six calls for help came from one person.",
+    next: "What the city's reviewers asked for",
+  },
+  {
+    lens: "flag",
+    tab: "To the reviewers",
+    line: "The city's reviewers asked for something simple: flag an address after its second call in 24 hours.",
+    more: "That night it would have been 9:14 p.m., more than seven hours before the end. Nobody can say whether it would have changed what happened.",
+    next: "What this project can say",
+  },
+  {
+    lens: "pair",
+    tab: "To this project",
+    line: "Numbers can show that some repeats are more than coincidence. They can't show what it was like to make the second call.",
+    more: "This project can't find her in the data, and it shouldn't be able to. The people who hold the full record can put one call next to the last one, if someone decides to look.",
+    next: "Sources and help",
+  },
+];
 
-function Scene({ step, go }: { step: number; go: (n: number) => void }) {
-  return (
-    <div className="mx-auto flex h-full max-w-[110rem] flex-col px-5 pb-5 pt-[4.5rem] sm:px-10 sm:pb-8 sm:pt-24">
-      <p className="font-mono text-[0.78rem] text-muted sm:text-[0.85rem]"><span className="text-foreground">San Francisco.</span> October 9 and 10, 2014</p>
-      <div className="beats flex-1 content-center">
-        <Beat on={step === 0}>
-          <h2 className={line}>In public files like these, that night might be one row. It might be several, or none.</h2>
-          <p className={more}>They hold police reports. They don&apos;t hold calls. Six calls for help leave nothing behind that says they came from the same person, or that they came six times.</p>
-        </Beat>
-        <Beat on={step === 1}>
-          <p className={line}>The city&apos;s reviewers asked for something simple: flag an address after its second call in 24 hours.</p>
-          <p className={more}>That night it would have been 9:14 p.m., more than seven hours before the end. Nobody can say whether it would have changed what happened.</p>
-        </Beat>
-        <Beat on={step === 2}>
-          <p className={line}>This project can show that some repeats are more than coincidence. It can&apos;t find her in the data, and it shouldn&apos;t be able to.</p>
-          <p className={more}>The people who hold the full record can put one call next to the last one. It takes someone deciding to look.</p>
-        </Beat>
-      </div>
-      <NightTimeline now={KILLING} unlinked={step === 0} flag={step === 1} quiet={step === 2} />
-      <div className="mt-4 sm:mt-6">
-        <StageControls step={step} steps={STEPS} go={go} labels={{ 0: "What the reviewers asked for", 1: "What this project can say", 2: "Sources and help" }} />
-      </div>
-    </div>
-  );
-}
-
-/** The opening again, with the same timeline read three ways. */
 export function Back() {
+  const [at, setAt] = useState(0);
+  const now = READINGS[at];
+  const last = at === READINGS.length - 1;
   return (
     <>
-      <Stage id="back" label="Back to that night" steps={STEPS} pace={80} scene={Scene} />
+      <section id="back" className="grid min-h-[100svh] scroll-mt-0 border-t border-border">
+        <div className="mx-auto grid w-full max-w-[100rem] grid-rows-[auto_1fr_auto_auto] px-5 pt-20 sm:px-10">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <h2 className="text-[1.05rem] text-signal sm:text-xl">Back to that night</h2>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="How that night looks">
+              {READINGS.map((r, i) => (
+                <button key={r.lens} type="button" aria-pressed={i === at} onClick={() => setAt(i)} className={`btn ${i === at ? "btn-on" : ""}`}>{r.tab}</button>
+              ))}
+            </div>
+          </div>
+          <div aria-live="polite" className="flex flex-col justify-center py-8">
+            <div key={now.lens} data-primary-scene className="scene-in">
+              <p className="max-w-5xl text-balance font-display text-[1.85rem] leading-[1.14] sm:text-[clamp(2.2rem,3.9vw,3.8rem)] sm:leading-[1.08]">{now.line}</p>
+              <p className="mt-5 max-w-[42rem] text-[1.08rem] leading-relaxed text-muted sm:text-[1.2rem]">{now.more}</p>
+            </div>
+          </div>
+          <Timeline shown={EVENTS} now={null} lens={now.lens} />
+          <div className="flex flex-wrap items-center gap-5 pb-8 pt-4">
+            <button
+              type="button"
+              className="btn btn-main"
+              onClick={() => (last ? document.getElementById("sources")?.scrollIntoView() : setAt(at + 1))}
+            >
+              {now.next}
+            </button>
+            {at > 0 && <button type="button" className="text-link min-h-11 text-muted" onClick={() => setAt(at - 1)}>Back</button>}
+          </div>
+        </div>
+      </section>
 
       <section id="sources" className="border-t border-border py-20 sm:py-28">
         <div className={`${wrap} grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
