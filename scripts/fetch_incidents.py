@@ -1,6 +1,6 @@
 """
 Pulls the full LOOKBACK_YEARS window of incident-level data from each city's live API
-and saves it to data/raw/*.parquet. This is the "full pipeline pull" that Milestone 1's
+and saves it to data/raw/*.parquet. This is the "full pipeline pull" that the notebooks'
 notebooks intentionally deferred (they only sampled 20k recent rows for exploration).
 
 Run standalone: python scripts/fetch_incidents.py

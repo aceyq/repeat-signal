@@ -26,7 +26,7 @@ const READINGS: { lens: Lens; tab: string; line: string; more: string; next: str
     lens: "pair",
     tab: "To this project",
     line: "Numbers can show that some repeats are more than coincidence. They can't show what it was like to make the second call.",
-    more: "This project can't find her in the data, and it shouldn't be able to. The people who hold the full record can put one call next to the last one, if someone decides to look.",
+    more: "This project can't find her in the data, and it shouldn't be able to. In one row of a public file, a fourth time looks the same as a first. The people who hold the full record can put one call next to the last one, if someone decides to look.",
     next: "Sources and help",
   },
 ];

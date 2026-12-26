@@ -46,7 +46,7 @@ def list_aggregates(
 
 @router.get("/summary", response_model=SummaryOut)
 def get_summary(db: Session = Depends(get_db)) -> SummaryOut:
-    """Overall totals across all three cities -- powers homepage-level stats (Milestone 5)."""
+    """Overall totals across all three cities."""
     city_rows = db.execute(
         select(
             MonthlyAggregate.city,

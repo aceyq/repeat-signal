@@ -2,11 +2,11 @@
 
 FastAPI application serving normalized, pre-aggregated incident data from PostgreSQL. Read-only API -- no user accounts, no writes from the public (see `../docs/ARCHITECTURE.md`).
 
-Note: this is plain PostgreSQL, not PostGIS. All spatial computation (the point-in-polygon join) already happens offline in the Milestone 2 pipeline (`../scripts/geospatial_join.py`) -- the database only stores and returns precomputed neighborhood boundaries as GeoJSON (a plain JSON column), so it never needs a live geospatial query engine. See `../docs/ARCHITECTURE.md` for the reasoning (this also sidesteps a genuinely painful PostGIS/GDAL from-source build on unsupported platforms).
+Note: this is plain PostgreSQL, not PostGIS. All spatial computation (the point-in-polygon join) already happens offline in the pipeline (`../scripts/geospatial_join.py`) -- the database only stores and returns precomputed neighborhood boundaries as GeoJSON (a plain JSON column), so it never needs a live geospatial query engine. See `../docs/ARCHITECTURE.md` for the reasoning.
 
 ## Local setup
 
-This machine doesn't support Docker Desktop (macOS 13, below Docker's minimum of Sonoma), so local development uses a native Postgres install instead of the `docker-compose.yml` at the repo root (that file is still valid for anyone with Docker -- point `DATABASE_URL` at it instead).
+These steps use a native Postgres install. With Docker, start `docker-compose.yml` at the repo root and point `DATABASE_URL` at it instead.
 
 ### 1. Get a local Postgres running (one-time)
 
@@ -66,15 +66,15 @@ pytest
 | Endpoint | Description |
 |---|---|
 | `GET /api/health` | Basic health check |
-| `GET /api/cities` | Per-city totals and date ranges (includes `chicago_domestic_flag_count`, null for nyc/sf, for the Milestone 9.5 pictogram) |
+| `GET /api/cities` | Per-city totals and date ranges (includes `chicago_domestic_flag_count`, null for nyc/sf) |
 | `GET /api/categories` | Shared taxonomy categories with totals (see `../scripts/category_mapping.py`) |
 | `GET /api/neighborhoods?city=` | Neighborhood listing, optionally filtered by city |
 | `GET /api/neighborhoods/{id}` | Single neighborhood detail, including boundary geometry as GeoJSON |
-| `GET /api/neighborhoods/geojson?city=&category=` | Neighborhood boundaries + incident totals as one GeoJSON `FeatureCollection`, geometry simplified for web delivery -- powers the Milestone 6 map. Fetched per city on demand, not all 380 neighborhoods at once. |
+| `GET /api/neighborhoods/geojson?city=&category=` | Neighborhood boundaries + incident totals as one GeoJSON `FeatureCollection`, geometry simplified for web delivery -- powers the map. Fetched per city on demand, not all 380 neighborhoods at once. |
 | `GET /api/aggregates?city=&category=&neighborhood_id=&start_date=&end_date=` | Filtered monthly incident counts -- the main data endpoint |
 | `GET /api/summary` | Overall totals across all three cities |
-| `GET /api/trends/monthly?city=&category=` | Total incidents per city per month, summed across neighborhoods -- powers the Milestone 7 time-series chart. Excludes the current (necessarily incomplete) calendar month. |
-| `GET /api/trends/categories?city=` | Total incidents per city per category, summed across neighborhoods and months -- powers the Milestone 7 category comparison chart. |
+| `GET /api/trends/monthly?city=&category=` | Total incidents per city per month, summed across neighborhoods -- powers the monthly chart. Excludes the current (necessarily incomplete) calendar month. |
+| `GET /api/trends/categories?city=` | Total incidents per city per category, summed across neighborhoods and months -- powers the category chart. |
 
 ## Schema migrations
 

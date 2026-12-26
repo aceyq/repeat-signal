@@ -277,6 +277,7 @@ export function CategoryComparisonChart({
     <div ref={containerRef} className="w-full">
       <svg
         ref={svgRef}
+        className="max-w-full"
         role="img"
         aria-label="Share of each city's incidents by category, top 8 categories"
       />

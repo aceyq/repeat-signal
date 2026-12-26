@@ -1,6 +1,4 @@
 // Mirrors backend/app/schemas.py -- keep these two in sync by hand for now.
-// (Milestone 4 scope; an OpenAPI-generated client is a reasonable later upgrade
-// but not worth the extra tooling for five endpoints yet.)
 
 export type City = "chicago" | "nyc" | "sf";
 

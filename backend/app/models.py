@@ -6,7 +6,7 @@ data prepared entirely offline, not a live transactional system (see
 
 Neighborhood boundaries are stored as plain GeoJSON (a JSON column), not a
 PostGIS Geometry type. All spatial computation (the point-in-polygon join)
-already happened offline in the Milestone 2 pipeline -- the database only
+already happened offline in the pipeline -- the database only
 needs to store and return precomputed boundaries for the map, never compute
 anything spatial itself, so PostGIS's live geospatial-query engine isn't
 needed here (and pulls in a heavy GDAL/PostGIS build on some platforms).

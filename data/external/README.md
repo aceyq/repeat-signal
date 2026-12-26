@@ -4,4 +4,4 @@ Third-party reference data that isn't produced by our own pipeline — primarily
 
 These files are small enough to commit directly (unlike `data/raw/` and `data/processed/`, which are gitignored).
 
-Populated starting in Milestone 1.
+

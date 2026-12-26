@@ -188,7 +188,7 @@ export function MapSection() {
   }, [resolvedTheme, mapReady]);
 
   // Fetch + render whichever city is active as the user scrolls, or whichever
-  // category is selected (Milestone 9.5 follow-up: click a category below to
+  // category is selected (click a category below to
   // filter this choropleth too). Only fly the camera when the city itself
   // changes -- a category change just recolors the same neighborhoods.
   useEffect(() => {

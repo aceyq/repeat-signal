@@ -1,5 +1,5 @@
 # scripts/
 
-Standalone, repeatable Python scripts that productionize logic first prototyped in `../notebooks/`. Unlike notebooks, these are meant to be run end-to-end (e.g. `python scripts/build_processed_dataset.py`) as part of the data pipeline, and are safe to schedule or re-run.
+Downloads the raw files and builds the monthly table behind `/data`. Run everything with `python scripts/run_pipeline.py`. Each step is explained in [docs/PIPELINE.md](../docs/PIPELINE.md).
 
-Populated starting in Milestone 2.
+The study reads the same raw files and lives in `../analysis/` and `../sql/`.

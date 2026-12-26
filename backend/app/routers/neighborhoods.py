@@ -38,7 +38,7 @@ def get_neighborhoods_geojson(
     db: Session = Depends(get_db),
 ) -> NeighborhoodFeatureCollection:
     """Neighborhood boundaries + total incident counts as one GeoJSON FeatureCollection
-    -- built for the map (Milestone 6). Counts sum the full 2-year window unless
+    -- built for the map. Counts sum the full 2-year window unless
     `category` narrows it; `city` limits which neighborhoods are returned at all
     (fetched on demand per city as the user scrolls, not all 380 at once).
     """

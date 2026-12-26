@@ -32,7 +32,7 @@ data/processed/*.csv
 data/processed/*.parquet
 data/processed/*.geojson
 !data/processed/.gitkeep
-# Small, reproducible seed tables ARE tracked -- these are what Milestone 3's
+# Small, reproducible seed tables ARE tracked -- these are what the
 # database actually loads, and they're tiny (a few hundred KB to a couple MB).
 # The large incident-level table and the redundant neighborhoods.geojson (both
 # regenerable via `python scripts/run_pipeline.py`) are intentionally excluded.

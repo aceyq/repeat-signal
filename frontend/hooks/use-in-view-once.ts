@@ -4,13 +4,8 @@ import { useEffect, useState, type RefObject } from "react";
 
 /**
  * True once the given element has entered the viewport, and stays true --
- * the same "once: true" semantics as ui/reveal.tsx, but as a plain
- * IntersectionObserver rather than Framer Motion's `whileInView`. Deliberate:
- * these gate a D3 chart's own imperative draw effect, and mixing Framer's
- * view-tracking with D3's redraw cycle is exactly the kind of interaction
- * that caused Chapter 1's scroll-linked opacity bug (see frontend/README.md).
- * A plain observer, same reasoning as ui/animated-number.tsx, keeps this
- * simple enough to fully reason about.
+ * the same as ui/reveal.tsx, but with a plain IntersectionObserver because
+ * it starts D3's own drawing and shouldn't depend on Framer Motion's timing.
  */
 export function useInViewOnce<T extends Element>(ref: RefObject<T | null>) {
   const [inView, setInView] = useState(false);

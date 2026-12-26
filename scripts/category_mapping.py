@@ -2,7 +2,7 @@
 Maps each city's raw incident category label to one shared taxonomy.
 
 Every raw value below was pulled directly from each city's live API via a
-`$group`-by-category query during Milestone 2 (see docs/DATA_DICTIONARY.md) --
+`$group`-by-category query (see docs/DATA_DICTIONARY.md) --
 nothing here is guessed from a handful of sample rows. If a new raw category
 value shows up that isn't in these dictionaries, `map_category()` raises
 rather than silently miscategorizing it, so pipeline runs surface schema

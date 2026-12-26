@@ -48,7 +48,7 @@ export function Where() {
       <div className={wrap}>
         <ChapterTitle
           n={4}
-          lead={<p>A map of reports is mostly a map of where people and police reports are. Look at it, decide where you&apos;d send someone, and then compare it with chance.</p>}
+          lead={<p>If another one is likeliest in the first few days, the next question is where to go. Look at the map, decide where you&apos;d send someone, and then compare it with chance.</p>}
         >
           What the totals conceal
         </ChapterTitle>
@@ -121,7 +121,7 @@ export function Where() {
 
             {compared && (
               <p className="mt-6 leading-relaxed text-muted sm:text-lg">
-                Across the three cities, {above_one} of {total}{" "}
+                A map of reports is mostly a map of where people and police reports are. Across the three cities, {above_one} of {total}{" "}
                 neighborhoods repeat more than chance, busy and quiet alike. Small ones swing widely, so a single bright shape means little. None of this says how safe a place is.
               </p>
             )}

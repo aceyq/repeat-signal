@@ -14,11 +14,8 @@ const TOP_N_NEIGHBORHOODS = 8;
 
 /**
  * Deliberately its own, local state -- not the shared FilterProvider context
- * that Chapters 3-4 use to stay in sync with each other. Explore lets you
- * pick from all ~21 categories (not just the top 8 shown in Chapter 4's
- * chart), and changing a selection here shouldn't silently re-filter a
- * chapter the reader has already scrolled past. Self-contained sandbox, not
- * another connected piece of the documentary.
+ * the map and charts share. The lookup covers all 21 categories, and changing
+ * it shouldn't re-filter a map the reader has already scrolled past.
  */
 export function ExploreChapter({ categories }: { categories: CategoryStats[] }) {
   const prefersReducedMotion = useReducedMotion();

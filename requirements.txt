@@ -1,6 +1,6 @@
 # Shared Python dependencies for data acquisition, exploration, and pipeline work
 # (notebooks/ and scripts/). Backend-specific dependencies (FastAPI, SQLAlchemy, etc.)
-# live in backend/requirements.txt, added in Milestone 3.
+# live in backend/requirements.txt.
 
 pandas>=2.2,<3.0
 requests>=2.31,<3.0

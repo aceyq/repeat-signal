@@ -14,8 +14,8 @@ interface FilterContextValue {
 const FilterContext = createContext<FilterContextValue | null>(null);
 
 /**
- * Shared click-to-filter state for the map + trend/category charts (Milestone
- * 9.5 follow-up): selecting a category filters the map's choropleth and both
+ * Shared click-to-filter state for the map + trend/category charts:
+ * selecting a category filters the map's choropleth and both
  * charts together; selecting a city isolates its line/bars. Lives above both
  * sections so state survives scrolling between them.
  */

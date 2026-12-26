@@ -94,7 +94,7 @@ def clean_nyc(df: pd.DataFrame) -> pd.DataFrame:
     df["raw_category"] = df["ofns_desc"].replace({"(null)": np.nan})
     df["category"] = df["raw_category"].apply(lambda v: map_category("nyc", v) if pd.notna(v) else "other_administrative")
 
-    # Clean known dirty sentinel values found in Milestone 1 exploration (e.g. "2026", "-960", "-968")
+    # Clean known dirty sentinel values found in the first samples (e.g. "2026", "-960", "-968")
     def clean_age_group(value):
         if value in VALID_NYC_AGE_GROUPS:
             return value

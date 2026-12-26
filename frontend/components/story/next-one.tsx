@@ -144,7 +144,7 @@ export function NextOne() {
       <div className={wrap}>
         <ChapterTitle
           n={3}
-          lead={<p>Two real Chicago blocks, with their names and dates removed. Each had one burglary on what we&apos;ll call day zero. Follow them for two years.</p>}
+          lead={<p>The shuffle says the timing isn&apos;t random. This is what that looks like up close: two real Chicago blocks, with their names and dates removed. Each had a burglary on what we&apos;ll call day zero. Follow them for two years.</p>}
         >
           Until the next one
         </ChapterTitle>

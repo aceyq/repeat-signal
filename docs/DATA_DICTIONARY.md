@@ -1,4 +1,4 @@
-# Data Dictionary — Milestone 1 Findings
+# Data dictionary
 
 > **Correction, 2026-12-26.** San Francisco's file has one row per offense code, not per report. `row_id` is the 7-digit report id followed by a 5-digit code. See [DATA_QUALITY.md](DATA_QUALITY.md) for this and other source problems.
 
@@ -19,9 +19,9 @@ Generated from live API samples (20,000 rows per city, most-recent-first) pulled
 | Approx. reporting volume (from sample date span) | ~20,000 incidents / month | ~20,000 incidents / 2 weeks | ~20,000 incidents / 3 months |
 | Known dirty-data issues | None found in this sample | `susp_age_group`/`vic_age_group` contain stray sentinel values (`"2026"`, `"-960"`, `"-968"`); `"(null)"` used as a literal string in several fields including `boro_nm` | None found in this sample |
 
-## Implication for Milestone 2 (cross-city normalization)
+## What this means for comparing cities
 
 - **Category normalization** is the biggest cross-city mapping task — three different label vocabularies (`primary_type`, `ofns_desc`, `incident_category`) need to collapse into one shared `category` taxonomy, with the original label preserved as `raw_category` for transparency (per `docs/ARCHITECTURE.md`).
 - **Geography** needs two different join strategies: Chicago's `community_area` joins to a boundary file by code; NYC needs an actual lat/lon → polygon spatial join since it has no pre-assigned neighborhood field; SF needs no join at all for neighborhood name, only for the boundary geometry itself (for maps).
 - **The "domestic-related" question can't be asked identically across all three cities.** Chicago has a real flag; SF has a narrow category that likely undercounts; NYC has neither and would require inferring from free-text offense descriptions, which is meaningfully weaker evidence. The site's narrative needs to state this limitation explicitly rather than silently comparing three cities as if they measured the same thing.
-- **The NYC demographic fields carry a real usability ceiling**, not just an ethical one: ~33–38% of suspect/victim race values are unusable (`"UNKNOWN"` or literal `"(null)"`) even before we get to `docs/ETHICS.md`'s confounder-control requirements. Milestone 2 needs to quantify, on the *full* historical dataset (not just this 20k-row window), how large a usable, confounder-controllable subset actually remains before deciding how much weight that analysis can bear.
+- **New York's demographic fields aren't used.** About 33–38% of suspect and victim race values are unusable (`"UNKNOWN"` or `"(null)"`), and the project doesn't compare people. See [ETHICS.md](ETHICS.md).

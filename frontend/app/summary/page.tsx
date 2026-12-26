@@ -43,6 +43,9 @@ export default function SummaryPage() {
         })}
       </div>
 
+      <Row title="Why it matters">
+        <p>Recent reports often decide where attention goes next. If most repeats are only busy places being busy, that sends people back to the same blocks, and it can miss the few days after a burglary when another one is unusually likely.</p>
+      </Row>
       <Row title="Data">
         <p>
           {count(counts.source_rows)}{" "}
@@ -55,6 +58,7 @@ export default function SummaryPage() {
         <p>After a theft on a Chicago block, {pct(theft.observed, 1)} are followed by another within 30 days. With the dates shuffled it&apos;s {pct(theft.expected, 1)}.</p>
         <p>The burglary signal is highest the next day and nearly gone after two months. It&apos;s strongest where only two or three burglaries were ever recorded, at {times(Math.min(...quiet))} to {times(Math.max(...quiet))} chance.</p>
         <p>Under the strictest version of the test it falls to {times(Math.min(...strict))} to {times(Math.max(...strict))}. It stays above chance in all 24 versions.</p>
+        <p>Alerts can mislead. Flag every place with three thefts in two weeks, and {pct(findings.alarms.find((a) => a.kind === "theft")!.share)} of the flags are what chance would produce.</p>
       </Row>
       <Row title="Method">
         <p>
@@ -68,8 +72,8 @@ export default function SummaryPage() {
       <Row title="What it can't say">
         <p>These are reports, by block or intersection. They don&apos;t show cause, whether it was the same home, or how safe a place is.</p>
       </Row>
-      <Row title="Look closer">
-        <p><Link href="/">The investigation</Link>, <Link href="/method">the full method</Link>, <a href={`${GITHUB}/blob/main/docs/METHODOLOGY.md`} target="_blank" rel="noreferrer">every result</a>, <a href={GITHUB} target="_blank" rel="noreferrer">the code</a></p>
+      <Row title="Method and code">
+        <p><Link href="/">The full story</Link>, <Link href="/method">the method</Link>, <a href={`${GITHUB}/blob/main/docs/METHODOLOGY.md`} target="_blank" rel="noreferrer">every result</a>, <a href={`${GITHUB}/tree/main/sql`} target="_blank" rel="noreferrer">the SQL</a>, <a href={GITHUB} target="_blank" rel="noreferrer">all the code</a></p>
       </Row>
       <Row title="About">
         <p>Made by Acelynn Qiao, who studies data science at UC San Diego. AI tools, including ChatGPT and Claude, wrote much of the code and helped with the text.</p>

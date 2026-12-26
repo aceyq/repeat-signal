@@ -214,7 +214,7 @@ export function MonthlyTrendChart({
 
   return (
     <div ref={containerRef} className="w-full">
-      <svg ref={svgRef} role="img" aria-label="Monthly incident counts by city over time" />
+      <svg ref={svgRef} className="max-w-full" role="img" aria-label="Monthly incident counts by city over time" />
     </div>
   );
 }

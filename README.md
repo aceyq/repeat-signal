@@ -8,6 +8,16 @@ An interactive investigation of 969,671 reported incidents in Chicago, New York,
 
 ![The title, drawn with 12,563 marks, one for each burglary Chicago recorded in two years](docs/images/title.png)
 
+The site is interactive. Readers click through one documented night, guess before they see an answer, run the study's test on real data in their browser, and try to break the result. Short on time? [Read it in one minute](https://repeat-signal.vercel.app/summary).
+
+## Questions
+
+1. After an incident, how often is there another of the same kind at the same place?
+2. How much of that would happen anyway, because some places are busy?
+3. For which kinds does timing carry information, and for how long?
+4. Does the answer hold in three cities, and does it survive attempts to break it?
+5. If someone acted on this, what should they do differently?
+
 ## What it found
 
 - **Most repetition is ordinary.** After a theft on a Chicago block, there's a 45.4% chance of another within 30 days. With the dates shuffled at random, it's 44.1%.
@@ -20,9 +30,25 @@ A repeat is still uncommon. Of every 1,000 Chicago burglaries, 36 were followed 
 
 ![Every Chicago burglary grouped by place, with 448 quick repeats lit, beside 101 shuffles that never reach that number](docs/images/deal.png)
 
-The site lets readers guess before they see an answer, run the study's test on real data in their browser, and try to break the result. [frontend/README.md](frontend/README.md) explains each scene.
+## The data
 
-## How it works
+| City | Source | Rows |
+|---|---|---|
+| Chicago | [Crimes, 2001 to Present](https://data.cityofchicago.org/d/ijzp-q8t2) | 474,941 |
+| New York | NYPD Complaint Data, [historic](https://data.cityofnewyork.us/d/qgea-i56i) and [current year](https://data.cityofnewyork.us/d/5uac-w243) | 985,445 |
+| San Francisco | [Police Incident Reports, 2018 to Present](https://data.sfgov.org/d/wg3w-h783) | 191,731 |
+
+July 2024 to mid-2026. The 1,652,117 rows become 1,612,934 reports, because San Francisco publishes one row per offense. Of those, 991,581 are the six kinds studied: burglary, vandalism, vehicle theft, robbery, assault, and theft. After exclusions, that leaves 969,671 incidents at 109,653 places. Every excluded row is counted, with a reason, in [Data quality](docs/DATA_QUALITY.md).
+
+The opening follows one documented night from a [San Francisco city report](docs/CASE_STUDIES.md). It isn't matched to anything in the data.
+
+## Method
+
+A busy place repeats often without any pattern. So the test keeps every place's count and every date's count, shuffles which goes with which 499 times, and compares the real repeat rate with the shuffled one. The ratio is how far timing goes beyond busyness. Intervals come from resampling whole places. Seven other versions of the test try to explain the result away, including one that shuffles only within the same three months.
+
+![The opening timeline: her fourth call to 911, at 10:10 p.m., with her earlier calls and the first police visit marked](docs/images/night.png)
+
+## Pipeline
 
 ```
 data/raw/*.parquet        three cities' open data, as downloaded
@@ -43,9 +69,9 @@ frontend/                 Next.js site; text and charts read the same findings f
 
 | Part | Tools |
 |---|---|
-| Analysis | DuckDB SQL, Python, NumPy, pandas, Numba |
+| Analysis | DuckDB SQL, Python, NumPy, pandas, Numba, Shapely |
 | Site | Next.js, TypeScript, Tailwind, Canvas, D3, Framer Motion, MapLibre |
-| Data API for `/data` | FastAPI, PostgreSQL |
+| Data API for `/data` | GeoPandas, FastAPI, SQLAlchemy, PostgreSQL |
 | Hosting | Vercel, Render, Neon |
 
 ## Run it
@@ -60,6 +86,7 @@ python -m analysis.story            # data the site draws, about a minute
 python -m pytest analysis/tests     # 29 tests
 
 cd frontend && npm install && npm run dev
+npm run test:intro                  # plays the opening in a real browser (needs Playwright)
 ```
 
 A fresh download will move the dates. Update `WINDOWS` in `analysis/warehouse.py` to match, and expect slightly different numbers. Raw files aren't in git because of their size.
@@ -70,12 +97,14 @@ The site needs only the committed JSON. The map and lookup on `/data` also need 
 
 - [Methodology](docs/METHODOLOGY.md): definitions, the test, every result, and what was left out
 - [Data quality](docs/DATA_QUALITY.md): the row ledger, the checks, and the problems found in the sources
+- [The documented case](docs/CASE_STUDIES.md): where every detail of the opening comes from, and what was left out
 - [Ethics and limits](docs/ETHICS.md)
-- [Data dictionary](docs/DATA_DICTIONARY.md) and [pipeline](docs/PIPELINE.md)
+- [Architecture](docs/ARCHITECTURE.md), and [how each scene of the site works](frontend/README.md)
+- [Data sources](docs/DATA_SOURCES.md), [data dictionary](docs/DATA_DICTIONARY.md), and [the `/data` pipeline](docs/PIPELINE.md)
 
-## Limits
+## Limits and ethics
 
-These are reports, not everything that happened. Places are blocks and intersections, never homes. Nothing here measures danger, identifies anyone, or shows cause. The question the project began with, whether someone had called before, can't be answered with public data.
+These are reports, not everything that happened. Places are blocks and intersections, never homes. Nothing here measures danger, identifies anyone, scores anyone's risk, or shows cause. No location finer than a neighborhood appears on the site. The question the project began with, whether someone had called before, can't be answered with public data.
 
 ## Next
 

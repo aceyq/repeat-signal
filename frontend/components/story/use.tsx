@@ -43,7 +43,7 @@ export function Use() {
           n={6}
           lead={
             <p>
-              A common shortcut is an alert: tell me when a place has three incidents in two weeks. Each row below is 50 marks, standing for every alert of that kind in the three cities.{" "}
+              The burglary result held up. Acting on it is another matter. A common shortcut is an alert: tell me when a place has three incidents in two weeks. Each row below is 50 marks, standing for every alert of that kind in the three cities.{" "}
               <strong>As many as are outlined would have gone off with the dates shuffled.</strong>
             </p>
           }
@@ -102,6 +102,9 @@ export function Use() {
             <p>It would be worth expanding if repeats fell and people were glad of the visit. It should end if stops or arrests of neighbors went up.</p>
           </div>
         </details>
+        <p className="mt-20 max-w-4xl font-display text-[1.75rem] leading-[1.16] sm:text-4xl">
+          The third idea is the question this project set out to answer and couldn&apos;t. The files it had to work with don&apos;t hold the calls. So look at that night once more, knowing what a file like these would keep.
+        </p>
       </div>
     </section>
   );

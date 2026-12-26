@@ -1,7 +1,7 @@
 """
 Shared configuration for the data pipeline (fetch -> clean -> geospatial join -> aggregate).
 
-All dataset IDs below were confirmed live against their real APIs during Milestone 1/2
+All dataset IDs below were confirmed live against their real APIs
 (see docs/DATA_SOURCES.md and docs/DATA_DICTIONARY.md) -- nothing here is guessed.
 """
 

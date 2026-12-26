@@ -72,7 +72,7 @@ class NeighborhoodFeature(BaseModel):
 
 class NeighborhoodFeatureCollection(BaseModel):
     """Neighborhood boundaries + incident totals as one GeoJSON payload for the map
-    (Milestone 6). Geometry is simplified for web delivery -- see
+    on /data. Geometry is simplified for web delivery -- see
     routers/neighborhoods.py -- the database keeps full-precision boundaries."""
 
     type: str = "FeatureCollection"

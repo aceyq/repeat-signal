@@ -25,6 +25,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://repeat-signal.vercel.app"),
   title: "Repeat Signal",
   description:
     "When something is reported at a place, does it mean more is coming, or is that place just busy? An interactive investigation of 969,671 reported incidents in Chicago, New York, and San Francisco.",

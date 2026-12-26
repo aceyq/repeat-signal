@@ -23,7 +23,7 @@ def get_monthly_trends(
 ) -> list[MonthlyTrendOut]:
     """
     Total incidents per city per month, summed across every neighborhood (and every
-    category, unless one is specified). Shaped directly for the Milestone 7 time-series
+    category, unless one is specified). Shaped directly for the time-series
     chart -- small enough (city-months, not city-neighborhood-months) to fetch in full.
 
     Leaves out partial months: the month the two-year window opened in and the month

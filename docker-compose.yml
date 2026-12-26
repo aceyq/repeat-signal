@@ -1,5 +1,5 @@
 # Local development database only.
-# Production database (Milestone 10) will be a managed Neon Postgres instance.
+# Production uses a managed Neon Postgres instance.
 # Plain postgres, not PostGIS -- see docs/ARCHITECTURE.md for why (all spatial
 # computation happens offline in the data pipeline; the DB just serves precomputed
 # GeoJSON, no live geospatial query engine needed).

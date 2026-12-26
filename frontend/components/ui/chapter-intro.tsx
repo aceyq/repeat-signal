@@ -4,13 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Wraps a chapter's opening eyebrow + heading only (Chapters 2-6 -- Chapter 1
- * already has its own bespoke cold-open sequence in call-chapter.tsx). Adds a
- * "coming into focus" entrance -- scale and blur settling alongside the
- * existing fade/translate on the Reveal children inside -- so crossing into a
- * new chapter reads as a deliberate cut, not just another paragraph fading
- * up. Still a plain `whileInView`, `once: true` trigger, same as Reveal --
- * never a scroll-linked value, per Chapter 1's useTransform bug.
+ * Section headings on /data. They come into focus once, when first seen.
  */
 export function ChapterIntro({ children, className }: { children: ReactNode; className?: string }) {
   const prefersReducedMotion = useReducedMotion();

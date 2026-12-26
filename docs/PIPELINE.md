@@ -1,4 +1,6 @@
-# Data Pipeline — Milestone 2
+# Pipeline for `/data`
+
+This covers `scripts/`, which downloads the raw files and builds the monthly table behind the map and lookup on `/data`. The study itself is separate: see [Methodology](METHODOLOGY.md) and `analysis/`.
 
 Documents the actual pipeline built in `scripts/`, what it produced, and the design
 decisions behind it. See `docs/ARCHITECTURE.md` for the broader system design and
@@ -58,8 +60,7 @@ python3 build_aggregates.py
 
 4. **Aggregate** (`build_aggregates.py`) — groups the 1.65M-row incidents table down to
    monthly counts by city × category × neighborhood. This is the table the production
-   database and API actually serve (see "precompute aggressively" in
-   `docs/ARCHITECTURE.md`) — the frontend's charts and maps never need to query the
+   database and API actually serve (see `docs/ARCHITECTURE.md`) — the frontend's charts and maps never need to query the
    full incident-level table.
 
 ## Results (pipeline run on 2026-07-05, 2-year window: 2024-07-05 to present)
@@ -71,20 +72,20 @@ python3 build_aggregates.py
 | Neighborhoods (boundary file) | 77 | 262 | 41 | 380 |
 
 - **Monthly aggregate table:** 98,759 rows, **264 KB**. This single number validates the
-  "precompute aggressively" architecture call from Milestone 0 — the entire dataset the
+  decision to aggregate ahead of time: the entire dataset the
   live site needs to query fits comfortably in any free-tier database, no matter how
   the underlying 1.65M-row incident table grows.
 - **Category distribution** (top 5 of 21 shared categories, all cities combined): theft
   (444,658), assault/battery (301,983), other/administrative (153,509),
   stalking/harassment (148,964), criminal damage/vandalism (126,876).
 - **Chicago's `domestic` flag**: 89,561 of 474,941 Chicago incidents (18.9%) — consistent
-  with the 19.7% found in Milestone 1's smaller sample. Reminder: this is a
+  with the 19.7% found in the first, smaller sample. Reminder: this is a
   Chicago-only signal (`chicago_domestic_flag` column), not comparable to the
   `domestic_family_related` shared category, which is a much weaker, category-label-based
   signal that only exists for a handful of raw labels (Chicago's rare literal
   `"DOMESTIC VIOLENCE"` primary_type, NYC's child-abandonment-related offenses, and SF's
   "Offences Against The Family And Children") and undercounts real domestic-related
-  incidents substantially. Never conflate the two in the site's narrative.
+  incidents substantially. The two are never compared.
 
 > **Correction, 2026-12-25.** San Francisco's "Missing Person" label was mapped to `kidnapping`,
 > which put 4,794 missing-person reports in that category. It now maps to `other_administrative`.
@@ -101,12 +102,11 @@ code). The mapping function raises on any unmapped value rather than silently
 defaulting, so this was caught as a hard pipeline failure during development rather than
 a silent miscategorization — exactly the intended behavior.
 
-## Known limitations carried forward from Milestone 1
+## Known limitations
 
 - Cross-city "domestic-related" comparisons cannot be made on equal footing (see above).
 - NYC's suspect/victim demographic fields remain ~33-38% unusable (`"UNKNOWN"`/null) —
-  the pipeline preserves this rather than papering over it; any future demographic
-  analysis (Milestone 7+) must follow the policy in `docs/ETHICS.md`.
+  they are kept in the local file and used nowhere (see `docs/ETHICS.md`).
 - SF's 4.7% unmatched neighborhood rate (`neighborhood_id` is null) reflects real missing
-  geocoding in the source data, not a pipeline bug — confirmed against Milestone 1's
+  geocoding in the source data, not a pipeline bug — consistent with the first sample's
   finding of ~3.4-4.7% missing `analysis_neighborhood`/coordinates in SF's raw data.
