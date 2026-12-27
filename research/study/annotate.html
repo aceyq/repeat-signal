@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Case reviews</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf9;--ink:#23211e;--soft:#69645c;--line:#d9d4c9;--mark:#8a3b1f;--ok:#2f6147;--sel:#efe6d8}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--card:#201f1c;--ink:#ece8e0;--soft:#a8a196;--line:#3a3732;--mark:#e29a78;--ok:#8fc4a6;--sel:#33302a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--soft)}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
+textarea{width:100%;min-height:52px;resize:vertical}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600}h2{font-size:20px;margin:32px 0 8px}h3{font-size:16px;margin:0}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}.small{font-size:14px}
+#home{max-width:880px;margin:0 auto;padding:48px 24px 96px}
+.case{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.case .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#work{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,520px);height:100vh}
+#pdf{width:100%;height:100%;border:0;background:var(--line)}
+#side{overflow:auto;padding:0 20px 120px;border-left:1px solid var(--line)}
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar b{margin-right:auto}
+.q{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.opts label{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;background:var(--card);font-size:14px}
+.opts label:has(:checked){background:var(--sel);border-color:var(--ink)}
+.opts label:has(:focus-visible){outline:2px solid var(--mark);outline-offset:2px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row input{width:96px}
+details summary{cursor:pointer;color:var(--soft);font-size:14px}details p{font-size:14px;margin:6px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:600;padding-top:18px}
+.contact{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contact label{font-size:14px;color:var(--soft)}.contact input,.contact select{width:100%}
+.contact .wide{grid-column:1/-1}
+#msg{position:fixed;bottom:20px;left:20px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:min(560px,90vw)}
+#msg:empty{display:none}
+.left{color:var(--mark)}.done{color:var(--ok)}
+.cmp{border-top:1px solid var(--line);padding:18px 0}.cmp.diff h3{color:var(--mark)}
+.ai{margin:10px 0;padding:10px 12px;background:var(--card);border-radius:8px}
+blockquote{margin:6px 0;padding-left:12px;border-left:2px solid var(--line);color:var(--soft)}
+@media(max-width:900px){#work{grid-template-columns:1fr;height:auto}#pdf{height:60vh}#side{border:0}.case{grid-template-columns:1fr}.case .acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+const app = document.getElementById('app'), msg = document.getElementById('msg');
+let CB, S = null, timer = null, saveTimer = null, msgTimer = null;
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'class') n.className = v;
+    else if (k in n && k !== 'list') n[k] = v; else n.setAttribute(k, v);
+  }
+  return add(n, kids);
+}
+function add(n, kids) { n.append(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false && x !== '')); return n; }
+function fill(n, ...kids) { n.replaceChildren(); return add(n, kids); }
+function say(t) { msg.textContent = t; clearTimeout(msgTimer); msgTimer = setTimeout(() => msg.textContent = '', 6000); }
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'X-Repeat-Signal': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  } catch { say('The tool has stopped. Start it again in Terminal, then reload this page.'); throw new Error('offline'); }
+  const j = await r.json();
+  if (!r.ok) { say(j.error); throw new Error(j.error); }
+  return j;
+}
+const mins = s => s < 60 ? 'under a minute' : s < 3600 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' hours';
+const total = () => CB.groups.flatMap(g => g.fields).length;
+
+async function home() {
+  stop(); S = null;
+  const cases = await api('cases');
+  const main = cases.filter(c => c.status === 'pilot'), spare = cases.filter(c => c.status !== 'pilot');
+  const locked = main.filter(c => c.passes[1].locked).length;
+  const time = main.reduce((a, c) => a + Object.values(c.passes).reduce((x, p) => x + p.seconds, 0), 0);
+  fill(app, el('div', { id: 'home' },
+    el('h1', {}, 'Case reviews'),
+    el('p', {}, `${locked} of ${main.length} locked. ${time ? 'Your reading time so far: ' + mins(time) + '.' : 'Start with UK-01, a 28-page report.'}`),
+    el('p', { class: 'soft' }, 'These reports describe real deaths. Stop whenever you need to. Your work saves as you go, and the clock can be paused.'),
+    main.map(row),
+    el('h2', {}, 'Reserves'), el('p', { class: 'soft' }, 'Use these in order, only when a case above turns out not to be eligible.'), spare.map(row),
+    el('h2', {}, 'Export'),
+    el('p', { class: 'soft' }, 'These files hold locked answers only. They leave out your notes and quotes.'),
+    el('div', { class: 'row' }, el('a', { href: '/export/answers.csv' }, 'Answers (CSV)'), el('a', { href: '/export/contacts.csv' }, 'Contacts (CSV)'))));
+}
+function row(c) {
+  const p1 = c.passes[1], p2 = c.passes[2];
+  const state = c.screen === 'exclude' ? 'Excluded' : p1.locked ? 'Locked' : c.screen ? `${p1.done} of ${total()} answered` : 'Not started';
+  const again = p2 && (p2.locked ? ' Second pass locked.' : c.recode_opens ? (c.recode_opens * 1000 > Date.now() ? ' Second pass opens ' + new Date(c.recode_opens * 1000).toLocaleDateString() + '.' : ' Second pass is open.') : ' Will be coded twice.');
+  return el('div', { class: 'case' }, el('b', {}, c.code),
+    el('div', {}, `${c.region}, ${c.year}`, el('div', { class: 'soft small' }, state + (p1.seconds ? `, ${mins(p1.seconds)}.` : '.') + (again || '') + (c.has_pdf ? '' : ' PDF not downloaded.'))),
+    el('div', { class: 'acts' },
+      c.screen !== 'exclude' && el('button', { class: p1.locked ? '' : 'main', onclick: () => open(c, 1) }, p1.locked ? 'View' : c.screen ? 'Continue' : 'Start'),
+      c.screen === 'exclude' && el('button', { onclick: () => open(c, 1) }, 'Change'),
+      p2 && !p2.locked && c.recode_opens && c.recode_opens * 1000 <= Date.now() && el('button', { class: 'main', onclick: () => open(c, 2) }, 'Second pass'),
+      c.can_reveal && el('button', { onclick: () => compare(c) }, 'Compare with AI')));
+}
+
+async function open(c, pass) {
+  const got = await api(`case?code=${c.code}&pass=${pass}`);
+  S = { c, pass, locked: got.locked, seconds: got.seconds, unsaved: 0, paused: false, dirty: false, data: Object.assign({ fields: {}, extras: {}, contacts: [], notes: '' }, got.data) };
+  const side = el('div', { id: 'side' });
+  fill(app, el('div', { id: 'work' }, el('iframe', { id: 'pdf', title: 'The review', src: `/pdf/${c.code}#page=1` }), side));
+  if (!c.screen || c.screen === 'exclude') screen(side); else form(side);
+}
+function page(n) {
+  const f = document.getElementById('pdf'), m = String(n).match(/\d+/);
+  if (m) { const g = f.cloneNode(); g.src = `/pdf/${S.c.code}#page=${m[0]}`; f.replaceWith(g); }
+}
+function screen(side) {
+  const why = el('input', { id: 'why', style: 'width:100%' });
+  const go = async d => { await api('screen', { code: S.c.code, decision: d, reason: why.value }); if (d === 'include') { S.c.screen = d; form(side); } else home(); };
+  fill(side, el('div', { id: 'bar' }, el('b', {}, S.c.code), el('button', { onclick: home }, 'All cases')),
+    el('h2', {}, 'Is this case eligible?'), el('p', {}, 'Read the first few pages only. Include it when all four are true:'),
+    el('ul', {}, ['The victim and the person responsible were current or former partners.', 'The victim was killed. Suicides are outside this pilot.', 'The victim was 18 or older.', 'This is the full overview report, not just an executive summary.'].map(t => el('li', {}, t))),
+    el('p', { class: 'soft' }, 'Whether police were involved must not affect this decision.'),
+    el('div', { class: 'row' }, el('button', { class: 'main', onclick: () => go('include') }, 'Include')),
+    el('p', {}, el('label', { htmlFor: 'why' }, 'If not, why?'), why), el('button', { onclick: () => go('exclude') }, 'Exclude'));
+}
+
+function change() { S.dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); }
+async function save() {
+  if (!S || S.locked) return;
+  clearTimeout(saveTimer);
+  const st = S, secs = st.unsaved; st.unsaved = 0; st.dirty = false;
+  try {
+    const r = await api('save', { code: st.c.code, pass: st.pass, data: st.data, seconds: secs });
+    st.left = r.left; status();
+  } catch (e) { st.unsaved += secs; st.dirty = true; throw e; }
+}
+function status() {
+  const n = document.getElementById('left'); if (!n || !S.left) return;
+  n.className = S.left.length ? 'left' : 'done';
+  n.textContent = S.left.length ? `${S.left.length} left. Next: ${S.left[0][1]}.` : 'Everything is answered. Read it over once, then lock.';
+}
+function tick() {
+  if (S && !S.locked && !S.paused && !document.hidden) { S.seconds++; S.unsaved++; if (S.unsaved >= 30) save().catch(() => {}); }
+  const c = document.getElementById('clock'); if (c && S) c.textContent = S.paused ? 'Resume' : `Pause (${mins(S.seconds)})`;
+}
+function stop() { clearInterval(timer); timer = null; }
+async function leave() { if (S && !S.locked && (S.dirty || S.unsaved)) await save(); home(); }
+
+function radios(name, options, cur, on) {
+  return el('div', { class: 'opts' }, Object.entries(options).map(([v, t]) =>
+    el('label', {}, el('input', { type: 'radio', name, value: v, checked: cur === v, disabled: !!S.locked, onchange: () => on(v) }), t)));
+}
+function text(obj, key, label, extra = {}) {
+  return el(extra.area ? 'textarea' : 'input', { value: obj[key] || '', placeholder: extra.hint || '', disabled: !!S.locked, 'aria-label': label, oninput: e => { obj[key] = e.target.value; change(); } });
+}
+function question(f) {
+  const a = S.data.fields[f.id] ||= {}, box = el('fieldset', { class: 'q' });
+  const draw = () => {
+    const v = a.value;
+    fill(box, el('legend', {}, f.label), el('div', { class: 'small' }, f.definition),
+      radios(f.id, CB.values, v, x => { a.value = x; change(); draw(); box.querySelector(`input[value="${x}"]`).focus(); }),
+      v === 'yes' && f.knew ? el('div', {}, el('b', { class: 'small' }, 'Who knew before the death?'), radios(f.id + '-knew', CB.knew, a.knew, x => { a.knew = x; change(); })) : null,
+      v && v !== 'na' ? el('div', {}, el('div', { class: 'row small' }, 'PDF page', text(a, 'page', 'PDF page for ' + f.label), el('button', { onclick: () => page(a.page) }, 'Go'),
+        el('label', {}, 'Sure? ', el('select', { disabled: !!S.locked, onchange: e => { a.confidence = e.target.value; change(); } }, [['', 'Choose'], ['high', 'Sure'], ['medium', 'Fairly'], ['low', 'Not very']].map(([x, t]) => el('option', { value: x, selected: (a.confidence || '') === x }, t)))),
+        el('label', {}, el('input', { type: 'checkbox', style: 'width:auto', checked: !!a.flag, disabled: !!S.locked, onchange: e => { a.flag = e.target.checked; change(); } }), ' Flag')),
+        text(a, 'evidence', 'Evidence and notes for ' + f.label, { area: true, hint: 'Evidence and notes. Stays on this computer.' })) : null,
+      el('details', {}, el('summary', {}, 'When to say yes or no'), el('p', {}, el('b', {}, 'Yes: '), f.yes), el('p', {}, el('b', {}, 'No: '), f.no), el('p', {}, el('b', {}, 'Watch for: '), f.trap)));
+  };
+  draw(); return box;
+}
+function extra(e) {
+  const a = S.data.extras[e.id] ||= {}, box = el('fieldset', { class: 'q' });
+  const draw = () => fill(box, el('legend', {}, e.label), radios(e.id, e.options, a.value, x => { a.value = x; change(); draw(); box.querySelector(`input[value="${x}"]`).focus(); }),
+    e.number && ['exact', 'minimum'].includes(a.value) ? el('div', { class: 'row small' }, 'Number', text(a, 'number', 'Number for ' + e.label), 'PDF page', text(a, 'page', 'PDF page for ' + e.label)) : '');
+  draw(); return box;
+}
+function contacts() {
+  const box = el('div', {});
+  const pick = (c, k, o) => el('select', { disabled: !!S.locked, onchange: e => { c[k] = e.target.value; change(); } }, ['', ...o].map(x => el('option', { value: x, selected: (c[k] || '') === x }, x || 'Choose')));
+  const draw = () => fill(box, ...S.data.contacts.map((c, i) => el('div', { class: 'contact' },
+    Object.entries(CB.contacts).map(([k, t]) => el('label', { class: ['reported', 'response'].includes(k) ? 'wide' : '' }, t,
+      k === 'by' ? pick(c, k, ['Victim', 'Someone else', 'Another agency', 'Person responsible', 'Not stated']) :
+      k === 'to' ? pick(c, k, ['Police', 'Health', 'Social care', 'Housing', 'Court or probation', 'Domestic abuse service', 'Other']) :
+      k === 'learned' ? pick(c, k, ['Known at the time', 'Learned later', 'Not clear']) : text(c, k, t))),
+    !S.locked && el('button', { class: 'wide', onclick: () => { S.data.contacts.splice(i, 1); change(); draw(); } }, 'Remove this contact'))),
+    S.locked ? '' : el('button', { onclick: () => { S.data.contacts.push({ to: 'Police' }); change(); draw(); } }, 'Add a contact'));
+  draw(); return box;
+}
+function form(side) {
+  const jump = el('input', { 'aria-label': 'PDF page', placeholder: 'Page', style: 'width:72px', onkeydown: e => { if (e.key === 'Enter') page(e.target.value); } });
+  fill(side, 
+    el('div', { id: 'bar' }, el('b', {}, S.c.code + (S.pass === 2 ? ', second pass' : '')), jump, el('button', { onclick: () => page(jump.value) }, 'Go'),
+      S.locked ? null : el('button', { id: 'clock', onclick: () => { S.paused = !S.paused; tick(); } }, 'Pause'), el('button', { onclick: leave }, 'All cases')),
+    S.locked ? el('p', { class: 'done', style: 'margin-top:16px' }, 'Locked ' + new Date(S.locked * 1000).toLocaleString() + '. These answers can no longer change.') : el('p', { class: 'soft small', style: 'margin-top:16px' }, 'Code what the report says. Silence is never a no. Use the PDF page number, not the printed one.'),
+    el('h2', {}, 'Timeline of contacts'), el('p', { class: 'soft small' }, 'List each time police were contacted about the abuse, in order. Add other agencies when the report gives a date.'), contacts(),
+    CB.extras.slice(0, 2).map(extra),
+    CB.groups.map(g => [el('h2', {}, g.name), g.fields.map(question)]), extra(CB.extras[2]),
+    el('h2', {}, 'Before you lock'),
+    el('p', { class: 'small' }, 'Search the PDF for these before you code anything as not mentioned: ' + CB.terms.join(', ') + '.'),
+    el('label', {}, el('input', { type: 'checkbox', checked: !!S.data.searched, disabled: !!S.locked, onchange: e => { S.data.searched = e.target.checked; change(); } }), ' I searched the report'),
+    el('p', { style: 'margin-top:16px' }, 'Notes on this case'), text(S.data, 'notes', 'Notes on this case', { area: true }),
+    S.locked ? null : el('div', {}, el('p', { id: 'left', style: 'margin-top:16px' }), el('button', { class: 'main', onclick: lock }, 'Lock my answers')));
+  side.scrollTop = 0;
+  if (!S.locked) { save().catch(() => {}); stop(); timer = setInterval(tick, 1000); tick(); }
+}
+async function lock() {
+  await save();
+  if (S.left.length) return say(`Not ready to lock. ${S.left[0][1]}.`);
+  if (!confirm('Lock these answers? You cannot change them afterwards.')) return;
+  await api('lock', { code: S.c.code, pass: S.pass }); say('Locked, and a backup is saved.'); home();
+}
+
+async function compare(c) {
+  const r = await api('reveal?code=' + c.code), runs = Object.entries(r.runs), seen = {};
+  r.verdicts.forEach(v => seen[v.run + v.field] = v.error);
+  const three = v => ({ yes: 'yes', no: 'no', absent: 'unknown', unclear: 'unknown', unknown: 'unknown' })[v] || v;
+  fill(app, el('div', { id: 'home' }, el('button', { onclick: home }, 'All cases'), el('h1', { style: 'margin-top:24px' }, c.code + ': your answers and the AI’s'),
+    runs.length ? el('p', { class: 'soft' }, 'Where you disagree, open the report before deciding who is right. Your locked answer stays as it is.') : el('p', {}, 'There are no AI answers for this case yet.'),
+    runs.length ? CB.groups.flatMap(g => g.fields).map(f => {
+      const m = r.mine.fields[f.id], diff = runs.some(([, x]) => three(x.fields?.[f.id]?.value) !== three(m.value));
+      return el('div', { class: 'cmp' + (diff ? ' diff' : '') }, el('h3', {}, f.label), el('div', { class: 'small' }, 'You: ' + CB.values[m.value] + (m.page ? ', page ' + m.page : '')),
+        runs.map(([name, x]) => { const a = x.fields?.[f.id] || {}, d = three(a.value) !== three(m.value);
+          return el('div', { class: 'ai' }, el('b', {}, name + ': '), a.value || 'no answer', a.page ? `, page ${a.page}` : '', a.quote ? el('blockquote', {}, a.quote) : null,
+            d || a.quote ? el('label', { class: 'small' }, 'Error type ', el('select', { onchange: async e => { if (e.target.value) { await api('verdict', { code: c.code, run: name, field: f.id, error: e.target.value }); say('Saved.'); } } },
+              [['', d ? 'Choose' : 'None'], ...Object.entries(CB.errors)].map(([v, t]) => el('option', { value: v, selected: seen[name + f.id] === v }, t)))) : null); })); }) : null));
+}
+addEventListener('beforeunload', e => { if (S && !S.locked && S.dirty) e.preventDefault(); });
+(async () => { CB = await api('codebook'); home(); })();
+</script>
+</body>
+</html>

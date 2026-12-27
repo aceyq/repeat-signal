@@ -1,0 +1,32 @@
+rank,code,document_id,region,year_of_death,status,reason
+1,UK-01,6391fa7692b4e90302c2da5f,South East,2017,pilot,
+2,,66f5701e440b7b16058fd40a,South East,2018,skipped,not listed as intimate partner homicide
+3,UK-02,6453ccb0151a550d338b0bbd,West Midlands,2014,pilot,
+4,,65cf23c025797a26dcab5279,North West,2020,skipped,not listed as intimate partner homicide
+5,,6391f4e592b4e90302c2da54,Greater London,2019,skipped,not listed as intimate partner homicide
+6,UK-03,6391d3d75721054a8ae26e4c,North East,2018,pilot,
+7,,64495714151a550d338b0b8c,East,2012,skipped,not listed as intimate partner homicide
+8,,644aa09a151a550d338b0b9b,South West,2011,skipped,executive summary only
+9,,648b12faf3cc3715ad6a93ea,Greater London,2018,skipped,not listed as intimate partner homicide
+10,,6459f60d151a550d338b0bc5,South East,2015,skipped,not listed as intimate partner homicide
+11,UK-04,6459f66c65d0c91fc2c9633c,East,2012,pilot,
+12,UK-05,6391d126439da11557dcbc98,Greater London,2017,pilot,
+13,,6459ffe665d0c91fc2c9633e,North West,2013,skipped,executive summary only
+14,,655f6c3295276467a6af2051,Wales,2016,skipped,not listed as intimate partner homicide
+15,UK-06,6453cefa151a550d338b0bc2,West Midlands,2014,pilot,
+16,,64edd721eb7c2b177e5f8505,East,2017,skipped,victim died by suicide
+17,UK-07,6391ea5892b4e90302c2da3c,North East,2018,pilot,
+18,UK-08,6391d4c792b4e90302c2da37,Yorkshire and Humber,2018,pilot,
+19,,6391f01292b4e90302c2da3d,South East,2018,skipped,victim died by suicide
+20,,6a43abee75e095250a83874e,West Midlands,2023,skipped,victim died by suicide
+21,UK-09,6a71f272bab87474f53abe77,East Midlands,2021,pilot,
+22,,6453ce52ff56dd63cd1e9f4e,South West,2014,skipped,victim under 18
+23,UK-10,647f2525f3cc3715ad6a93e1,South West,2018,pilot,
+24,UK-11,66e974470abb0f0721b54bb5,South East,2020,pilot,
+25,,655f5477e52cdf2da779ad00,South West,2020,skipped,executive summary only
+26,UK-12,655f55fae52cdf2da779ad04,Greater London,2016,pilot,
+27,,644957b8151a550d338b0b8d,South East,2015,skipped,not listed as intimate partner homicide
+28,,65086afd3b84610b29689a1b,Wales,2019,skipped,not listed as intimate partner homicide
+29,,655f54ae95276467a6af204b,Yorkshire and Humber,2017,skipped,executive summary only
+30,UK-R1,644be034ff56dd63cd1e9f33,East,2012,reserve,
+31,UK-R2,648b1335b38b2a494b37e9c3,East Midlands,2018,reserve,
