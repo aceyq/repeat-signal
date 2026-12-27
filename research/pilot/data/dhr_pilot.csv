@@ -1,0 +1,9 @@
+review,relationship,police_da_contact,clean_contact_count,machine_says_info_not_shared,quote_supports_that,missed_opportunity_or_policy
+review_1,family,yes,no,yes,yes,yes
+review_2,intimate,yes,no,yes,yes,yes
+review_3,intimate,yes,no,yes,no,yes
+review_4,intimate,yes,no,yes,no,yes
+review_5,intimate,yes,no,yes,yes,yes
+review_6,family,yes,no,yes,yes,yes
+review_7,intimate,explicit_no,n/a,yes,yes,yes
+review_8,intimate,explicit_no,n/a,yes,no,not_stated
