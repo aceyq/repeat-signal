@@ -95,6 +95,13 @@ def test_server_only_answers_this_computer(tmp_path):
     srv.shutdown()
 
 
+def test_pdf_added_by_hand(st):
+    with pytest.raises(Refused): st.add_pdf("UK-01", b"<html>")
+    with pytest.raises(Refused): st.add_pdf("../x", b"%PDF-1")
+    st.add_pdf("UK-01", b"%PDF-1")
+    assert st.pdf("UK-01").exists()
+
+
 def test_sample_is_the_documented_draw():
     s = load_sample()
     assert sum(r["status"] == "pilot" for r in s) == 12

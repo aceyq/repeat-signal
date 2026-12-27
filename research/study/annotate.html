@@ -108,7 +108,18 @@ function row(c) {
       c.can_reveal && el('button', { onclick: () => compare(c) }, 'Compare with AI')));
 }
 
+function getPdf(c) {
+  const pick = el('input', { type: 'file', accept: 'application/pdf', 'aria-label': 'Saved PDF', onchange: async e => {
+    const r = await fetch('/api/pdf/' + c.code, { method: 'POST', headers: { 'X-Repeat-Signal': '1' }, body: e.target.files[0] });
+    if (!r.ok) return say((await r.json()).error);
+    c.has_pdf = true; open(c, 1);
+  } });
+  fill(app, el('div', { id: 'home' }, el('button', { onclick: home }, 'All cases'), el('h1', { style: 'margin-top:24px' }, 'Add the report for ' + c.code),
+    el('p', {}, '1. ', el('a', { href: c.url, target: '_blank', rel: 'noreferrer' }, 'Open the report on the UK government site'), ' and save the PDF.'),
+    el('p', {}, '2. Choose the file you saved. The tool keeps its own copy on this computer.'), pick));
+}
 async function open(c, pass) {
+  if (!c.has_pdf) return getPdf(c);
   const got = await api(`case?code=${c.code}&pass=${pass}`);
   S = { c, pass, locked: got.locked, seconds: got.seconds, unsaved: 0, paused: false, dirty: false, data: Object.assign({ fields: {}, extras: {}, contacts: [], notes: '' }, got.data) };
   const side = el('div', { id: 'side' });

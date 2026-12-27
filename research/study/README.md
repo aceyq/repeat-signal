@@ -7,6 +7,7 @@ Tools for coding published domestic homicide reviews by hand, then testing how r
 ```
 cd research/study
 python3 download.py UK-01     # one report, or leave out the code to get all 12
+                              # if it fails, the tool lets you add a PDF by hand
 python3 annotate.py           # opens the tool in your browser
 ```
 

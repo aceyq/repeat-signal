@@ -75,6 +75,11 @@ def make_handler(store, port):
 
         def post(self):
             size = int(self.headers.get("Content-Length", 0))
+            if self.path.startswith("/api/pdf/"):
+                if size > 80_000_000:
+                    raise Refused("That file is too large.")
+                store.add_pdf(self.path[9:], self.rfile.read(size))
+                return self.reply({"ok": True})
             if size > 2_000_000:
                 raise ValueError
             b = json.loads(self.rfile.read(size))

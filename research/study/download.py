@@ -2,9 +2,7 @@
 import subprocess, sys, tempfile
 from pathlib import Path
 
-from store import PRIVATE, load_sample
-
-BASE = "https://homicide-review.homeoffice.gov.uk/download/"
+from store import LIBRARY as BASE, PRIVATE, load_sample
 
 
 def main(codes):
@@ -27,7 +25,7 @@ def main(codes):
         else:
             tmp.unlink()
             bad += 1
-            print(f"{r['code']}  failed. Open {BASE}{r['document_id']} in a browser and save it as {dest}")
+            print(f"{r['code']}  not downloaded. The annotation tool will show you how to add it by hand.")
     return bad
 
 

@@ -7,6 +7,7 @@ import codebook as cb
 HERE = Path(__file__).resolve().parent
 # Outside the repository on purpose, so notes and reports cannot be committed from any branch.
 PRIVATE = Path(os.environ.get("REPEAT_SIGNAL_PRIVATE") or Path.home() / "repeat-signal-private")
+LIBRARY = "https://homicide-review.homeoffice.gov.uk/download/"
 RECODE_AFTER_DAYS = 14
 RECODE_CASES = 3
 DAY = 86400
@@ -75,12 +76,20 @@ class Store:
             out.append(dict(code=code, region=s["region"], year=s["year_of_death"], status=s["status"],
                             screen=sc["decision"] if sc else None, passes=passes, twice=code in self.recode,
                             recode_opens=self.recode_opens(code), can_reveal=self.can_reveal(code),
-                            has_pdf=self.pdf(code).exists()))
+                            has_pdf=self.pdf(code).exists(),
+                            url=LIBRARY + s["document_id"]))
         return out
 
     def pdf(self, code):
         self._known(code)
         return self.private / "pdf" / f"{code}.pdf"
+
+    def add_pdf(self, code, data):
+        f = self.pdf(code)
+        if data[:5] != b"%PDF-":
+            raise Refused("That file is not a PDF.")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
 
     def get(self, code, p):
         r = self.row(code, p)
