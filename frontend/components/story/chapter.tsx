@@ -1,17 +1,5 @@
 import type { ReactNode } from "react";
 
-export const CHAPTERS = [
-  { id: "the-night", title: "The night" },
-  { id: "the-record", title: "The record" },
-  { id: "question", title: "A hundred thefts" },
-  { id: "deal", title: "Deal the dates again" },
-  { id: "next", title: "Until the next one" },
-  { id: "where", title: "What the totals conceal" },
-  { id: "doubt", title: "Trying to break it" },
-  { id: "use", title: "Arriving in time" },
-  { id: "back", title: "Back to that night" },
-];
-
 /** Chapter heading. The count of marks is the chapter's number. */
 export function ChapterTitle({ n, children, lead }: { n: number; children: ReactNode; lead?: ReactNode }) {
   return (

@@ -1,3 +1,5 @@
+> **Optional.** The study no longer depends on reading cases by hand. The main method is now [`../pipeline`](../pipeline/README.md). This tool still works if you ever want to check some reviews yourself. It now asks twelve questions, not the longer list described below, and answers saved with the longer list carry over.
+
 # Study tools
 
 Tools for coding published domestic homicide reviews by hand, then testing how reliably AI reads the same reports. Nothing here is a finding.

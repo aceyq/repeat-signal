@@ -6,15 +6,16 @@ import { FieldScenes } from "@/components/intro/field-scenes";
 import { Story, TimePanel } from "@/components/intro/moment";
 import { CompareScene, ReviewScene, StartScene } from "@/components/intro/night-scenes";
 import { Timeline, type Lens } from "@/components/intro/timeline";
-import { intro, sceneIndex, SCENES, useIntro } from "@/lib/intro";
+import { intro, RANGE, sceneIndex, SCENES, useIntro, type Part } from "@/lib/intro";
 import { clockText, eventById, EVENTS } from "@/lib/night";
 
 const REVIEW = sceneIndex("review");
 const ACCOUNT = sceneIndex("account");
 
-export function Intro() {
-  const { scene, reached } = useIntro();
-  const { id, part, action } = SCENES[scene];
+export function Intro({ part, then }: { part: Part; then: string }) {
+  const { scene, reached } = useIntro(part);
+  const { id, action } = SCENES[scene];
+  const [low, high] = RANGE[part];
   const ref = useRef<HTMLElement>(null);
   const [lens, setLens] = useState<Lens>("all");
   const event = EVENTS.find((e) => e.id === id) ?? null;
@@ -40,27 +41,26 @@ export function Intro() {
       const middle = window.innerHeight / 2;
       if (!box || box.top > middle || box.bottom < middle) return;
       e.preventDefault();
-      if (e.key === "ArrowRight") intro.next();
-      else intro.back();
+      if (e.key === "ArrowRight") intro.next(part);
+      else intro.back(part);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [part]);
 
-  const last = id === "title";
-  const leave = () => document.getElementById("question")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  const last = scene === high;
+  const leave = () => document.getElementById(then)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 
   return (
-    <section id="the-night" ref={ref} aria-label="Introduction" data-scene={id} className="intro mx-auto grid min-h-[100svh] grid-cols-[minmax(0,1fr)] max-w-[100rem] grid-rows-[auto_1fr_auto_auto] px-5 pt-14 sm:px-10">
+    <section id={night ? "the-night" : "the-record"} ref={ref} aria-label="Introduction" data-scene={id} className="intro mx-auto grid min-h-[100svh] grid-cols-[minmax(0,1fr)] max-w-[100rem] grid-rows-[auto_1fr_auto_auto] px-5 pt-14 sm:px-10">
       {/* Where the reader is */}
       <div data-region="context" className="relative flex items-center justify-between gap-6 py-2 text-[0.98rem] text-muted sm:py-3">
-        <span id="the-record" className="absolute -top-14" />
         <p className="flex items-center gap-3">
           <span className="flex items-center gap-1" role="img" aria-label={`Step ${peers.findIndex((p) => p.i === scene) + 1} of ${peers.length}`}>
             {peers.map((p) => <span key={p.i} aria-hidden className="h-1 w-2.5 transition-colors sm:w-4" style={{ background: p.i === scene ? "var(--signal)" : p.i <= reached ? "var(--muted)" : "var(--border)" }} />)}
           </span>
         </p>
-        <a href="#question" className="text-link shrink-0 py-1.5">Skip<span className="max-sm:sr-only"> to the investigation</span></a>
+        <a href={`#${then}`} className="text-link shrink-0 py-1.5">Skip<span className="max-sm:sr-only">{night ? " the account" : " to the investigation"}</span></a>
       </div>
 
       {/* One scene, and only one, is ever in the page. */}
@@ -74,7 +74,7 @@ export function Intro() {
             </div>
           )}
           {review && <ReviewScene lens={lens} setLens={setLens} />}
-          {(id === "account" || id === "record") && <CompareScene filed={id === "record"} show={(f) => intro.go(ACCOUNT + (f ? 1 : 0))} />}
+          {(id === "account" || id === "record") && <CompareScene filed={id === "record"} show={(f) => intro.go(part, ACCOUNT + (f ? 1 : 0))} />}
           {part === "record" && scene > ACCOUNT + 1 && <FieldScenes id={id} />}
         </div>
       </div>
@@ -88,29 +88,31 @@ export function Intro() {
             lens={review ? lens : "all"}
             onSelect={(e) => {
               setLens("all");
-              intro.go(sceneIndex(e));
+              intro.go(part, sceneIndex(e));
             }}
           />
         )}
       </div>
 
       <div data-region="controls" className="sticky bottom-0 z-20 -mx-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border bg-background px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:-mx-10 sm:px-10">
-        <button type="button" data-action="next" className="btn btn-main" onClick={last ? leave : intro.next}>
+        <button type="button" data-action="next" className="btn btn-main" onClick={last ? leave : () => intro.next(part)}>
           {action}
         </button>
-        {scene > 0 && <button type="button" data-action="back" className="text-link min-h-11 text-muted" onClick={intro.back}>Back</button>}
+        {scene > low && <button type="button" data-action="back" className="text-link min-h-11 text-muted" onClick={() => intro.back(part)}>Back</button>}
         {away && (
-          <button type="button" data-action="return" className="text-link min-h-11 text-muted" onClick={() => intro.go(lead)}>
+          <button type="button" data-action="return" className="text-link min-h-11 text-muted" onClick={() => intro.go(part, lead)}>
             {lead === REVIEW ? "Return to the whole night" : `Return to ${clockText(eventById(SCENES[lead].id).clock).join(" ")}`}
           </button>
         )}
-        {(review || last) && <button type="button" data-action="replay" className="text-link min-h-11 text-muted" onClick={() => { setLens("all"); intro.replay(); }}>Start the night again</button>}
-        {last && <Link href="/summary" className="text-link flex min-h-11 items-center text-muted">One-minute version</Link>}
+        {last && <button type="button" data-action="replay" className="text-link min-h-11 text-muted" onClick={() => { setLens("all"); intro.replay(part); }}>{night ? "Start the night again" : "Start again"}</button>}
+        {last && !night && <Link href="/summary" className="text-link flex min-h-11 items-center text-muted">One-minute version</Link>}
       </div>
 
-      <noscript>
-        <PlainAccount />
-      </noscript>
+      {night && (
+        <noscript>
+          <PlainAccount />
+        </noscript>
+      )}
     </section>
   );
 }
@@ -128,7 +130,7 @@ function PlainAccount() {
           <p>{e.body}</p>
         </div>
       ))}
-      <p>The rest of this page compares 12,563 burglaries, and incidents of five other kinds, with what chance would produce. The <a href="/summary">one-minute summary</a> has the findings.</p>
+      <p>The rest of this page needs JavaScript. <a href="/evidence">Published evidence</a> and <a href="/study">the study</a> can be read without it.</p>
     </div>
   );
 }

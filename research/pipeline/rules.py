@@ -17,7 +17,7 @@ ASKING = re.compile(r"\?|\bwhether\b|\bif there (?:was|were)\b|\bto (?:establish
 # Names of forms and teams contain the very words we look for, so they are taken out before matching.
 TITLES = re.compile(r"(?:domestic (?:abuse|violence)|DA)[,\s]*(?:and |& )?stalking[^.;)]{0,60}(?:violence|abuse|harassment|DASH)|\bS-?DASH\b|stalking (?:and|or|&) (?:harassment|honou?r)[^.;)]{0,30}(?:DASH|assessment|checklist|model)|prison offender manager|(?:economic|financial) abuse (?:is|includes|can)\b", re.I)
 WORDS = dict(zip("two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(), range(2, 21)))
-NUM = r"(?P<n>\d{1,3}|" + "|".join(WORDS) + r")"
+NUM = r"(?<!hundred and )(?P<n>\d{1,3}|" + "|".join(WORDS) + r")"
 KIND = r"(?:separate |different |further |previous |recorded |reported |domestic |abuse |violence |violent |related |police )*"
 COUNT = [re.compile(p, re.I) for p in (
     rf"police (?:were|was|had been|officers (?:were|had been)|being) (?:called|contacted|involved|alerted)(?: out)?[^.;]{{0,60}}? (?:on|to) (?:at least |some |approximately |around |a total of |over )?{NUM} {KIND}(?:occasions|incidents|times|call)",

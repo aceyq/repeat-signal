@@ -1,0 +1,985 @@
+{
+ "funnel": {
+  "library": 699,
+  "partner": 535,
+  "chosen": 453,
+  "used": 453,
+  "readable": 446,
+  "pages": 25931
+ },
+ "known": {
+  "any_service": {
+   "k": 272,
+   "n": 453,
+   "low": 0.5547,
+   "high": 0.6445
+  },
+  "services": {
+   "police": {
+    "k": 244,
+    "n": 453,
+    "low": 0.4926,
+    "high": 0.584
+   },
+   "social_services": {
+    "k": 117,
+    "n": 453,
+    "low": 0.2201,
+    "high": 0.3005
+   },
+   "health": {
+    "k": 120,
+    "n": 453,
+    "low": 0.2264,
+    "high": 0.3074
+   },
+   "mental_health": {
+    "k": 44,
+    "n": 453,
+    "low": 0.0732,
+    "high": 0.1279
+   },
+   "abuse_support": {
+    "k": 90,
+    "n": 453,
+    "low": 0.1645,
+    "high": 0.2379
+   },
+   "probation": {
+    "k": 68,
+    "n": 453,
+    "low": 0.1202,
+    "high": 0.1859
+   },
+   "housing": {
+    "k": 47,
+    "n": 453,
+    "low": 0.0789,
+    "high": 0.1352
+   },
+   "school": {
+    "k": 27,
+    "n": 453,
+    "low": 0.0413,
+    "high": 0.0853
+   }
+  },
+  "close_circle": {
+   "k": 275,
+   "n": 453,
+   "low": 0.5614,
+   "high": 0.651
+  },
+  "close_only": {
+   "k": 59,
+   "n": 453,
+   "low": 0.1023,
+   "high": 0.1644
+  },
+  "nobody": {
+   "k": 116,
+   "n": 453,
+   "low": 0.218,
+   "high": 0.2982
+  }
+ },
+ "groups": {
+  "none": {
+   "size": 180,
+   "marac": {
+    "k": 5,
+    "n": 180,
+    "low": 0.0119,
+    "high": 0.0634
+   },
+   "rec_multi_agency": {
+    "k": 91,
+    "n": 180,
+    "low": 0.4332,
+    "high": 0.5777
+   },
+   "rec_records": {
+    "k": 71,
+    "n": 180,
+    "low": 0.326,
+    "high": 0.4673
+   },
+   "rec_risk": {
+    "k": 112,
+    "n": 180,
+    "low": 0.5495,
+    "high": 0.6898
+   },
+   "rec_training": {
+    "k": 128,
+    "n": 180,
+    "low": 0.641,
+    "high": 0.7724
+   },
+   "rec_policy": {
+    "k": 105,
+    "n": 180,
+    "low": 0.5103,
+    "high": 0.6529
+   },
+   "rec_awareness": {
+    "k": 133,
+    "n": 180,
+    "low": 0.6702,
+    "high": 0.7976
+   }
+  },
+  "one": {
+   "size": 74,
+   "marac": {
+    "k": 4,
+    "n": 74,
+    "low": 0.0212,
+    "high": 0.1309
+   },
+   "rec_multi_agency": {
+    "k": 52,
+    "n": 74,
+    "low": 0.5907,
+    "high": 0.7947
+   },
+   "rec_records": {
+    "k": 41,
+    "n": 74,
+    "low": 0.4409,
+    "high": 0.6618
+   },
+   "rec_risk": {
+    "k": 58,
+    "n": 74,
+    "low": 0.6773,
+    "high": 0.8623
+   },
+   "rec_training": {
+    "k": 62,
+    "n": 74,
+    "low": 0.7376,
+    "high": 0.9047
+   },
+   "rec_policy": {
+    "k": 56,
+    "n": 74,
+    "low": 0.6479,
+    "high": 0.8402
+   },
+   "rec_awareness": {
+    "k": 60,
+    "n": 74,
+    "low": 0.7071,
+    "high": 0.8838
+   }
+  },
+  "two": {
+   "size": 56,
+   "marac": {
+    "k": 9,
+    "n": 56,
+    "low": 0.0869,
+    "high": 0.2781
+   },
+   "rec_multi_agency": {
+    "k": 40,
+    "n": 56,
+    "low": 0.5852,
+    "high": 0.8158
+   },
+   "rec_records": {
+    "k": 37,
+    "n": 56,
+    "low": 0.53,
+    "high": 0.7708
+   },
+   "rec_risk": {
+    "k": 44,
+    "n": 56,
+    "low": 0.6618,
+    "high": 0.8729
+   },
+   "rec_training": {
+    "k": 44,
+    "n": 56,
+    "low": 0.6618,
+    "high": 0.8729
+   },
+   "rec_policy": {
+    "k": 39,
+    "n": 56,
+    "low": 0.5666,
+    "high": 0.801
+   },
+   "rec_awareness": {
+    "k": 48,
+    "n": 56,
+    "low": 0.7426,
+    "high": 0.9258
+   }
+  },
+  "three": {
+   "size": 140,
+   "marac": {
+    "k": 52,
+    "n": 140,
+    "low": 0.2958,
+    "high": 0.4539
+   },
+   "rec_multi_agency": {
+    "k": 123,
+    "n": 140,
+    "low": 0.8141,
+    "high": 0.9228
+   },
+   "rec_records": {
+    "k": 104,
+    "n": 140,
+    "low": 0.6647,
+    "high": 0.8081
+   },
+   "rec_risk": {
+    "k": 122,
+    "n": 140,
+    "low": 0.8059,
+    "high": 0.9171
+   },
+   "rec_training": {
+    "k": 129,
+    "n": 140,
+    "low": 0.8648,
+    "high": 0.9556
+   },
+   "rec_policy": {
+    "k": 110,
+    "n": 140,
+    "low": 0.7106,
+    "high": 0.8456
+   },
+   "rec_awareness": {
+    "k": 111,
+    "n": 140,
+    "low": 0.7183,
+    "high": 0.8517
+   }
+  }
+ },
+ "length": [
+  {
+   "pages": [
+    0,
+    39
+   ],
+   "none": {
+    "k": 35,
+    "n": 85,
+    "low": 0.3132,
+    "high": 0.518
+   },
+   "three": {
+    "k": 18,
+    "n": 23,
+    "low": 0.581,
+    "high": 0.9034
+   }
+  },
+  {
+   "pages": [
+    39,
+    62
+   ],
+   "none": {
+    "k": 30,
+    "n": 57,
+    "low": 0.3992,
+    "high": 0.6501
+   },
+   "three": {
+    "k": 30,
+    "n": 38,
+    "low": 0.6365,
+    "high": 0.8893
+   }
+  },
+  {
+   "pages": [
+    62,
+    10000
+   ],
+   "none": {
+    "k": 26,
+    "n": 38,
+    "low": 0.5254,
+    "high": 0.8092
+   },
+   "three": {
+    "k": 75,
+    "n": 79,
+    "low": 0.8769,
+    "high": 0.9801
+   }
+  }
+ ],
+ "scores": {
+  "known_police": {
+   "name": "Police already knew of the abuse",
+   "labelled_yes": 102,
+   "always": 0.5604,
+   "rules": {
+    "n": 182,
+    "tp": 86,
+    "fp": 21,
+    "fn": 16,
+    "tn": 59,
+    "precision": 0.8037,
+    "recall": 0.8431,
+    "f1": 0.823,
+    "agree": 0.7967,
+    "kappa": 0.5846,
+    "precision_range": [
+     0.7234,
+     0.8761
+    ],
+    "recall_range": [
+     0.7684,
+     0.9115
+    ],
+    "agree_range": [
+     0.7363,
+     0.8516
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 83,
+    "fp": 17,
+    "fn": 19,
+    "tn": 63,
+    "precision": 0.83,
+    "recall": 0.8137,
+    "f1": 0.8218,
+    "agree": 0.8022,
+    "kappa": 0.5996,
+    "precision_range": [
+     0.7563,
+     0.8981
+    ],
+    "recall_range": [
+     0.7364,
+     0.8866
+    ],
+    "agree_range": [
+     0.7418,
+     0.8571
+    ]
+   },
+   "both": {
+    "n": 155,
+    "tp": 76,
+    "fp": 14,
+    "fn": 9,
+    "tn": 56,
+    "precision": 0.8444,
+    "recall": 0.8941,
+    "f1": 0.8686,
+    "agree": 0.8516,
+    "kappa": 0.6985,
+    "precision_range": [
+     0.7667,
+     0.9146
+    ],
+    "recall_range": [
+     0.8272,
+     0.9535
+    ],
+    "agree_range": [
+     0.7935,
+     0.9032
+    ]
+   }
+  },
+  "marac_heard": {
+   "name": "Case was heard at a multi-agency risk meeting",
+   "labelled_yes": 29,
+   "always": 0.8407,
+   "rules": {
+    "n": 182,
+    "tp": 11,
+    "fp": 4,
+    "fn": 18,
+    "tn": 149,
+    "precision": 0.7333,
+    "recall": 0.3793,
+    "f1": 0.5,
+    "agree": 0.8791,
+    "kappa": 0.4391,
+    "precision_range": [
+     0.4762,
+     0.9412
+    ],
+    "recall_range": [
+     0.2069,
+     0.5714
+    ],
+    "agree_range": [
+     0.8297,
+     0.9286
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 11,
+    "fp": 5,
+    "fn": 18,
+    "tn": 148,
+    "precision": 0.6875,
+    "recall": 0.3793,
+    "f1": 0.4889,
+    "agree": 0.8736,
+    "kappa": 0.4236,
+    "precision_range": [
+     0.4286,
+     0.9231
+    ],
+    "recall_range": [
+     0.2,
+     0.5556
+    ],
+    "agree_range": [
+     0.8242,
+     0.9231
+    ]
+   },
+   "both": {
+    "n": 163,
+    "tp": 4,
+    "fp": 2,
+    "fn": 11,
+    "tn": 146,
+    "precision": 0.6667,
+    "recall": 0.2667,
+    "f1": 0.381,
+    "agree": 0.9202,
+    "kappa": 0.3466,
+    "precision_range": [
+     0.25,
+     1.0
+    ],
+    "recall_range": [
+     0.0667,
+     0.5294
+    ],
+    "agree_range": [
+     0.8773,
+     0.9571
+    ]
+   }
+  },
+  "on_probation": {
+   "name": "The person was supervised by probation",
+   "labelled_yes": 17,
+   "always": 0.9066,
+   "rules": {
+    "n": 182,
+    "tp": 15,
+    "fp": 38,
+    "fn": 2,
+    "tn": 127,
+    "precision": 0.283,
+    "recall": 0.8824,
+    "f1": 0.4286,
+    "agree": 0.7802,
+    "kappa": 0.3344,
+    "precision_range": [
+     0.1633,
+     0.4038
+    ],
+    "recall_range": [
+     0.6923,
+     1.0
+    ],
+    "agree_range": [
+     0.7143,
+     0.8407
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 6,
+    "fp": 11,
+    "fn": 11,
+    "tn": 154,
+    "precision": 0.3529,
+    "recall": 0.3529,
+    "f1": 0.3529,
+    "agree": 0.8791,
+    "kappa": 0.2863,
+    "precision_range": [
+     0.1333,
+     0.5909
+    ],
+    "recall_range": [
+     0.1333,
+     0.5909
+    ],
+    "agree_range": [
+     0.8297,
+     0.9286
+    ]
+   },
+   "both": {
+    "n": 142,
+    "tp": 6,
+    "fp": 9,
+    "fn": 2,
+    "tn": 125,
+    "precision": 0.4,
+    "recall": 0.75,
+    "f1": 0.5217,
+    "agree": 0.9225,
+    "kappa": 0.4838,
+    "precision_range": [
+     0.1538,
+     0.6471
+    ],
+    "recall_range": [
+     0.4,
+     1.0
+    ],
+    "agree_range": [
+     0.8732,
+     0.9648
+    ]
+   }
+  },
+  "stalking": {
+   "name": "Stalking",
+   "labelled_yes": 39,
+   "always": 0.7857,
+   "rules": {
+    "n": 182,
+    "tp": 21,
+    "fp": 8,
+    "fn": 18,
+    "tn": 135,
+    "precision": 0.7241,
+    "recall": 0.5385,
+    "f1": 0.6176,
+    "agree": 0.8571,
+    "kappa": 0.5321,
+    "precision_range": [
+     0.56,
+     0.8889
+    ],
+    "recall_range": [
+     0.3784,
+     0.7
+    ],
+    "agree_range": [
+     0.8077,
+     0.9066
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 19,
+    "fp": 15,
+    "fn": 20,
+    "tn": 128,
+    "precision": 0.5588,
+    "recall": 0.4872,
+    "f1": 0.5205,
+    "agree": 0.8077,
+    "kappa": 0.401,
+    "precision_range": [
+     0.3824,
+     0.7241
+    ],
+    "recall_range": [
+     0.3333,
+     0.6471
+    ],
+    "agree_range": [
+     0.7473,
+     0.8626
+    ]
+   },
+   "both": {
+    "n": 153,
+    "tp": 12,
+    "fp": 5,
+    "fn": 11,
+    "tn": 125,
+    "precision": 0.7059,
+    "recall": 0.5217,
+    "f1": 0.6,
+    "agree": 0.8954,
+    "kappa": 0.5414,
+    "precision_range": [
+     0.4706,
+     0.9231
+    ],
+    "recall_range": [
+     0.3158,
+     0.7333
+    ],
+    "agree_range": [
+     0.8431,
+     0.9412
+    ]
+   }
+  },
+  "coercive_control": {
+   "name": "Coercive or controlling behaviour",
+   "labelled_yes": 125,
+   "always": 0.6868,
+   "rules": {
+    "n": 182,
+    "tp": 77,
+    "fp": 9,
+    "fn": 48,
+    "tn": 48,
+    "precision": 0.8953,
+    "recall": 0.616,
+    "f1": 0.7299,
+    "agree": 0.6868,
+    "kappa": 0.3862,
+    "precision_range": [
+     0.8235,
+     0.9545
+    ],
+    "recall_range": [
+     0.5285,
+     0.7034
+    ],
+    "agree_range": [
+     0.6209,
+     0.7582
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 99,
+    "fp": 28,
+    "fn": 26,
+    "tn": 29,
+    "precision": 0.7795,
+    "recall": 0.792,
+    "f1": 0.7857,
+    "agree": 0.7033,
+    "kappa": 0.3037,
+    "precision_range": [
+     0.7037,
+     0.8467
+    ],
+    "recall_range": [
+     0.7131,
+     0.8615
+    ],
+    "agree_range": [
+     0.6319,
+     0.7692
+    ]
+   },
+   "both": {
+    "n": 115,
+    "tp": 67,
+    "fp": 6,
+    "fn": 16,
+    "tn": 26,
+    "precision": 0.9178,
+    "recall": 0.8072,
+    "f1": 0.859,
+    "agree": 0.8087,
+    "kappa": 0.5654,
+    "precision_range": [
+     0.8493,
+     0.974
+    ],
+    "recall_range": [
+     0.7176,
+     0.8851
+    ],
+    "agree_range": [
+     0.7304,
+     0.8783
+    ]
+   }
+  },
+  "separation": {
+   "name": "Separation, or an attempt to separate",
+   "labelled_yes": 91,
+   "always": 0.5,
+   "rules": {
+    "n": 182,
+    "tp": 76,
+    "fp": 46,
+    "fn": 15,
+    "tn": 45,
+    "precision": 0.623,
+    "recall": 0.8352,
+    "f1": 0.7136,
+    "agree": 0.6648,
+    "kappa": 0.3297,
+    "precision_range": [
+     0.536,
+     0.7097
+    ],
+    "recall_range": [
+     0.7553,
+     0.9103
+    ],
+    "agree_range": [
+     0.5934,
+     0.7363
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 56,
+    "fp": 46,
+    "fn": 35,
+    "tn": 45,
+    "precision": 0.549,
+    "recall": 0.6154,
+    "f1": 0.5803,
+    "agree": 0.5549,
+    "kappa": 0.1099,
+    "precision_range": [
+     0.4554,
+     0.6436
+    ],
+    "recall_range": [
+     0.5165,
+     0.7159
+    ],
+    "agree_range": [
+     0.4835,
+     0.6264
+    ]
+   },
+   "both": {
+    "n": 122,
+    "tp": 51,
+    "fp": 31,
+    "fn": 10,
+    "tn": 30,
+    "precision": 0.622,
+    "recall": 0.8361,
+    "f1": 0.7133,
+    "agree": 0.6639,
+    "kappa": 0.3279,
+    "precision_range": [
+     0.519,
+     0.7215
+    ],
+    "recall_range": [
+     0.7321,
+     0.9259
+    ],
+    "agree_range": [
+     0.582,
+     0.7459
+    ]
+   }
+  },
+  "economic_abuse": {
+   "name": "Economic abuse",
+   "labelled_yes": 62,
+   "always": 0.6593,
+   "rules": {
+    "n": 182,
+    "tp": 42,
+    "fp": 14,
+    "fn": 20,
+    "tn": 106,
+    "precision": 0.75,
+    "recall": 0.6774,
+    "f1": 0.7119,
+    "agree": 0.8132,
+    "kappa": 0.5742,
+    "precision_range": [
+     0.625,
+     0.8571
+    ],
+    "recall_range": [
+     0.5636,
+     0.7885
+    ],
+    "agree_range": [
+     0.7527,
+     0.8681
+    ]
+   },
+   "words": {
+    "n": 182,
+    "tp": 32,
+    "fp": 17,
+    "fn": 30,
+    "tn": 103,
+    "precision": 0.6531,
+    "recall": 0.5161,
+    "f1": 0.5766,
+    "agree": 0.7418,
+    "kappa": 0.3944,
+    "precision_range": [
+     0.5128,
+     0.7805
+    ],
+    "recall_range": [
+     0.3857,
+     0.6429
+    ],
+    "agree_range": [
+     0.6758,
+     0.8022
+    ]
+   },
+   "both": {
+    "n": 139,
+    "tp": 26,
+    "fp": 5,
+    "fn": 14,
+    "tn": 94,
+    "precision": 0.8387,
+    "recall": 0.65,
+    "f1": 0.7324,
+    "agree": 0.8633,
+    "kappa": 0.6426,
+    "precision_range": [
+     0.7,
+     0.9643
+    ],
+    "recall_range": [
+     0.5,
+     0.8
+    ],
+    "agree_range": [
+     0.8058,
+     0.9209
+    ]
+   }
+  }
+ },
+ "said": {
+  "police_count": {
+   "name": "The review states how many police contacts there were",
+   "reviews": 80,
+   "of": 446
+  },
+  "info_gap": {
+   "name": "The review says information was not shared",
+   "reviews": 84,
+   "of": 446
+  },
+  "missed_opportunity": {
+   "name": "The review calls something a missed opportunity",
+   "reviews": 218,
+   "of": 446
+  },
+  "good_practice": {
+   "name": "The review credits an agency with good practice",
+   "reviews": 186,
+   "of": 446
+  }
+ },
+ "counts": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  6,
+  6,
+  6,
+  6,
+  6,
+  7,
+  7,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8,
+  9,
+  9,
+  9,
+  9,
+  12,
+  12,
+  12,
+  13,
+  15,
+  16,
+  19,
+  21,
+  22,
+  24,
+  24,
+  25,
+  30,
+  32,
+  33,
+  61
+ ],
+ "checks": {
+  "held": 182,
+  "build": 264,
+  "quotes": 2761,
+  "failed": 2,
+  "yes": 1756,
+  "no": 141,
+  "conflicting": 142,
+  "unknown": 2944,
+  "issues": {
+   "labelled year is never mentioned": 4,
+   "quote failed its check": 2,
+   "the review says two things": 142,
+   "too little readable text": 7
+  }
+ }
+}

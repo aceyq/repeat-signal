@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Credit } from "@/components/credit";
 import type { ReactNode } from "react";
 import { CITIES, count, findings, pct, repeatOf, times } from "@/lib/findings";
 
@@ -73,10 +74,10 @@ export default function SummaryPage() {
         <p>These are reports, by block or intersection. They don&apos;t show cause, whether it was the same home, or how safe a place is.</p>
       </Row>
       <Row title="Method and code">
-        <p><Link href="/">The full story</Link>, <Link href="/method">the method</Link>, <a href={`${GITHUB}/blob/main/docs/METHODOLOGY.md`} target="_blank" rel="noreferrer">every result</a>, <a href={`${GITHUB}/tree/main/sql`} target="_blank" rel="noreferrer">the SQL</a>, <a href={GITHUB} target="_blank" rel="noreferrer">all the code</a></p>
+        <p><Link href="/research/recurrence">The full story</Link>, <Link href="/method">the method</Link>, <a href={`${GITHUB}/blob/main/docs/METHODOLOGY.md`} target="_blank" rel="noreferrer">every result</a>, <a href={`${GITHUB}/tree/main/sql`} target="_blank" rel="noreferrer">the SQL</a>, <a href={GITHUB} target="_blank" rel="noreferrer">all the code</a></p>
       </Row>
       <Row title="About">
-        <p>Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. She studies data science at UC San Diego.</p>
+        <p><Credit /> She studies data science at UC San Diego.</p>
       </Row>
     </article>
   );

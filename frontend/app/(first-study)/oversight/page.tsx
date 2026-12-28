@@ -98,7 +98,7 @@ export default function OversightPage() {
           <p className="mt-4 leading-relaxed text-muted">
             One real draft shows the same limit. &ldquo;In Chicago, reported burglaries rose 103.8%&rdquo; passed
             the checker, because the number is right. The person reviewing it rejected it. The later analysis found that most of the rise came from the city filing
-            car break-ins as burglary. The <Link className="underline underline-offset-4 hover:text-accent" href="/#doubt">story covers it</Link>.
+            car break-ins as burglary. The <Link className="underline underline-offset-4 hover:text-accent" href="/research/recurrence#doubt">story covers it</Link>.
           </p>
           <p className="mt-4">
             <span className="font-medium">

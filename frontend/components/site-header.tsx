@@ -3,38 +3,38 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CHAPTERS } from "@/components/story/chapter";
-import { intro, sceneIndex, SCENES, useIntro } from "@/lib/intro";
+import { STORIES } from "@/lib/chapters";
+import { intro } from "@/lib/intro";
 import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
   { href: "/", label: "Investigation" },
-  { href: "/summary", label: "In one minute" },
-  { href: "/method", label: "Method" },
-  { href: "/data", label: "Data" },
+  { href: "/evidence", label: "Published evidence" },
+  { href: "/study", label: "The study" },
+  { href: "/research/recurrence", label: "First study" },
 ];
+/** Pages that belong to the first study keep its link lit. */
+const ARCHIVE = ["/research/recurrence", "/summary", "/method", "/data", "/oversight"];
 const GITHUB = "https://github.com/aceyq/repeat-signal";
 
 export function SiteHeader() {
   const path = usePathname();
-  const story = path === "/";
+  const chapters = STORIES[path];
+  const story = Boolean(chapters);
   const menu = useRef<HTMLDetailsElement>(null);
-  const { scene } = useIntro();
-  const [below, setBelow] = useState(0);
-  // The first two chapters share one screen, so the introduction says which of them is showing.
-  const current = below > 1 ? below : SCENES[scene].part === "night" ? 0 : 1;
+  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!story) return;
+    if (!chapters) return;
     let frame = 0;
     const read = () => {
       frame = 0;
       let at = 0;
-      CHAPTERS.forEach((c, i) => {
+      chapters.forEach((c, i) => {
         const el = document.getElementById(c.id);
         if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) at = i;
       });
-      setBelow(at);
+      setCurrent(at);
     };
     const onScroll = () => (frame ||= requestAnimationFrame(read));
     read();
@@ -43,7 +43,7 @@ export function SiteHeader() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [story]);
+  }, [chapters]);
 
   useEffect(() => {
     const close = (e: Event) => {
@@ -71,7 +71,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-7 text-[0.95rem]">
           <nav aria-label="Pages" className="hidden items-center gap-7 md:flex">
             {LINKS.slice(1).map((l) => (
-              <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined} className={`hover:text-signal ${path === l.href ? "text-foreground" : "text-muted"}`}>{l.label}</Link>
+              <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined} className={`hover:text-signal ${path === l.href || (l.href === ARCHIVE[0] && ARCHIVE.includes(path)) ? "text-foreground" : "text-muted"}`}>{l.label}</Link>
             ))}
             <a href={GITHUB} target="_blank" rel="noreferrer" className="text-muted hover:text-signal">GitHub</a>
           </nav>
@@ -80,10 +80,10 @@ export function SiteHeader() {
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 hover:text-signal [&::-webkit-details-marker]:hidden">
               {story ? (
                 <>
-                  <span className="hidden sm:inline">{CHAPTERS[current].title}</span>
+                  <span className="hidden sm:inline">{(chapters[current] ?? chapters[0]).title}</span>
                   <span className="sm:hidden">Menu</span>
                   <span aria-hidden className="flex items-end gap-[3px]">
-                    {CHAPTERS.map((c, i) => <i key={c.id} className="w-[3px] transition-all" style={{ height: i === current ? 18 : 10, background: i <= current ? "var(--signal)" : "var(--faint)" }} />)}
+                    {chapters.map((c, i) => <i key={c.id} className="w-[3px] transition-all" style={{ height: i === current ? 18 : 10, background: i <= current ? "var(--signal)" : "var(--faint)" }} />)}
                   </span>
                 </>
               ) : "Menu"}
@@ -91,11 +91,10 @@ export function SiteHeader() {
             <div className="absolute right-0 top-full w-72 border border-border bg-background p-5 shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
               {story && (
                 <ol>
-                  {CHAPTERS.map((c, i) => (
+                  {chapters.map((c, i) => (
                     <li key={c.id}>
                       <a href={`#${c.id}`} onClick={() => {
-                        if (i === 0) intro.go(0);
-                        if (i === 1) intro.go(sceneIndex("account"));
+                        if (c.id === "the-night") intro.replay("night");
                         shut();
                       }} aria-current={i === current ? "true" : undefined} className={`flex min-h-10 items-center gap-3 hover:text-signal ${i === current ? "" : "text-muted"}`}>
                         <span aria-hidden className="mark h-4" style={{ background: i === current ? "var(--signal)" : "var(--faint)" }} />{c.title}

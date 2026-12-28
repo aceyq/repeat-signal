@@ -5,6 +5,7 @@ Next.js 16, TypeScript, Tailwind 4. The investigation, `/summary`, and `/method`
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run preview    # the same, on http://localhost:3100
 npx tsc --noEmit && npm run lint && npm run build
 ```
 
@@ -12,17 +13,20 @@ npx tsc --noEmit && npm run lint && npm run build
 
 | Page | What it is |
 |---|---|
-| `/` | The investigation: nine scenes, always dark |
-| `/summary` | The whole project in about a minute |
+| `/` | The investigation: eight chapters in `components/now/`, listed in `lib/chapters.ts` |
+| `/evidence` | Findings published by others, with pages and cautions (`lib/evidence.ts`) |
+| `/study` | How the 453 reviews were read, scored, and limited |
+| `/research/recurrence` | The first study's story. Old links such as `/#deal` are sent here |
+| `/summary` | The first study in about a minute |
 | `/method` | Definitions, exclusions, the test, every result |
 | `/oversight` | A side experiment: code that checks AI-written sentences against the data. Linked from `/method` |
 | `/data` | Neighborhood map, monthly trends, and lookup for all 21 categories |
 
 ## Where the numbers come from
 
-Nothing is typed in by hand. `data/findings.json` is written by `python -m analysis.run`, and `public/story/*.json` by `python -m analysis.story`. Components read them through `lib/findings.ts` and `lib/field.ts`. `analysis/tests/test_story.py` checks that the story files give back the published results.
+The review study's figures are in `data/study/results.json`, written by `research/pipeline`, and read through `lib/study.ts`. For the first study, `data/findings.json` is written by `python -m analysis.run`, and `public/story/*.json` by `python -m analysis.story`. Components read them through `lib/findings.ts` and `lib/field.ts`. `analysis/tests/test_story.py` checks that the story files give back the published results.
 
-The 2014 case is the one exception. Its times and wording are in `lib/night.ts` and `components/intro/`, and each is sourced in [`docs/CASE_STUDIES.md`](../docs/CASE_STUDIES.md).
+The case accounts and other people's published figures are typed in, each with a source and page, in `lib/night.ts`, `lib/known.ts`, `lib/year.ts`, and `lib/evidence.ts`. For the 2014 case, times and wording are in `lib/night.ts` and `components/intro/`, and each is sourced in [`docs/CASE_STUDIES.md`](../docs/CASE_STUDIES.md).
 
 ## Design
 
@@ -32,7 +36,7 @@ The 2014 case is the one exception. Its times and wording are in `lib/night.ts` 
 
 **Type.** Newsreader for headlines and large numbers, Public Sans (the U.S. government's web typeface) for reading, IBM Plex Mono for times and record fields.
 
-## The scenes
+## The first study's scenes
 
 | Scene | File in `components/story/` unless noted | What the reader does | What they learn |
 |---|---|---|---|
@@ -55,7 +59,7 @@ The introduction is a list of scenes and one number. `lib/night.ts` holds the do
 - **The timeline draws only what it's given,** the events reached so far.
 - The ending uses the same timeline with other views.
 
-`npm run test:intro` plays the introduction in a real browser at twelve sizes and checks each scene: one scene in the page, the right clock and marks, no overlap, the button on screen. It also covers going back, fast clicks, resizing, refresh, keyboard, touch, reduced motion, larger text, and no stylesheet. It needs a running build on port 3100 and Playwright (`npm install --no-save playwright && npx playwright install chromium`).
+`npm run test:story` plays the opening in a real browser at twelve sizes, then every later chapter at six, and checks each scene: one scene in the page, the right clock and marks, no overlap, the button on screen. It also covers going back, fast clicks, resizing, refresh, keyboard, touch, reduced motion, larger text, and no stylesheet. It needs a running build on port 3100 and Playwright (`npm install --no-save playwright && npx playwright install chromium`).
 
 `field-canvas.tsx` draws every mark on one canvas and moves each from its old position to its new one. In the shuffle, a mark is one burglary with its date, and dealing sends it to a new slot. `lib/field.ts` counts repeats by the same rule as `analysis/recurrence.py`.
 

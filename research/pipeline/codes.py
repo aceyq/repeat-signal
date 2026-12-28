@@ -41,13 +41,12 @@ CATEGORIES = {
 YEARS = ["2004,2010", "2011,2015"] + [f"{y},{y}" for y in range(2016, 2027)]
 THEMES = ["rec_multi_agency", "rec_records", "rec_risk", "rec_training", "rec_policy", "rec_awareness"]
 
-HIM = r"(?:\bhe\b|\bhis\b|\bhim\b|perpetrator|husband|partner|adult [ab]\b|\bmr\b)"
 # `need` is how many separate passages it takes to answer yes. Each was set where agreement (kappa) with
 # the Home Office labels was highest on the "build" reviews, before any held-out review was scored.
 FIELDS = {
     # -- scored against the Home Office label of the same name -----------------
     "known_police": dict(
-        label="known_police", name="Police already knew of abuse by him",
+        label="known_police", name="Police already knew of the abuse",
         yes=[r"police[^.]{0,120}(?:domestic (?:abuse|violence|incident|dispute|assault)|assault(?:ed|ing)?\b)",
              r"(?:domestic (?:abuse|violence|incident|dispute)|assault(?:ed|ing)?\b)[^.]{0,120}\bpolice\b(?:[^.]{0,40}(?:attend|called|report|record))?",
              r"\bDASH\b[^.]{0,80}(?:police|officer)|(?:police|officer)s?[^.]{0,80}\bDASH\b"],
@@ -61,7 +60,7 @@ FIELDS = {
              r"MARAC meeting (?:on|in|was|agreed|noted|heard)"],
         no=[r"(?:not|never|no)\b[^.]{0,60}\bMARAC\b"], need=2),
     "on_probation": dict(
-        label="on_probation", name="He was supervised by probation",
+        label="on_probation", name="The person was supervised by probation",
         yes=[r"(?:offender manager|probation officer|supervis(?:ed|ion)[^.]{0,30}probation|probation[^.]{0,30}supervis|community order|suspended sentence|(?:released |release )on licence)"],
         no=[r"(?:not|never|no)\b[^.]{0,40}(?:known to|contact with|involvement)[^.]{0,20}probation"], need=2),
     "stalking": dict(

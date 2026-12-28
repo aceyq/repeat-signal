@@ -23,6 +23,14 @@ def make(con, funnel):
         got = lambda name: share(one(f"SELECT COUNT(*) FROM reach JOIN label l ON l.review_id = reach.id WHERE {where} AND l.name = ?", name), size)
         out["groups"][g] = dict(size=size, marac=got("marac_heard"), **{t: got(t) for t in THEMES})
 
+    # A longer review may simply recommend more of everything, so the main pattern is checked again among reviews of similar length.
+    size = sorted(r[0] for r in con.execute("SELECT pages FROM review"))
+    lo, hi = size[len(size) // 3], size[2 * len(size) // 3]
+    out["length"] = [dict(pages=[a, b], **{g: share(
+        one(f"SELECT COUNT(*) FROM reach JOIN review r USING(id) JOIN label l ON l.review_id = id WHERE {w} AND l.name = 'rec_multi_agency' AND r.pages >= ? AND r.pages < ?", a, b),
+        one(f"SELECT COUNT(*) FROM reach JOIN review r USING(id) WHERE {w} AND r.pages >= ? AND r.pages < ?", a, b)) for g, w in (GROUPS[0], GROUPS[3])})
+        for a, b in ((0, lo), (lo, hi), (hi, 10000))]
+
     out["scores"] = {}
     held = one("SELECT COUNT(*) FROM review WHERE side = 'held' AND readable")
     for f in SCORED:

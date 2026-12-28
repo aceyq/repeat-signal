@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Credit } from "@/components/credit";
 import type { ReactNode } from "react";
 import { ConcentrationChart } from "@/components/findings/concentration-chart";
 import { DecayChart } from "@/components/findings/decay-chart";
@@ -169,9 +170,9 @@ export default function MethodPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>On made-up data with very uneven places and a busy season but no memory, the method reports no signal. When a signal is planted, it finds it.</li>
           <li>The shuffled rate was worked out a second way, with a formula, and matches.</li>
-          <li>The marks in the <Link href="/#deal">second chapter</Link> are the real Chicago burglaries, and dealing them runs the same test in your browser. It gives back the published figures.</li>
+          <li>The marks in the <Link href="/research/recurrence#deal">second chapter</Link> are the real Chicago burglaries, and dealing them runs the same test in your browser. It gives back the published figures.</li>
           <li>The repeat rates are counted twice, once in Python and once in plain SQL. All 72 agree.</li>
-          <li>Eight versions of the test change one assumption each. They&apos;re in the <Link href="/#doubt">chapter on doubt</Link>.</li>
+          <li>Eight versions of the test change one assumption each. They&apos;re in the <Link href="/research/recurrence#doubt">chapter on doubt</Link>.</li>
           <li>Thirteen data checks run first. If one fails, nothing is written.</li>
         </ul>
         <p>
@@ -197,7 +198,7 @@ export default function MethodPage() {
 
       <Part id="ai" title="Credits and AI use">
         <p>
-          Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. The analysis
+          <Credit /> The analysis
           is documented and tested so that anyone can check it without trusting the tool that wrote it.
         </p>
         <p>

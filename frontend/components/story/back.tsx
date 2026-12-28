@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Timeline, type Lens } from "@/components/intro/timeline";
+import { Credit } from "@/components/credit";
 import { wrap } from "@/components/story/chapter";
 import { EVENTS, REPORT_URL } from "@/lib/night";
 
@@ -100,7 +101,7 @@ export function Back() {
               reported in 2024 that more than 60% of people killed by a partner had no earlier contact with a city agency.
             </p>
             <p>
-              <strong>Credits.</strong> Developed by Acelynn Qiao with AI-assisted development using Claude and ChatGPT. AI tools contributed substantially to code implementation, statistical analysis, design, and editorial refinement. <Link href="/method#ai">More on that</Link>.
+              <strong>Credits.</strong> <Credit />
             </p>
           </div>
         </div>

@@ -1,23 +1,25 @@
 import { Intro } from "@/components/intro/intro";
-import { Back } from "@/components/story/back";
-import { Deal } from "@/components/story/deal";
-import { Doubt } from "@/components/story/doubt";
-import { NextOne } from "@/components/story/next-one";
-import { Predict } from "@/components/story/predict";
-import { Use } from "@/components/story/use";
-import { Where } from "@/components/story/where";
+import { Contact } from "@/components/now/contact";
+import { Ending } from "@/components/now/ending";
+import { Knew } from "@/components/now/knew";
+import { Machine } from "@/components/now/machine";
+import { Missing } from "@/components/now/missing";
+import { OldLinks } from "@/components/now/old-links";
+import { Reviews } from "@/components/now/reviews";
+import { Year } from "@/components/now/year";
 
 export default function Home() {
   return (
     <div className="story dark">
-      <Intro />
-      <Predict />
-      <Deal />
-      <NextOne />
-      <Where />
-      <Doubt />
-      <Use />
-      <Back />
+      <OldLinks />
+      <Intro part="night" then="knew" />
+      <Knew />
+      <Year />
+      <Contact />
+      <Missing />
+      <Reviews />
+      <Machine />
+      <Ending />
     </div>
   );
 }

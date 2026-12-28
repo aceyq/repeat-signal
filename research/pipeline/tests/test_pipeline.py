@@ -26,6 +26,10 @@ def test_counts_need_a_number_a_page_and_a_quote():
     assert ask("police_count", "Police attended the address in 2015 and she was 34 years old.")["value"] == "unknown"
 
 
+def test_one_hundred_and_twenty_is_not_twenty():
+    assert ask("police_count", "The police dealt with about one hundred and twenty calls from the family.")["value"] == "unknown"
+
+
 def test_a_question_is_not_a_finding():
     assert ask("missed_opportunity", "The review will consider whether there was a missed opportunity to help.")["value"] == "unknown"
     assert ask("missed_opportunity", "Terms of Reference\nThis was a missed opportunity to help her.")["value"] == "unknown"
@@ -126,3 +130,36 @@ def test_database_refuses_nonsense():
     con.executescript(db.SCHEMA)
     with pytest.raises(sqlite3.IntegrityError):
         con.execute("INSERT INTO review VALUES('a', 2018, 2017, 'build', 1, 1, 1)")
+
+
+def test_model_answers_face_the_same_quote_check():
+    import ask
+    pages = doc("He stalked her at work.")
+    text = json.dumps({"stalking": dict(value="yes", page=3, quote="He stalked her at work."), "known_police": dict(value="yes", page=3, quote="Police knew all along."),
+                       "separation": dict(value="yes", page=None, quote=""), "economic_abuse": "yes"})
+    got = ask.parse("Here you go: " + text, pages)
+    assert got["stalking"]["value"] == "yes"
+    assert {got[f]["value"] for f in ("known_police", "separation", "economic_abuse", "marac_heard")} == {"unknown"}
+    assert got["known_police"]["rejected"]
+    assert {v["value"] for v in ask.parse("Sorry, I can't.", pages).values()} == {"unknown"}
+
+
+def test_nothing_is_sent_by_accident(tmp_path, monkeypatch):
+    import ask
+    monkeypatch.setattr(run, "HOME", tmp_path)
+    monkeypatch.setattr(ask, "send", lambda *a: pytest.fail("sent"))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    ask.main(["estimate"])
+    with pytest.raises(SystemExit):
+        ask.main(["run", "--model", "m"])
+
+
+def test_site_totals_hold_together():
+    got = json.loads(run.SITE.read_text(encoding="utf-8"))
+    assert sum(g["size"] for g in got["groups"].values()) <= got["funnel"]["used"]
+    for s in got["scores"].values():
+        for m in ("rules", "words", "both"):
+            t = score.tally([(True, True)] * s[m]["tp"] + [(False, True)] * s[m]["fp"] + [(True, False)] * s[m]["fn"] + [(False, False)] * s[m]["tn"])
+            assert t["precision"] == pytest.approx(s[m]["precision"], abs=1e-4) and t["n"] == s[m]["n"]
+    c = got["checks"]
+    assert c["yes"] + c["no"] + c["conflicting"] + c["unknown"] == got["funnel"]["used"] * len(codes.FIELDS)
