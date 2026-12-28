@@ -26,6 +26,31 @@ def recode_set(codes, n=RECODE_CASES):
     return set(sorted(codes, key=lambda c: hashlib.sha256(f"recode|{c}".encode()).hexdigest())[:n])
 
 
+def migrate(data):
+    """Carry a draft from codebook 0.1 into 0.2, so nothing already typed is lost."""
+    if "fields" not in data:
+        return data
+    old, extra, ans = data["fields"], data.get("extras", {}), {}
+    def keep(i, value):
+        a = old.get(i, {})
+        ans[i if i in {q["id"] for q in cb.QUESTIONS} else "contact_count"] = dict(
+            value=value, knew=a.get("knew"), confidence=a.get("confidence"), flag=a.get("flag"), note=a.get("evidence", ""),
+            evidence=[dict(page=a["page"], quote="")] if a.get("page") else [])
+    for q in cb.QUESTIONS:
+        if q["kind"] == "ynu" and old.get(q["id"], {}).get("value") in cb.VALUES:
+            keep(q["id"], old[q["id"]]["value"])
+    police, again = (old.get(i, {}).get("value") for i in ("police_contact", "repeat_contact"))
+    if police:
+        keep("police_contact", {"yes": {"yes": "many", "no": "one"}.get(again, "some"), "no": "none"}.get(police, police if police in cb.COUNT else None))
+    who = [w for w, i in (("victim", "victim_sought_help"), ("other", "third_party_report")) if old.get(i, {}).get("value") == "yes"]
+    if who:
+        ans["who"] = dict(value=who)
+    last = {"same_day": "week"}.get(extra.get("last_contact", {}).get("value"), extra.get("last_contact", {}).get("value"))
+    if last in cb.LAST:
+        ans["last_contact"] = dict(value=last)
+    return dict(answers=ans, contacts=data.get("contacts", []), notes=data.get("notes", ""), searched=data.get("searched"), from_version="0.1")
+
+
 class Store:
     def __init__(self, private=PRIVATE, sample=None, now=time.time):
         self.private, self.now = Path(private), now
@@ -40,6 +65,7 @@ class Store:
           CREATE TABLE IF NOT EXISTS screen(code TEXT PRIMARY KEY, decision TEXT, reason TEXT, at REAL);
           CREATE TABLE IF NOT EXISTS verdict(code TEXT, run TEXT, field TEXT, error TEXT, note TEXT, at REAL,
             PRIMARY KEY(code, run, field));
+          CREATE TABLE IF NOT EXISTS meta(code TEXT PRIMARY KEY, pages INT, words INT, blank INT);
           CREATE TABLE IF NOT EXISTS amend(code TEXT, pass INT, field TEXT, was TEXT, now TEXT, why TEXT, at REAL);
         """)
 
@@ -71,9 +97,10 @@ class Store:
             for p in (1, 2) if code in self.recode else (1,):
                 r = self.row(code, p)
                 data = json.loads(r["data"]) if r else {}
-                done = sum(bool(data.get("fields", {}).get(i, {}).get("value")) for i in cb.IDS)
-                passes[p] = dict(done=done, seconds=r["seconds"] if r else 0, locked=r["locked"] if r else None)
-            out.append(dict(code=code, region=s["region"], year=s["year_of_death"], status=s["status"],
+                left = len({i for i, _ in self.problems(data)} - {"searched"})
+                passes[p] = dict(left=left, seconds=r["seconds"] if r else 0, locked=r["locked"] if r else None)
+            m = self.db.execute("SELECT * FROM meta WHERE code=?", (code,)).fetchone()
+            out.append(dict(code=code, words=m["words"] if m else None, pages=m["pages"] if m else None, region=s["region"], year=s["year_of_death"], status=s["status"],
                             screen=sc["decision"] if sc else None, passes=passes, twice=code in self.recode,
                             recode_opens=self.recode_opens(code), can_reveal=self.can_reveal(code),
                             has_pdf=self.pdf(code).exists(),
@@ -93,7 +120,7 @@ class Store:
 
     def get(self, code, p):
         r = self.row(code, p)
-        return dict(data=json.loads(r["data"]) if r else {}, seconds=r["seconds"] if r else 0,
+        return dict(data=migrate(json.loads(r["data"])) if r else {}, seconds=r["seconds"] if r else 0,
                     locked=r["locked"] if r else None)
 
     # -- writing -----------------------------------------------------------
@@ -108,6 +135,16 @@ class Store:
             raise Refused("This case is locked, so its screening cannot change.")
         with self.db:
             self.db.execute("REPLACE INTO screen VALUES(?,?,?,?)", (code, decision, reason, self.now()))
+
+    def set_meta(self, code, pages, words, blank):
+        """Facts about the file itself, read by the viewer. Nothing about its content."""
+        self._known(code)
+        with self.db:
+            self.db.execute("REPLACE INTO meta VALUES(?,?,?,?)", (code, int(pages), int(words), int(blank)))
+
+    def scored(self, code, p=1):
+        """The thirteen values the AI is compared with."""
+        return cb.derive(self.get(code, p)["data"].get("answers", {}))
 
     def _writable(self, code, p):
         sc = self.db.execute("SELECT decision FROM screen WHERE code=?", (code,)).fetchone()
@@ -133,25 +170,23 @@ class Store:
 
     def problems(self, data):
         """What is still missing before an annotation can be locked."""
-        out, fields = [], data.get("fields", {})
-        for f in cb.FIELDS:
-            a = fields.get(f["id"], {})
-            v = a.get("value")
-            if v not in cb.VALUES:
-                out.append((f["id"], f"{f['label']}: no answer yet"))
+        out, ans = [], data.get("answers", {})
+        contact = ans.get("contact_count", {}).get("value") in cb.CONTACTED
+        for q in cb.QUESTIONS:
+            if q.get("when") == "contact" and not contact:
                 continue
-            if v in ("yes", "no") and not str(a.get("page", "")).strip():
-                out.append((f["id"], f"{f['label']}: add a page"))
-            if v == "yes" and f.get("knew") and a.get("knew") not in cb.KNEW:
-                out.append((f["id"], f"{f['label']}: record who knew"))
-        for e in cb.EXTRAS:
-            a = data.get("extras", {}).get(e["id"], {})
-            if a.get("value") not in e["options"]:
-                out.append((e["id"], f"{e['label']} No answer yet"))
-            elif a["value"] in ("exact", "minimum") and not str(a.get("number", "")).isdigit():
-                out.append((e["id"], f"{e['label']} Add the number"))
-        if any(a.get("value") == "absent" for a in fields.values()) and not data.get("searched"):
-            out.append(("searched", "Confirm that you searched the report before coding anything as not mentioned"))
+            a, short = ans.get(q["id"], {}), q["label"].rstrip("?")
+            v = a.get("value")
+            ok = {"ynu": cb.VALUES, "count": cb.COUNT, "last": cb.LAST}.get(q["kind"])
+            if not (v and set(v) <= set(cb.WHO) if q["kind"] == "who" and isinstance(v, list) else ok and v in ok):
+                out.append((q["id"], f"{short}: no answer yet"))
+                continue
+            if (q["kind"] == "ynu" and v in ("yes", "no") or q["kind"] == "count" and v in ("none", *cb.CONTACTED)) and not a.get("evidence"):
+                out.append((q["id"], f"{short}: add a page"))
+            if v == "yes" and q.get("knew") and a.get("knew") not in cb.KNEW:
+                out.append((q["id"], f"{short}: record who knew"))
+        if any(a.get("value") == "absent" for a in ans.values()) and not data.get("searched"):
+            out.append(("searched", "Confirm that you searched the report"))
         return out
 
     def lock(self, code, p):
@@ -186,7 +221,7 @@ class Store:
         with self.db:
             self.db.execute("UPDATE work SET revealed=COALESCE(revealed,?) WHERE code=? AND pass=1", (self.now(), code))
         v = self.db.execute("SELECT run,field,error,note FROM verdict WHERE code=?", (code,)).fetchall()
-        return dict(mine=self.get(code, 1)["data"], runs=self.predictions(code), verdicts=[dict(x) for x in v])
+        return dict(mine=self.get(code, 1)["data"], scored=self.scored(code), runs=self.predictions(code), verdicts=[dict(x) for x in v])
 
     def verdict(self, code, run, field, error, note=""):
         if not self.can_reveal(code):
@@ -203,7 +238,7 @@ class Store:
             raise Refused("Only locked answers need a correction.")
         if field not in cb.IDS or value not in cb.VALUES or not why.strip():
             raise Refused("A correction needs a field, a new answer and a reason.")
-        was = json.loads(r["data"])["fields"][field]["value"]
+        was = cb.derive(migrate(json.loads(r["data"]))["answers"])[field]
         with self.db:
             self.db.execute("INSERT INTO amend VALUES(?,?,?,?,?,?,?)", (code, p, field, was, value, why, self.now()))
 
@@ -218,19 +253,17 @@ class Store:
         w = csv.writer(buf)
         locked = self.db.execute("SELECT * FROM work WHERE locked IS NOT NULL ORDER BY code,pass").fetchall()
         if what == "contacts":
-            w.writerow(["code", "pass", "order", "by", "to", "learned", "page"])
+            w.writerow(["code", "pass", "order", "by", "page"])
             for r in locked:
                 for i, c in enumerate(json.loads(r["data"]).get("contacts", []), 1):
-                    w.writerow([r["code"], r["pass"], i] + [c.get(k, "") for k in ("by", "to", "learned", "page")])
+                    w.writerow([r["code"], r["pass"], i, c.get("by", ""), c.get("page", "")])
             return buf.getvalue()
-        w.writerow(["codebook", "code", "pass", "field", "value", "number", "knew", "page", "confidence", "flagged", "minutes"])
+        w.writerow(["codebook", "code", "pass", "field", "value", "knew", "pages", "confidence", "flagged", "minutes"])
         for r in locked:
-            d, m = json.loads(r["data"]), round(r["seconds"] / 60, 1)
-            for i in cb.IDS:
-                a = d["fields"][i]
-                w.writerow([cb.VERSION, r["code"], r["pass"], i, a["value"], "", a.get("knew", ""), a.get("page", ""),
-                            a.get("confidence", ""), int(bool(a.get("flag"))), m])
-            for e in cb.EXTRAS:
-                a = d["extras"][e["id"]]
-                w.writerow([cb.VERSION, r["code"], r["pass"], e["id"], a["value"], a.get("number", ""), "", a.get("page", ""), "", 0, m])
+            ans, m = migrate(json.loads(r["data"]))["answers"], round(r["seconds"] / 60, 1)
+            rows = dict(cb.derive(ans), contact_count=ans["contact_count"]["value"], last_contact=ans.get("last_contact", {}).get("value", ""))
+            for i, v in rows.items():
+                a = ans.get(i) or ans["contact_count"]
+                w.writerow([cb.VERSION, r["code"], r["pass"], i, v, a.get("knew") or "" if v == "yes" else "",
+                            " ".join(str(e["page"]) for e in a.get("evidence") or []), a.get("confidence") or "", int(bool(a.get("flag"))), m])
         return buf.getvalue()

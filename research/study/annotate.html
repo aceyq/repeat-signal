@@ -6,54 +6,67 @@
 <link rel="icon" href="data:,">
 <title>Case reviews</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fffdf9;--ink:#23211e;--soft:#69645c;--line:#d9d4c9;--mark:#8a3b1f;--ok:#2f6147;--sel:#efe6d8}
+:root{--bg:#f6f4ef;--card:#fffdf9;--ink:#23211e;--soft:#69645c;--line:#d9d4c9;--mark:#8a3b1f;--ok:#2f6147;--sel:#efe6d8;--hit:#f3c96b}
 @media (prefers-color-scheme:dark){:root{--bg:#171614;--card:#201f1c;--ink:#ece8e0;--soft:#a8a196;--line:#3a3732;--mark:#e29a78;--ok:#8fc4a6;--sel:#33302a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
 button:hover{border-color:var(--soft)}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:disabled{opacity:.45;cursor:default}
+button:disabled{opacity:.45;cursor:default}button.plain{border:0;background:none;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
-textarea{width:100%;min-height:52px;resize:vertical}
-h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600}h2{font-size:20px;margin:32px 0 8px}h3{font-size:16px;margin:0}
+textarea{width:100%;min-height:44px;resize:vertical}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600}h2{font-size:20px;margin:32px 0 4px}h3{font-size:16px;margin:0}
 p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}.small{font-size:14px}
 #home{max-width:880px;margin:0 auto;padding:48px 24px 96px}
 .case{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .case .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-#work{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,520px);height:100vh}
-#pdf{width:100%;height:100%;border:0;background:var(--line)}
-#side{overflow:auto;padding:0 20px 120px;border-left:1px solid var(--line)}
-#bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#bar b{margin-right:auto}
-.q{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:4px;margin:16px 0 8px}.dots i{height:10px;flex:1;background:var(--line);border-radius:2px}.dots i.half{background:var(--soft)}.dots i.full{background:var(--ok)}
+#work{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,500px);height:100vh}
+#view{display:grid;grid-template-rows:auto auto 1fr;min-height:0;background:var(--line)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .grow{margin-right:auto}
+#hits{max-height:180px;overflow:auto;background:var(--card);border-bottom:1px solid var(--line)}#hits:empty{display:none}
+#hits button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:5px 16px;font-size:14px}#hits button:hover{background:var(--sel)}#hits p{padding:8px 16px;margin:0;font-size:14px}
+#pages{overflow:auto;padding:16px;min-height:0;scroll-padding:16px}
+.page{position:relative;margin:0 auto 16px;background:#fff;color:#000}
+.page canvas{display:block;width:100%;height:100%}
+.page:after{content:'PDF page ' attr(data-n);position:absolute;right:8px;bottom:6px;font-size:12px;color:#777;pointer-events:none}
+.textLayer{position:absolute;inset:0;overflow:clip;line-height:1;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:1}
+.textLayer span,.textLayer br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}
+.textLayer span.markedContent{top:0;height:0}.textLayer ::selection{background:rgb(180 90 40/.35)}
+.textLayer .hit{background:var(--hit);opacity:.45}
+#side{position:relative;overflow:auto;border-left:1px solid var(--line);scroll-padding-top:64px}#side .bar{position:sticky;top:0;z-index:2}#in{padding:0 20px 140px}
+.q{padding:18px 12px 16px;margin:0 -12px;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;min-width:0}.q.on{border-left-color:var(--mark);background:var(--card)}
+.q legend,.lab{font-weight:600;padding:0;float:left;width:100%}.q legend+*{clear:both}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.opts label{border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;background:var(--card);font-size:14px}
+.opts label{position:relative;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;background:var(--card);font-size:14px}
 .opts label:has(:checked){background:var(--sel);border-color:var(--ink)}
 .opts label:has(:focus-visible){outline:2px solid var(--mark);outline-offset:2px}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.row input{width:96px}
+.opts input{position:absolute;opacity:0;pointer-events:none}.opts kbd{font:12px/1 ui-monospace,monospace;color:var(--soft);margin-right:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ev{display:flex;gap:8px;align-items:baseline;margin:6px 0;font-size:14px}.ev q{color:var(--soft);flex:1}
 details summary{cursor:pointer;color:var(--soft);font-size:14px}details p{font-size:14px;margin:6px 0}
-fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:600;padding-top:18px}
-.contact{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.contact label{font-size:14px;color:var(--soft)}.contact input,.contact select{width:100%}
-.contact .wide{grid-column:1/-1}
-#msg{position:fixed;bottom:20px;left:20px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:min(560px,90vw)}
-#msg:empty{display:none}
+.contact{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr 1fr 72px;gap:8px}
+.contact label{font-size:14px;color:var(--soft)}.contact input,.contact select{width:100%}.contact .wide{grid-column:1/3}
+#msg{position:fixed;bottom:20px;left:20px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:min(560px,90vw)}#msg:empty{display:none}
+#grab{position:fixed;z-index:8;background:var(--ink);color:var(--bg);border-color:var(--ink);max-width:340px;text-align:left;font-size:14px}#grab[hidden]{display:none}
 .left{color:var(--mark)}.done{color:var(--ok)}
-.cmp{border-top:1px solid var(--line);padding:18px 0}.cmp.diff h3{color:var(--mark)}
-.ai{margin:10px 0;padding:10px 12px;background:var(--card);border-radius:8px}
+.cmp{border-top:1px solid var(--line);padding:18px 0}.cmp.diff h3{color:var(--mark)}.ai{margin:10px 0;padding:10px 12px;background:var(--card);border-radius:8px}
 blockquote{margin:6px 0;padding-left:12px;border-left:2px solid var(--line);color:var(--soft)}
-@media(max-width:900px){#work{grid-template-columns:1fr;height:auto}#pdf{height:60vh}#side{border:0}.case{grid-template-columns:1fr}.case .acts{justify-content:flex-start}}
+@media(max-width:900px){#work{grid-template-columns:1fr;height:auto;overflow:visible}#view{height:65vh}#side{border:0}.case{grid-template-columns:1fr}.case .acts{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<button id="grab" hidden></button>
 <div id="msg" role="status" aria-live="polite"></div>
-<script>
-const app = document.getElementById('app'), msg = document.getElementById('msg');
-let CB, S = null, timer = null, saveTimer = null, msgTimer = null;
+<script type="module">
+import * as pdfjs from '/vendor/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.mjs';
+const $ = id => document.getElementById(id), app = $('app'), msg = $('msg'), grab = $('grab');
+let CB, S = null, V = null, timer = null, saveTimer = null, msgTimer = null;
 
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
@@ -76,173 +89,274 @@ async function api(path, body) {
   if (!r.ok) { say(j.error); throw new Error(j.error); }
   return j;
 }
-const mins = s => s < 60 ? 'under a minute' : s < 3600 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' hours';
-const total = () => CB.groups.flatMap(g => g.fields).length;
+const mins = s => s < 90 ? 'a minute' : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' hours';
+const questions = () => CB.groups.flatMap(g => g.questions);
+const wordsIn = t => (t.match(/\S+/g) || []).length;
 
+// -- Home ------------------------------------------------------------------
 async function home() {
-  stop(); S = null;
+  stop(); S = null; V = null; grab.hidden = true;
   const cases = await api('cases');
   const main = cases.filter(c => c.status === 'pilot'), spare = cases.filter(c => c.status !== 'pilot');
-  const locked = main.filter(c => c.passes[1].locked).length;
-  const time = main.reduce((a, c) => a + Object.values(c.passes).reduce((x, p) => x + p.seconds, 0), 0);
-  fill(app, el('div', { id: 'home' },
-    el('h1', {}, 'Case reviews'),
-    el('p', {}, `${locked} of ${main.length} locked. ${time ? 'Your reading time so far: ' + mins(time) + '.' : 'Start with UK-01, a 28-page report.'}`),
+  const live = main.filter(c => c.screen !== 'exclude'), done = live.filter(c => c.passes[1].locked);
+  const time = cases.reduce((a, c) => a + Object.values(c.passes).reduce((x, p) => x + p.seconds, 0), 0);
+  const timed = done.filter(c => c.words && c.passes[1].seconds > 60);
+  const pace = timed.reduce((a, c) => a + c.passes[1].seconds, 0) / timed.reduce((a, c) => a + c.words, 0);
+  const todo = live.filter(c => !c.passes[1].locked), known = todo.filter(c => c.words);
+  const mean = known.length ? known.reduce((a, c) => a + c.words, 0) / known.length : 0;
+  const left = timed.length && mean ? todo.reduce((a, c) => a + Math.max(0, (c.words || mean) * pace - c.passes[1].seconds), 0) : null;
+  fill(app, el('div', { id: 'home' }, el('h1', {}, 'Case reviews'),
+    el('div', { class: 'dots', role: 'img', 'aria-label': `${done.length} of ${live.length} locked` }, live.map(c => el('i', { class: c.passes[1].locked ? 'full' : c.screen ? 'half' : '' }))),
+    el('p', {}, `${done.length} of ${live.length} locked. `, time ? `You have spent ${mins(time)} reading. ` : '',
+      left !== null ? `About ${mins(left)} left at your own pace, from ${timed.length === 1 ? 'one finished case' : timed.length + ' finished cases'}${timed.length < 3 ? ', so treat it as rough' : ''}.` : 'The time left appears here after your first finished case.'),
     el('p', { class: 'soft' }, 'These reports describe real deaths. Stop whenever you need to. Your work saves as you go, and the clock can be paused.'),
-    main.map(row),
-    el('h2', {}, 'Reserves'), el('p', { class: 'soft' }, 'Use these in order, only when a case above turns out not to be eligible.'), spare.map(row),
-    el('h2', {}, 'Export'),
-    el('p', { class: 'soft' }, 'These files hold locked answers only. They leave out your notes and quotes.'),
+    main.map(row), el('h2', {}, 'Reserves'), el('p', { class: 'soft' }, 'Use these in order, only when a case above turns out not to be eligible.'), spare.map(row),
+    el('h2', {}, 'Export'), el('p', { class: 'soft' }, 'These files hold locked answers only. They leave out your notes and quotes.'),
     el('div', { class: 'row' }, el('a', { href: '/export/answers.csv' }, 'Answers (CSV)'), el('a', { href: '/export/contacts.csv' }, 'Contacts (CSV)'))));
+  // Count pages and words for reports that are downloaded but not measured yet.
+  for (const c of cases.filter(c => c.has_pdf && !c.words)) { try { await measure(c); } catch { continue; } if (S || !$('home')) return; document.querySelector(`[data-code="${c.code}"]`)?.replaceWith(row(c)); }
+}
+async function measure(c, doc, texts) {
+  doc ||= await pdfjs.getDocument(`/pdf/${c.code}`).promise;
+  texts ||= await allText(doc);
+  c.words = texts.reduce((a, t) => a + wordsIn(t), 0); c.pages = doc.numPages;
+  await api('meta', { code: c.code, pages: c.pages, words: c.words, blank: texts.filter(t => t.trim().length < 40).length });
 }
 function row(c) {
   const p1 = c.passes[1], p2 = c.passes[2];
-  const state = c.screen === 'exclude' ? 'Excluded' : p1.locked ? 'Locked' : c.screen ? `${p1.done} of ${total()} answered` : 'Not started';
+  const state = c.screen === 'exclude' ? 'Excluded' : p1.locked ? 'Locked' : c.screen ? (p1.left ? p1.left + ' left to answer' : 'Ready to lock') : 'Not started';
   const again = p2 && (p2.locked ? ' Second pass locked.' : c.recode_opens ? (c.recode_opens * 1000 > Date.now() ? ' Second pass opens ' + new Date(c.recode_opens * 1000).toLocaleDateString() + '.' : ' Second pass is open.') : ' Will be coded twice.');
-  return el('div', { class: 'case' }, el('b', {}, c.code),
-    el('div', {}, `${c.region}, ${c.year}`, el('div', { class: 'soft small' }, state + (p1.seconds ? `, ${mins(p1.seconds)}.` : '.') + (again || '') + (c.has_pdf ? '' : ' PDF not downloaded.'))),
+  return el('div', { class: 'case', 'data-code': c.code }, el('b', {}, c.code),
+    el('div', {}, `${c.region}, ${c.year}`, c.pages ? `. ${c.pages} pages, ${c.words.toLocaleString()} words` : '', el('div', { class: 'soft small' }, state + (p1.seconds ? `, ${mins(p1.seconds)}.` : '.') + (again || '') + (c.has_pdf ? '' : ' PDF not downloaded.'))),
     el('div', { class: 'acts' },
       c.screen !== 'exclude' && el('button', { class: p1.locked ? '' : 'main', onclick: () => open(c, 1) }, p1.locked ? 'View' : c.screen ? 'Continue' : 'Start'),
       c.screen === 'exclude' && el('button', { onclick: () => open(c, 1) }, 'Change'),
       p2 && !p2.locked && c.recode_opens && c.recode_opens * 1000 <= Date.now() && el('button', { class: 'main', onclick: () => open(c, 2) }, 'Second pass'),
       c.can_reveal && el('button', { onclick: () => compare(c) }, 'Compare with AI')));
 }
-
-function getPdf(c) {
+function getPdf(c, pass) {
   const pick = el('input', { type: 'file', accept: 'application/pdf', 'aria-label': 'Saved PDF', onchange: async e => {
     const r = await fetch('/api/pdf/' + c.code, { method: 'POST', headers: { 'X-Repeat-Signal': '1' }, body: e.target.files[0] });
     if (!r.ok) return say((await r.json()).error);
-    c.has_pdf = true; open(c, 1);
+    c.has_pdf = true; open(c, pass);
   } });
   fill(app, el('div', { id: 'home' }, el('button', { onclick: home }, 'All cases'), el('h1', { style: 'margin-top:24px' }, 'Add the report for ' + c.code),
     el('p', {}, '1. ', el('a', { href: c.url, target: '_blank', rel: 'noreferrer' }, 'Open the report on the UK government site'), ' and save the PDF.'),
     el('p', {}, '2. Choose the file you saved. The tool keeps its own copy on this computer.'), pick));
 }
 async function open(c, pass) {
-  if (!c.has_pdf) return getPdf(c);
+  if (!c.has_pdf) return getPdf(c, pass);
   const got = await api(`case?code=${c.code}&pass=${pass}`);
-  S = { c, pass, locked: got.locked, seconds: got.seconds, unsaved: 0, paused: false, dirty: false, data: Object.assign({ fields: {}, extras: {}, contacts: [], notes: '' }, got.data) };
+  S = { c, pass, locked: got.locked, seconds: got.seconds, unsaved: 0, paused: false, dirty: false, at: 0, data: Object.assign({ answers: {}, contacts: [], notes: '' }, got.data) };
   const side = el('div', { id: 'side' });
-  fill(app, el('div', { id: 'work' }, el('iframe', { id: 'pdf', title: 'The review', src: `/pdf/${c.code}#page=1` }), side));
+  fill(app, el('div', { id: 'work' }, el('div', { id: 'view' }), side));
   if (!c.screen || c.screen === 'exclude') screen(side); else form(side);
+  viewer($('view'), c).catch(e => { console.error(e); say('This PDF could not be opened here. You can still use the page boxes and read it in Preview.'); });
 }
-function page(n) {
-  const f = document.getElementById('pdf'), m = String(n).match(/\d+/);
-  if (m) { const g = f.cloneNode(); g.src = `/pdf/${S.c.code}#page=${m[0]}`; f.replaceWith(g); }
+
+// -- The report ------------------------------------------------------------
+async function allText(doc) {
+  const out = [];
+  for (let i = 1; i <= doc.numPages; i++) { const t = await (await doc.getPage(i)).getTextContent(); out.push(t.items.map(x => x.str + (x.hasEOL ? ' ' : '')).join('').replace(/\s+/g, ' ')); }
+  return out;
 }
+async function viewer(box, c) {
+  const find = el('input', { id: 'find', type: 'search', placeholder: 'Search the report  /', 'aria-label': 'Search the report', onkeydown: e => { if (e.key === 'Enter') search(e.target.value); if (e.key === 'Escape') { search(''); e.target.blur(); } } });
+  const jump = el('input', { id: 'jump', 'aria-label': 'PDF page', style: 'width:56px', onkeydown: e => { if (e.key === 'Enter') { page(+e.target.value); e.target.blur(); } } });
+  const pagesBox = el('div', { id: 'pages', tabIndex: 0 }), facts = el('span', { class: 'soft small' });
+  fill(box, el('div', { class: 'bar' }, find, el('button', { onclick: () => search(find.value) }, 'Find'), el('span', { class: 'grow' }), 'Page', jump, facts), el('div', { id: 'hits' }), pagesBox);
+  const doc = await pdfjs.getDocument(`/pdf/${c.code}`).promise;
+  const v = V = { doc, code: c.code, box: pagesBox, texts: [], term: '', at: 1, frames: [] };
+  const first = await doc.getPage(1), size = first.getViewport({ scale: 1 }), width = Math.min(860, pagesBox.clientWidth - 32);
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) draw(v, e.target); }), { root: pagesBox, rootMargin: '600px' });
+  for (let i = 1; i <= doc.numPages; i++) {
+    const f = el('div', { class: 'page', style: `width:${width}px;height:${width * size.height / size.width}px` }); f.dataset.n = i; v.frames.push(f); pagesBox.append(f); seen.observe(f);
+  }
+  const where = () => { const y = pagesBox.scrollTop + 120; let n = 1; v.frames.forEach((f, i) => { if (f.offsetTop - pagesBox.offsetTop <= y) n = i + 1; }); v.at = n; if (document.activeElement !== jump) jump.value = n; };
+  pagesBox.addEventListener('scroll', where, { passive: true }); where();
+  facts.textContent = `of ${doc.numPages}`;
+  v.texts = await allText(doc);
+  if (V !== v) return;
+  const blank = v.texts.filter(t => t.trim().length < 40).length, words = v.texts.reduce((a, t) => a + wordsIn(t), 0);
+  facts.textContent = `of ${doc.numPages}, ${words.toLocaleString()} words`;
+  if (blank > doc.numPages / 4) say(`${blank} pages have no readable text, so search will miss them. Read those by eye.`);
+  await measure(c, doc, v.texts); terms();
+}
+async function draw(v, f) {
+  if (f.dataset.drawn) return; f.dataset.drawn = 1;
+  const p = await v.doc.getPage(+f.dataset.n), one = p.getViewport({ scale: 1 }), scale = f.clientWidth / one.width, vp = p.getViewport({ scale });
+  f.style.height = vp.height + 'px';
+  const dpr = Math.min(2, devicePixelRatio || 1), cv = el('canvas', { width: vp.width * dpr, height: vp.height * dpr });
+  const layer = el('div', { class: 'textLayer' }); f.style.setProperty('--scale-factor', scale); f.append(cv, layer);
+  await p.render({ canvasContext: cv.getContext('2d'), viewport: vp, transform: [dpr, 0, 0, dpr, 0, 0] }).promise;
+  await new pdfjs.TextLayer({ textContentSource: await p.getTextContent(), container: layer, viewport: vp }).render();
+  paint(v, f);
+}
+function paint(v, f) { f.querySelectorAll('.textLayer span').forEach(s => s.classList.toggle('hit', !!v.term && s.textContent.toLowerCase().includes(v.term))); }
+function page(n) { if (!V || !(n >= 1)) return; const f = V.frames[Math.min(n, V.frames.length) - 1]; V.box.scrollTo({ top: f.offsetTop - V.box.offsetTop - 12 }); }
+function count(term) { return V ? V.texts.reduce((a, t) => a + t.toLowerCase().split(term).length - 1, 0) : 0; }
+function search(q) {
+  if (!V) return; q = q.trim().toLowerCase(); V.term = q; if ($('find').value.toLowerCase() !== q) $('find').value = q; V.frames.forEach(f => paint(V, f));
+  const out = [];
+  if (q) V.texts.forEach((t, i) => { const low = t.toLowerCase(); for (let at = low.indexOf(q); at >= 0; at = low.indexOf(q, at + q.length)) out.push([i + 1, t.slice(Math.max(0, at - 50), at + q.length + 70)]); });
+  fill($('hits'), q ? el('p', { class: 'soft' }, out.length ? `${out.length} ${out.length === 1 ? 'match' : 'matches'}, in page order` : 'No matches. The word may still appear with another spelling.') : '',
+    out.slice(0, 300).map(([n, s]) => el('button', { onclick: () => page(n) }, el('b', {}, n + '  '), s)));
+}
+
+// Selecting words in the report offers them as evidence for the question in hand.
+function selected() {
+  const s = getSelection(), t = s.toString().replace(/\s+/g, ' ').trim(), f = s.anchorNode && (s.anchorNode.parentElement || s.anchorNode).closest?.('.page');
+  return t && f ? { quote: t.slice(0, 600), page: +f.dataset.n } : null;
+}
+document.addEventListener('selectionchange', () => {
+  const got = S && !S.locked && S.c.screen === 'include' && selected();
+  if (!got) { grab.hidden = true; return; }
+  const r = getSelection().getRangeAt(0).getBoundingClientRect(), q = shown()[S.at];
+  if (!q) return;
+  grab.textContent = `Save as evidence, page ${got.page} (E): ${q.label}`;
+  grab.style.left = Math.max(8, Math.min(r.left, innerWidth - 350)) + 'px'; grab.style.top = Math.min(innerHeight - 70, r.bottom + 8) + 'px'; grab.hidden = false;
+});
+grab.addEventListener('pointerdown', e => { e.preventDefault(); keep(); });
+function keep() {
+  const got = selected(), q = shown()[S.at]; if (!got || !q || S.locked) return;
+  const a = S.data.answers[q.id] ||= {}; (a.evidence ||= []).push(got); getSelection().removeAllRanges(); grab.hidden = true; change(); redraw(); say(`Saved from page ${got.page}.`);
+}
+
+// -- Eligibility -----------------------------------------------------------
 function screen(side) {
   const why = el('input', { id: 'why', style: 'width:100%' });
   const go = async d => { await api('screen', { code: S.c.code, decision: d, reason: why.value }); if (d === 'include') { S.c.screen = d; form(side); } else home(); };
-  fill(side, el('div', { id: 'bar' }, el('b', {}, S.c.code), el('button', { onclick: home }, 'All cases')),
+  fill(side, el('div', { class: 'bar' }, el('b', { class: 'grow' }, S.c.code), el('button', { onclick: home }, 'All cases')), el('div', { id: 'in' },
     el('h2', {}, 'Is this case eligible?'), el('p', {}, 'Read the first few pages only. Include it when all four are true:'),
     el('ul', {}, ['The victim and the person responsible were current or former partners.', 'The victim was killed. Suicides are outside this pilot.', 'The victim was 18 or older.', 'This is the full overview report, not just an executive summary.'].map(t => el('li', {}, t))),
     el('p', { class: 'soft' }, 'Whether police were involved must not affect this decision.'),
     el('div', { class: 'row' }, el('button', { class: 'main', onclick: () => go('include') }, 'Include')),
-    el('p', {}, el('label', { htmlFor: 'why' }, 'If not, why?'), why), el('button', { onclick: () => go('exclude') }, 'Exclude'));
+    el('p', {}, el('label', { htmlFor: 'why' }, 'If not, why?'), why), el('button', { onclick: () => go('exclude') }, 'Exclude')));
 }
 
-function change() { S.dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); }
+// -- Saving ----------------------------------------------------------------
+function change() { S.dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(() => save().catch(() => {}), 500); }
 async function save() {
   if (!S || S.locked) return;
   clearTimeout(saveTimer);
   const st = S, secs = st.unsaved; st.unsaved = 0; st.dirty = false;
-  try {
-    const r = await api('save', { code: st.c.code, pass: st.pass, data: st.data, seconds: secs });
-    st.left = r.left; status();
-  } catch (e) { st.unsaved += secs; st.dirty = true; throw e; }
+  try { st.left = (await api('save', { code: st.c.code, pass: st.pass, data: st.data, seconds: secs })).left; status(); }
+  catch (e) { st.unsaved += secs; st.dirty = true; throw e; }
 }
 function status() {
-  const n = document.getElementById('left'); if (!n || !S.left) return;
+  const n = $('left'); if (!n || !S?.left) return;
   n.className = S.left.length ? 'left' : 'done';
   n.textContent = S.left.length ? `${S.left.length} left. Next: ${S.left[0][1]}.` : 'Everything is answered. Read it over once, then lock.';
 }
 function tick() {
   if (S && !S.locked && !S.paused && !document.hidden) { S.seconds++; S.unsaved++; if (S.unsaved >= 30) save().catch(() => {}); }
-  const c = document.getElementById('clock'); if (c && S) c.textContent = S.paused ? 'Resume' : `Pause (${mins(S.seconds)})`;
+  const c = $('clock'); if (c && S) c.textContent = S.paused ? 'Resume' : `Pause (${mins(S.seconds)})`;
 }
 function stop() { clearInterval(timer); timer = null; }
 async function leave() { if (S && !S.locked && (S.dirty || S.unsaved)) await save(); home(); }
 
-function radios(name, options, cur, on) {
-  return el('div', { class: 'opts' }, Object.entries(options).map(([v, t]) =>
-    el('label', {}, el('input', { type: 'radio', name, value: v, checked: cur === v, disabled: !!S.locked, onchange: () => on(v) }), t)));
+// -- Questions -------------------------------------------------------------
+const contact = () => CB.contacted.includes(S.data.answers.contact_count?.value);
+const shown = () => S ? questions().filter(q => q.when !== 'contact' || contact()) : [];
+const options = q => ({ ynu: CB.values, count: CB.count, who: CB.who, last: CB.last })[q.kind];
+function choose(q, v) {
+  if (S.locked) return;
+  const a = S.data.answers[q.id] ||= {};
+  if (q.kind === 'who') { const s = new Set(a.value || []); s.has(v) ? s.delete(v) : s.add(v); a.value = [...s]; } else a.value = v;
+  change(); redraw();
 }
-function text(obj, key, label, extra = {}) {
-  return el(extra.area ? 'textarea' : 'input', { value: obj[key] || '', placeholder: extra.hint || '', disabled: !!S.locked, 'aria-label': label, oninput: e => { obj[key] = e.target.value; change(); } });
+function focusOn(i, scroll = true) {
+  const qs = shown(); S.at = Math.max(0, Math.min(qs.length - 1, i));
+  document.querySelectorAll('.q').forEach(n => n.classList.toggle('on', n.dataset.id === qs[S.at].id));
+  if (scroll) document.querySelector('.q.on')?.scrollIntoView({ block: 'nearest' });
 }
-function question(f) {
-  const a = S.data.fields[f.id] ||= {}, box = el('fieldset', { class: 'q' });
-  const draw = () => {
-    const v = a.value;
-    fill(box, el('legend', {}, f.label), el('div', { class: 'small' }, f.definition),
-      radios(f.id, CB.values, v, x => { a.value = x; change(); draw(); box.querySelector(`input[value="${x}"]`).focus(); }),
-      v === 'yes' && f.knew ? el('div', {}, el('b', { class: 'small' }, 'Who knew before the death?'), radios(f.id + '-knew', CB.knew, a.knew, x => { a.knew = x; change(); })) : null,
-      v && v !== 'na' ? el('div', {}, el('div', { class: 'row small' }, 'PDF page', text(a, 'page', 'PDF page for ' + f.label), el('button', { onclick: () => page(a.page) }, 'Go'),
-        el('label', {}, 'Sure? ', el('select', { disabled: !!S.locked, onchange: e => { a.confidence = e.target.value; change(); } }, [['', 'Choose'], ['high', 'Sure'], ['medium', 'Fairly'], ['low', 'Not very']].map(([x, t]) => el('option', { value: x, selected: (a.confidence || '') === x }, t)))),
-        el('label', {}, el('input', { type: 'checkbox', style: 'width:auto', checked: !!a.flag, disabled: !!S.locked, onchange: e => { a.flag = e.target.checked; change(); } }), ' Flag')),
-        text(a, 'evidence', 'Evidence and notes for ' + f.label, { area: true, hint: 'Evidence and notes. Stays on this computer.' })) : null,
-      el('details', {}, el('summary', {}, 'When to say yes or no'), el('p', {}, el('b', {}, 'Yes: '), f.yes), el('p', {}, el('b', {}, 'No: '), f.no), el('p', {}, el('b', {}, 'Watch for: '), f.trap)));
-  };
-  draw(); return box;
+function question(q) {
+  const a = S.data.answers[q.id] ||= {}, v = a.value, opts = options(q), many = q.kind === 'who', real = q.kind !== 'last' && q.kind !== 'who' && v && v !== 'absent';
+  const box = el('fieldset', { class: 'q', onfocusin: () => focusOn(shown().findIndex(x => x.id === q.id), false), onclick: () => focusOn(shown().findIndex(x => x.id === q.id), false) },
+    el('legend', {}, q.label), el('div', { class: 'small soft' }, q.definition),
+    el('div', { class: 'opts' }, Object.entries(opts).map(([k, t], i) => el('label', {}, el('input', { type: many ? 'checkbox' : 'radio', name: q.id, value: k, checked: many ? (v || []).includes(k) : v === k, disabled: !!S.locked, onchange: () => choose(q, k) }), el('kbd', {}, i + 1), t))),
+    v === 'yes' && q.knew ? [el('b', { class: 'small' }, 'Who knew before the death?'), el('div', { class: 'opts' }, Object.entries(CB.knew).map(([k, t]) => el('label', {}, el('input', { type: 'radio', name: q.id + '-knew', value: k, checked: a.knew === k, disabled: !!S.locked, onchange: () => { a.knew = k; change(); } }), t)))] : null,
+    (a.evidence || []).map((e, i) => el('div', { class: 'ev' }, el('button', { class: 'plain', onclick: () => page(e.page) }, 'Page ' + e.page), e.quote ? el('q', {}, e.quote) : el('span', { class: 'soft', style: 'flex:1' }, 'No quote saved'), !S.locked && el('button', { class: 'plain', 'aria-label': 'Remove this evidence', onclick: () => { a.evidence.splice(i, 1); change(); redraw(); } }, 'Remove'))),
+    real ? el('div', { class: 'row small' }, !S.locked && el('button', { onclick: () => { (a.evidence ||= []).push({ page: V?.at || 1, quote: '' }); change(); redraw(); } }, 'Add the page I’m on'),
+      el('label', {}, 'Sure? ', el('select', { disabled: !!S.locked, onchange: e => { a.confidence = e.target.value; change(); } }, [['', 'Choose'], ['high', 'Sure'], ['medium', 'Fairly'], ['low', 'Not very']].map(([x, t]) => el('option', { value: x, selected: (a.confidence || '') === x }, t))))) : null,
+    v && v.length ? el('div', { class: 'row small' }, el('label', {}, el('input', { type: 'checkbox', checked: !!a.flag, disabled: !!S.locked, onchange: e => { a.flag = e.target.checked; change(); } }), ' Hard to answer'),
+      el('input', { value: a.note || '', placeholder: 'Private note', 'aria-label': 'Private note for ' + q.label, style: 'flex:1', disabled: !!S.locked, oninput: e => { a.note = e.target.value; change(); } })) : null,
+    el('details', {}, el('summary', {}, 'Definition'), q.yes && el('p', {}, el('b', {}, q.kind === 'ynu' ? 'Yes: ' : 'Counts: '), q.yes), q.no && el('p', {}, el('b', {}, 'No: '), q.no), el('p', {}, el('b', {}, 'Watch for: '), q.trap)));
+  box.dataset.id = q.id; return box;
 }
-function extra(e) {
-  const a = S.data.extras[e.id] ||= {}, box = el('fieldset', { class: 'q' });
-  const draw = () => fill(box, el('legend', {}, e.label), radios(e.id, e.options, a.value, x => { a.value = x; change(); draw(); box.querySelector(`input[value="${x}"]`).focus(); }),
-    e.number && ['exact', 'minimum'].includes(a.value) ? el('div', { class: 'row small' }, 'Number', text(a, 'number', 'Number for ' + e.label), 'PDF page', text(a, 'page', 'PDF page for ' + e.label)) : '');
-  draw(); return box;
+function redraw() {
+  const host = $('qs'); if (!host) return;
+  const on = document.activeElement, back = on?.name && on.value ? `input[name="${on.name}"][value="${on.value}"]` : null, side = $('side'), top = side.scrollTop;
+  const opened = new Set([...host.querySelectorAll('details[open]')].map(d => d.closest('.q').dataset.id)), qs = shown();
+  fill(host, CB.groups.map(g => [el('h2', {}, g.name), g.questions.filter(q => qs.includes(q)).map(question), g.name === 'Contact with police' && contact() ? contacts() : null]));
+  host.querySelectorAll('details').forEach(d => { const q = d.closest('.q'); if (q && opened.has(q.dataset.id)) d.open = true; });
+  side.scrollTop = top; if (back) host.querySelector(back)?.focus({ preventScroll: true }); focusOn(S.at, false); terms();
 }
 function contacts() {
-  const box = el('div', {});
-  const pick = (c, k, o) => el('select', { disabled: !!S.locked, onchange: e => { c[k] = e.target.value; change(); } }, ['', ...o].map(x => el('option', { value: x, selected: (c[k] || '') === x }, x || 'Choose')));
-  const draw = () => fill(box, ...S.data.contacts.map((c, i) => el('div', { class: 'contact' },
-    Object.entries(CB.contacts).map(([k, t]) => el('label', { class: ['reported', 'response'].includes(k) ? 'wide' : '' }, t,
-      k === 'by' ? pick(c, k, ['Victim', 'Someone else', 'Another agency', 'Person responsible', 'Not stated']) :
-      k === 'to' ? pick(c, k, ['Police', 'Health', 'Social care', 'Housing', 'Court or probation', 'Domestic abuse service', 'Other']) :
-      k === 'learned' ? pick(c, k, ['Known at the time', 'Learned later', 'Not clear']) : text(c, k, t))),
-    !S.locked && el('button', { class: 'wide', onclick: () => { S.data.contacts.splice(i, 1); change(); draw(); } }, 'Remove this contact'))),
-    S.locked ? '' : el('button', { onclick: () => { S.data.contacts.push({ to: 'Police' }); change(); draw(); } }, 'Add a contact'));
-  draw(); return box;
+  const set = (c, k) => e => { c[k] = e.target.value; change(); };
+  return el('div', { style: 'padding:16px 0' }, el('div', { class: 'lab' }, 'Timeline of police contacts'), el('p', { class: 'small soft' }, 'One line each, in order. A date and a few words are enough. If there are more than ten, record the first, the last and the turning points.'),
+    S.data.contacts.map((c, i) => el('div', { class: 'contact' },
+      el('label', {}, CB.contacts.date, el('input', { value: c.date || '', disabled: !!S.locked, oninput: set(c, 'date') })),
+      el('label', {}, CB.contacts.by, el('select', { disabled: !!S.locked, onchange: set(c, 'by') }, ['', 'Victim', 'Someone else', 'Another agency', 'Person responsible', 'Not stated'].map(x => el('option', { value: x, selected: (c.by || '') === x }, x || 'Choose')))),
+      el('label', {}, CB.contacts.page, el('input', { value: c.page || '', disabled: !!S.locked, oninput: set(c, 'page') })),
+      el('label', { class: 'wide' }, CB.contacts.response, el('input', { value: c.response || '', disabled: !!S.locked, oninput: set(c, 'response') })),
+      !S.locked && el('button', { class: 'plain small', onclick: () => { S.data.contacts.splice(i, 1); change(); redraw(); } }, 'Remove'))),
+    !S.locked && el('button', { onclick: () => { S.data.contacts.push({ page: V?.at || '' }); change(); redraw(); } }, 'Add a contact'));
+}
+function terms() {
+  const n = $('terms'); if (!n || !CB) return;
+  fill(n, CB.terms.map(t => el('button', { class: 'plain small', onclick: () => search(t) }, V?.texts.length ? `${t} (${count(t)})` : t)));
 }
 function form(side) {
-  const jump = el('input', { 'aria-label': 'PDF page', placeholder: 'Page', style: 'width:72px', onkeydown: e => { if (e.key === 'Enter') page(e.target.value); } });
-  fill(side, 
-    el('div', { id: 'bar' }, el('b', {}, S.c.code + (S.pass === 2 ? ', second pass' : '')), jump, el('button', { onclick: () => page(jump.value) }, 'Go'),
-      S.locked ? null : el('button', { id: 'clock', onclick: () => { S.paused = !S.paused; tick(); } }, 'Pause'), el('button', { onclick: leave }, 'All cases')),
-    S.locked ? el('p', { class: 'done', style: 'margin-top:16px' }, 'Locked ' + new Date(S.locked * 1000).toLocaleString() + '. These answers can no longer change.') : el('p', { class: 'soft small', style: 'margin-top:16px' }, 'Code what the report says. Silence is never a no. Use the PDF page number, not the printed one.'),
-    el('h2', {}, 'Timeline of contacts'), el('p', { class: 'soft small' }, 'List each time police were contacted about the abuse, in order. Add other agencies when the report gives a date.'), contacts(),
-    CB.extras.slice(0, 2).map(extra),
-    CB.groups.map(g => [el('h2', {}, g.name), g.fields.map(question)]), extra(CB.extras[2]),
+  if (S.data.from_version) { say('Your earlier answers were carried over to the shorter question list. Check each one.'); delete S.data.from_version; }
+  fill(side, el('div', { class: 'bar' }, el('b', { class: 'grow' }, S.c.code + (S.pass === 2 ? ', second pass' : '')),
+    S.locked ? null : el('button', { id: 'clock', onclick: () => { S.paused = !S.paused; tick(); } }, 'Pause'), el('button', { onclick: leave }, 'All cases')),
+  el('div', { id: 'in' },
+    S.locked ? el('p', { class: 'done', style: 'margin-top:16px' }, 'Locked ' + new Date(S.locked * 1000).toLocaleString() + '. These answers can no longer change.')
+      : [el('p', { class: 'small', style: 'margin-top:16px' }, 'Read first, then answer. Code what the report says. Select words in the report to save them with their page.'),
+        el('details', {}, el('summary', {}, 'Keyboard shortcuts'), el('p', {}, 'J and K move between questions. 1 to 6 choose an answer. E saves selected words as evidence. / searches. [ and ] turn pages.'))],
+    el('div', { id: 'qs' }),
     el('h2', {}, 'Before you lock'),
-    el('p', { class: 'small' }, 'Search the PDF for these before you code anything as not mentioned: ' + CB.terms.join(', ') + '.'),
+    el('p', { class: 'small' }, 'Search for these before you leave anything as "Not mentioned". The list is the same for every case.'), el('div', { id: 'terms', class: 'row' }),
     el('label', {}, el('input', { type: 'checkbox', checked: !!S.data.searched, disabled: !!S.locked, onchange: e => { S.data.searched = e.target.checked; change(); } }), ' I searched the report'),
-    el('p', { style: 'margin-top:16px' }, 'Notes on this case'), text(S.data, 'notes', 'Notes on this case', { area: true }),
-    S.locked ? null : el('div', {}, el('p', { id: 'left', style: 'margin-top:16px' }), el('button', { class: 'main', onclick: lock }, 'Lock my answers')));
-  side.scrollTop = 0;
+    el('p', { style: 'margin-top:16px' }, 'Notes on this case'), el('textarea', { value: S.data.notes || '', disabled: !!S.locked, 'aria-label': 'Notes on this case', oninput: e => { S.data.notes = e.target.value; change(); } }),
+    S.locked ? null : [el('p', { id: 'left', style: 'margin-top:16px' }), el('button', { class: 'main', onclick: lock }, 'Lock my answers')]));
+  redraw(); side.scrollTop = 0;
   if (!S.locked) { save().catch(() => {}); stop(); timer = setInterval(tick, 1000); tick(); }
 }
 async function lock() {
   await save();
-  if (S.left.length) return say(`Not ready to lock. ${S.left[0][1]}.`);
+  if (S.left.length) { const i = shown().findIndex(q => q.id === S.left[0][0]); if (i >= 0) focusOn(i); return say(`Not ready to lock. ${S.left[0][1]}.`); }
   if (!confirm('Lock these answers? You cannot change them afterwards.')) return;
   await api('lock', { code: S.c.code, pass: S.pass }); say('Locked, and a backup is saved.'); home();
 }
+addEventListener('keydown', e => {
+  if (!S || !$('qs') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target; if (t.matches('textarea,select,input:not([type=radio]):not([type=checkbox])')) return;
+  const qs = shown(), q = qs[S.at], k = e.key.toLowerCase();
+  if (k === 'j') focusOn(S.at + 1); else if (k === 'k') focusOn(S.at - 1);
+  else if (k === '/') $('find').focus(); else if (k === '[') page((V?.at || 1) - 1); else if (k === ']') page((V?.at || 1) + 1);
+  else if (k === 'e') keep(); else if (/^[1-9]$/.test(k) && Object.keys(options(q))[k - 1]) choose(q, Object.keys(options(q))[k - 1]); else return;
+  e.preventDefault();
+});
 
+// -- After the lock --------------------------------------------------------
 async function compare(c) {
   const r = await api('reveal?code=' + c.code), runs = Object.entries(r.runs), seen = {};
   r.verdicts.forEach(v => seen[v.run + v.field] = v.error);
-  const three = v => ({ yes: 'yes', no: 'no', absent: 'unknown', unclear: 'unknown', unknown: 'unknown' })[v] || v;
+  const three = v => ({ yes: 'yes', no: 'no' })[v] || 'unknown';
   fill(app, el('div', { id: 'home' }, el('button', { onclick: home }, 'All cases'), el('h1', { style: 'margin-top:24px' }, c.code + ': your answers and the AI’s'),
     runs.length ? el('p', { class: 'soft' }, 'Where you disagree, open the report before deciding who is right. Your locked answer stays as it is.') : el('p', {}, 'There are no AI answers for this case yet.'),
-    runs.length ? CB.groups.flatMap(g => g.fields).map(f => {
-      const m = r.mine.fields[f.id], diff = runs.some(([, x]) => three(x.fields?.[f.id]?.value) !== three(m.value));
-      return el('div', { class: 'cmp' + (diff ? ' diff' : '') }, el('h3', {}, f.label), el('div', { class: 'small' }, 'You: ' + CB.values[m.value] + (m.page ? ', page ' + m.page : '')),
-        runs.map(([name, x]) => { const a = x.fields?.[f.id] || {}, d = three(a.value) !== three(m.value);
+    runs.length ? CB.fields.map(f => {
+      const m = r.scored[f.id], diff = runs.some(([, x]) => three(x.fields?.[f.id]?.value) !== three(m));
+      return el('div', { class: 'cmp' + (diff ? ' diff' : '') }, el('h3', {}, f.label), el('div', { class: 'small' }, 'You: ' + CB.values[m]),
+        runs.map(([name, x]) => { const a = x.fields?.[f.id] || {}, d = three(a.value) !== three(m);
           return el('div', { class: 'ai' }, el('b', {}, name + ': '), a.value || 'no answer', a.page ? `, page ${a.page}` : '', a.quote ? el('blockquote', {}, a.quote) : null,
             d || a.quote ? el('label', { class: 'small' }, 'Error type ', el('select', { onchange: async e => { if (e.target.value) { await api('verdict', { code: c.code, run: name, field: f.id, error: e.target.value }); say('Saved.'); } } },
               [['', d ? 'Choose' : 'None'], ...Object.entries(CB.errors)].map(([v, t]) => el('option', { value: v, selected: seen[name + f.id] === v }, t)))) : null); })); }) : null));
 }
 addEventListener('beforeunload', e => { if (S && !S.locked && S.dirty) e.preventDefault(); });
-(async () => { CB = await api('codebook'); home(); })();
+CB = await api('codebook'); home();
 </script>
 </body>
 </html>

@@ -93,17 +93,17 @@ def main():
         code = c["code"]
         if not c["passes"][1]["locked"]:
             continue
-        first[code] = s.get(code, 1)["data"]["fields"]
+        first[code] = s.scored(code)
         if c["twice"] and c["passes"][2]["locked"]:
-            two = s.get(code, 2)["data"]["fields"]
-            again += [(first[code][i]["value"], two[i]["value"]) for i in cb.IDS]
+            two = s.scored(code, 2)
+            again += [(first[code][i], two[i]) for i in cb.IDS]
         # Cases still waiting for a second pass stay out, so their scores do not leak early.
         if s.can_reveal(code):
             texts[code] = pages(s.pdf(code))
             for run, p in s.predictions(code).items():
                 for i in cb.IDS:
                     a = p["fields"][i]
-                    pairs[run].append((code, i, first[code][i]["value"], a, quote_status(a["quote"], a["page"], texts[code])))
+                    pairs[run].append((code, i, first[code][i], a, quote_status(a["quote"], a["page"], texts[code])))
     if not first:
         sys.exit("No locked cases yet.")
     out = dict(codebook=cb.VERSION, locked_cases=len(first), stage="Stage one is practice. Do not report these as results.",

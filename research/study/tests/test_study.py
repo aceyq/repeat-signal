@@ -5,13 +5,14 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import ai, annotate, codebook as cb, evaluate as ev
-from store import DAY, Refused, Store, load_sample, recode_set
+from store import DAY, Refused, Store, load_sample, migrate, recode_set
 
 
-def answers(value="yes"):
-    return dict(fields={i: dict(value=value, page="3", knew="agency", evidence="PRIVATE NOTE") for i in cb.IDS},
-                extras=dict(contact_count=dict(value="exact", number="2"), last_contact=dict(value="week"),
-                            recommendations=dict(value="unclear")), contacts=[dict(by="Victim", to="Police", page="3", reported="PRIVATE NOTE")])
+def answers(value="yes", count="many"):
+    ev = [dict(page=3, quote="PRIVATE NOTE")]
+    ans = {q["id"]: dict(value=value, knew="agency", evidence=ev, note="PRIVATE NOTE") for q in cb.QUESTIONS if q["kind"] == "ynu"}
+    ans |= dict(contact_count=dict(value=count, evidence=ev), who=dict(value=["victim"]), last_contact=dict(value="week"))
+    return dict(answers=ans, contacts=[dict(by="Victim", page="3", date="PRIVATE NOTE", response="PRIVATE NOTE")])
 
 
 @pytest.fixture
@@ -44,7 +45,7 @@ def test_a_locked_answer_never_changes(st):
     with pytest.raises(Refused): st.save(c, 1, answers("no"))
     with pytest.raises(Refused): st.set_screen(c, "exclude", "changed my mind")
     st.amend(c, 1, "stalking", "unclear", "misread page 3")
-    assert st.get(c, 1)["data"]["fields"]["stalking"]["value"] == "yes"
+    assert st.scored(c)["stalking"] == "yes"
     assert st.private_export()["amend"][0]["now"] == "unclear"
 
 
@@ -64,11 +65,39 @@ def test_lock_needs_evidence(st):
     c = once(st)
     with pytest.raises(Refused): st.save(c, 1, answers())
     st.set_screen(c, "include")
-    for change in (lambda d: d["fields"]["stalking"].pop("page"), lambda d: d["fields"]["stalking"].pop("knew"),
-                   lambda d: d["fields"].pop("info_gap"), lambda d: d["extras"]["contact_count"].pop("number"),
-                   lambda d: d["fields"]["stalking"].update(value="absent")):
+    for change in (lambda d: d["answers"]["stalking"].pop("evidence"), lambda d: d["answers"]["stalking"].pop("knew"),
+                   lambda d: d["answers"].pop("info_gap"), lambda d: d["answers"].pop("who"), lambda d: d["answers"]["who"].update(value=[]),
+                   lambda d: d["answers"]["contact_count"].update(evidence=[]), lambda d: d["answers"]["stalking"].update(value="absent")):
         d = answers(); change(d); st.save(c, 1, d)
         with pytest.raises(Refused): st.lock(c, 1)
+
+
+def test_questions_that_cannot_apply_are_skipped(st):
+    d = answers(count="none"); d["answers"].pop("who"); d["answers"].pop("last_contact")
+    assert st.problems(d) == []
+    assert len(st.problems({})) == len([q for q in cb.QUESTIONS if not q.get("when")])
+
+
+def test_scored_values_follow_from_the_answers():
+    f = lambda count, who=(): {k: v for k, v in cb.derive(dict(contact_count=dict(value=count), who=dict(value=list(who)))).items() if k in
+                              ("police_contact", "repeat_contact", "victim_sought_help", "third_party_report")}
+    assert list(f("many", ["victim", "other"]).values()) == ["yes"] * 4
+    assert list(f("one", ["never_victim", "other"]).values()) == ["yes", "no", "no", "yes"]
+    assert list(f("some", ["unstated"]).values()) == ["yes", "unclear", "absent", "absent"]
+    assert list(f("none").values()) == ["no"] * 4 and list(f("absent").values()) == ["absent"] * 4
+    # Leftover answers to a hidden question must not leak into the score.
+    assert f("none", ["victim"])["victim_sought_help"] == "no"
+    assert set(cb.derive(answers()["answers"])) == set(cb.IDS)
+
+
+def test_drafts_from_the_first_codebook_carry_over():
+    old = dict(fields=dict(police_contact=dict(value="yes", page="4", evidence="n"), repeat_contact=dict(value="yes", page="5"),
+                           victim_sought_help=dict(value="yes"), stalking=dict(value="yes", page="9", knew="after"), escalation=dict(value="yes")),
+               extras=dict(last_contact=dict(value="same_day")), contacts=[1], notes="keep")
+    new = migrate(old)
+    assert new["answers"]["contact_count"]["value"] == "many" and new["answers"]["contact_count"]["evidence"][0]["page"] == "4"
+    assert new["answers"]["who"]["value"] == ["victim"] and new["answers"]["last_contact"]["value"] == "week"
+    assert new["answers"]["stalking"]["knew"] == "after" and new["notes"] == "keep" and migrate(new) is new
 
 
 def test_exports_hold_no_notes(st):
@@ -77,7 +106,7 @@ def test_exports_hold_no_notes(st):
     assert len(st.csv().splitlines()) == 1
     st.lock(c, 1)
     assert "PRIVATE" not in st.csv() + st.csv("contacts")
-    assert len(st.csv().splitlines()) == 1 + len(cb.IDS) + len(cb.EXTRAS)
+    assert len(st.csv().splitlines()) == 1 + len(cb.IDS) + 2
     assert list((st.private / "backups").glob("*.json"))
 
 

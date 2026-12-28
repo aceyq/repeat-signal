@@ -83,10 +83,8 @@ RULES = {
     "threats_kill": r"threat(s|en|ened|ening)? to kill",
     "stalking": r"stalk(ing|ed)?|harass(ment|ed|ing)?",
     "protective_order": r"non-molestation order|restraining order|protection (notice|order)|bail condition|occupation order",
-    "escalation": r"escalat(ed|ing|ion)",
     "good_practice": r"good practice|responded appropriately|appropriate(ly)? (response|action)",
     "info_gap": r"(not|never) (been )?shared|failed? to share|lack of information sharing",
-    "policy_breach": r"(not|did not) (follow|comply|adhere)|not in (line|accordance) with (policy|procedure)",
     "missed_opportunity": r"missed opportunit|opportunit(y|ies) (was|were) missed",
     "said_preventable": r"could have been prevented|preventable",
 }

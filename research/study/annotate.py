@@ -54,9 +54,11 @@ def make_handler(store, port):
             if u.path == "/":
                 return self.reply(PAGE.read_bytes(), "text/html; charset=utf-8")
             if u.path == "/api/codebook":
-                return self.reply(dict(version=cb.VERSION, values=cb.VALUES, knew=cb.KNEW, extras=cb.EXTRAS,
-                                       groups=[dict(name=n, fields=f) for n, f in cb.GROUPS], errors=cb.ERROR_TYPES,
-                                       contacts=cb.CONTACT_COLUMNS, terms=cb.SEARCH_TERMS))
+                return self.reply(dict(version=cb.VERSION, values=cb.VALUES, knew=cb.KNEW, count=cb.COUNT, who=cb.WHO, last=cb.LAST,
+                                       groups=[dict(name=n, questions=q) for n, q in cb.ASKED], fields=cb.FIELDS,
+                                       contacted=cb.CONTACTED, errors=cb.ERROR_TYPES, contacts=cb.CONTACT_COLUMNS, terms=cb.SEARCH_TERMS))
+            if u.path in ("/vendor/pdf.min.mjs", "/vendor/pdf.worker.min.mjs"):
+                return self.reply(PAGE.with_name("vendor").joinpath(u.path[8:]).read_bytes(), "text/javascript")
             if u.path == "/api/cases":
                 return self.reply(store.cases())
             if u.path == "/api/case":
@@ -89,6 +91,8 @@ def make_handler(store, port):
             elif act == "save":
                 store.save(b["code"], b["pass"], b["data"], b.get("seconds", 0))
                 return self.reply({"left": store.problems(b["data"])})
+            elif act == "meta":
+                store.set_meta(b["code"], b["pages"], b["words"], b["blank"])
             elif act == "lock":
                 return self.reply({"digest": store.lock(b["code"], b["pass"])})
             elif act == "verdict":
