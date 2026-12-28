@@ -47,17 +47,25 @@ export function Timeline({
   now,
   lens = "all",
   onSelect,
+  onScrub,
 }: {
   shown: NightEvent[];
   active?: string | null;
   now: number | null;
   lens?: Lens;
   onSelect?: (id: string) => void;
+  /** Called with a time while the reader drags along the hours. */
+  onScrub?: (minutes: number) => void;
 }) {
   const cursor = useTween(now ?? NIGHT.from, 650);
   const has = (id: string) => shown.some((e) => e.id === id);
   const pair = lens === "pair";
   const dim = (e: NightEvent) => (lens === "told" && e.id !== "visit-3") || lens === "loose" || (lens === "flag" && e.id !== "call-1" && e.id !== "call-2");
+  const holding = useRef(false);
+  const scrub = (e: React.PointerEvent<HTMLElement>) => {
+    const b = e.currentTarget.getBoundingClientRect();
+    onScrub?.(NIGHT.from + Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * (NIGHT.to - NIGHT.from));
+  };
   const chips = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -140,7 +148,17 @@ export function Timeline({
 
       <div aria-hidden className={`md:grid md:grid-cols-[9.5rem_1fr] ${pair ? "invisible" : ""}`}>
         <span />
-        <div className="relative h-8 font-mono text-[0.88rem] text-muted">
+        <div data-hours className={`relative font-mono text-[0.88rem] text-muted ${onScrub ? "h-11 cursor-ew-resize select-none" : "h-8"}`} style={onScrub ? { touchAction: "pan-y" } : undefined}
+          onPointerDown={onScrub ? (e) => { holding.current = true; e.currentTarget.setPointerCapture(e.pointerId); scrub(e); } : undefined}
+          onPointerMove={onScrub ? (e) => { if (holding.current) scrub(e); } : undefined}
+          onPointerUp={() => { holding.current = false; }}
+          onPointerCancel={() => { holding.current = false; }}>
+          {onScrub && (
+            <span className="absolute -top-[9px] z-10 -translate-x-1/2" style={{ left: at(cursor) }}>
+              <span className="flex h-[18px] w-7 items-center justify-center rounded-full bg-foreground text-[0.8rem] leading-none text-background">↔</span>
+              {!shown.length && <span className="absolute -top-12 left-2 whitespace-nowrap bg-background pr-2 font-sans text-[0.98rem] text-foreground">Drag through the night, or step through it</span>}
+            </span>
+          )}
           {HOURS.map((h, i) => (
             <span key={h} className={`absolute top-0 h-2 border-l ${h === MIDNIGHT ? "border-foreground" : "border-faint"}`} style={{ left: at(h) }}>
               <span className={`absolute left-0 top-2 whitespace-nowrap ${i % 2 ? "hidden md:inline" : ""} ${h === MIDNIGHT ? "text-foreground" : ""}`}>

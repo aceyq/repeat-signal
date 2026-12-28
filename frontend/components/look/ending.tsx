@@ -3,34 +3,26 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Timeline, type Lens } from "@/components/intro/timeline";
-import { big, small, Source, Stage, text } from "@/components/now/stage";
+import { Chapter, head, note as small, Source } from "@/components/look/frame";
 import { Credit } from "@/components/credit";
 import { wrap } from "@/components/story/chapter";
 import { EVENTS, REPORT_URL } from "@/lib/night";
 import { COLLECTED, LIBRARY } from "@/lib/study";
 import { REVIEW_URL } from "@/lib/year";
 
-const VIEWS: { lens: Lens; line: string; body: string; next: string }[] = [
-  { lens: "flag", line: "After that night, the city's reviewers asked for something simple: flag an address after its second call in 24 hours.", body: "In Minneapolis, twelve years later, reviewers asked for nearly the same thing. Neither could say it would have changed the ending. Both thought the next officer through the door should know that someone had already asked.", next: "What this project can say" },
-  { lens: "all", line: "In that case, and in most of the reviews, somebody already knew. The hard part is the next person knowing it too.", body: "This project can't say that sharing would have saved anyone, and it can't tell who is in danger. It can say what the people who read the files asked for most as more services knew: a way to put one call next to the last.", next: "Sources and help" },
-];
-
 export function Ending() {
-  const [step, setStep] = useState(0);
-  const v = VIEWS[step];
+  const [lens, setLens] = useState<Lens>("all");
   return (
     <>
-      <Stage id="next" title="Back to that night" step={step} steps={VIEWS.length} onStep={setStep} next={v.next} then="sources">
-        <div className="grid gap-y-[clamp(1.2rem,4vh,3rem)]">
-          <div key={step} className="scene-in grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
-            <p className={big}>{v.line}</p>
-            <div>
-              <p className={text}>{v.body}</p>
-            </div>
-          </div>
-          <Timeline shown={EVENTS} now={null} lens={v.lens} />
+      <Chapter id="next" title="Back to that night">
+        <p className={`mt-3 max-w-6xl ${head}`}>{lens === "flag" ? "Her second call came at 9:14 p.m. Flag the address there, the reviewers said." : "She called six times. Every call was written down somewhere."}</p>
+        <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="How to look at the night">
+          <button type="button" aria-pressed={lens === "all"} onClick={() => setLens("all")} className={`btn ${lens === "all" ? "btn-on" : ""}`}>The night</button>
+          <button type="button" data-flagged aria-pressed={lens === "flag"} onClick={() => setLens("flag")} className={`btn ${lens === "flag" ? "btn-on" : ""}`}>What the reviewers asked for</button>
         </div>
-      </Stage>
+        <div className="mt-10"><Timeline shown={EVENTS} now={null} lens={lens} /></div>
+        <p className="mt-8 max-w-[46rem] text-[1.1rem] leading-relaxed text-muted">Minneapolis reviewers asked for nearly the same thing twelve years later. Neither could say it would have changed the ending. This project can&apos;t either, and it can&apos;t tell who is in danger.</p>
+      </Chapter>
       <Sources />
     </>
   );

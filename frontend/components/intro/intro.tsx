@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { FieldScenes } from "@/components/intro/field-scenes";
 import { Story, TimePanel } from "@/components/intro/moment";
 import { CompareScene, ReviewScene, StartScene } from "@/components/intro/night-scenes";
-import { Timeline, type Lens } from "@/components/intro/timeline";
+import { Timeline } from "@/components/intro/timeline";
 import { intro, RANGE, sceneIndex, SCENES, useIntro, type Part } from "@/lib/intro";
 import { clockText, eventById, EVENTS } from "@/lib/night";
 
@@ -17,7 +17,6 @@ export function Intro({ part, then }: { part: Part; then: string }) {
   const { id, action } = SCENES[scene];
   const [low, high] = RANGE[part];
   const ref = useRef<HTMLElement>(null);
-  const [lens, setLens] = useState<Lens>("all");
   const event = EVENTS.find((e) => e.id === id) ?? null;
   const review = id === "review";
   const night = part === "night";
@@ -73,7 +72,7 @@ export function Intro({ part, then }: { part: Part; then: string }) {
               <Story key={event.id} event={event} />
             </div>
           )}
-          {review && <ReviewScene lens={lens} setLens={setLens} />}
+          {review && <ReviewScene />}
           {(id === "account" || id === "record") && <CompareScene filed={id === "record"} show={(f) => intro.go(part, ACCOUNT + (f ? 1 : 0))} />}
           {part === "record" && scene > ACCOUNT + 1 && <FieldScenes id={id} />}
         </div>
@@ -85,10 +84,12 @@ export function Intro({ part, then }: { part: Part; then: string }) {
             shown={shown}
             active={event?.id ?? null}
             now={event ? (event.until ?? event.at) : null}
-            lens={review ? lens : "all"}
-            onSelect={(e) => {
-              setLens("all");
-              intro.go(part, sceneIndex(e));
+            onSelect={(e) => intro.go(part, sceneIndex(e))}
+            // Dragging moves through the night, but it stops before the last entry. The reader has to choose that one.
+            onScrub={(minutes) => {
+              const open = EVENTS.filter((e) => e.id !== "end" || reached >= sceneIndex("end"));
+              const to = open.filter((e) => (e.until ?? e.at) <= minutes).at(-1);
+              intro.go(part, to ? sceneIndex(to.id) : 0);
             }}
           />
         )}
@@ -104,7 +105,7 @@ export function Intro({ part, then }: { part: Part; then: string }) {
             {lead === REVIEW ? "Return to the whole night" : `Return to ${clockText(eventById(SCENES[lead].id).clock).join(" ")}`}
           </button>
         )}
-        {last && <button type="button" data-action="replay" className="text-link min-h-11 text-muted" onClick={() => { setLens("all"); intro.replay(part); }}>{night ? "Start the night again" : "Start again"}</button>}
+        {last && <button type="button" data-action="replay" className="text-link min-h-11 text-muted" onClick={() => intro.replay(part)}>{night ? "Start the night again" : "Start again"}</button>}
         {last && !night && <Link href="/summary" className="text-link flex min-h-11 items-center text-muted">One-minute version</Link>}
       </div>
 

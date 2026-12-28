@@ -1,6 +1,5 @@
 "use client";
 
-import type { Lens } from "@/components/intro/timeline";
 import { REPORT_URL } from "@/lib/night";
 
 const big = "text-balance font-display text-[2.1rem] leading-[1.08] sm:text-[clamp(2.6rem,4.6vw,4.4rem)] sm:leading-[1.04]";
@@ -15,50 +14,21 @@ export function StartScene() {
       </div>
       <div className="space-y-4">
         <p className={text}>
-          This happened. Years later a city team went back through the records to understand it. Every time and every quoted word here is from{" "}
-          <a className="text-link text-foreground" href={REPORT_URL} target="_blank" rel="noreferrer">their report</a>. It doesn&apos;t name her, and neither does this.
+          Every time and every quoted word is from <a className="text-link text-foreground" href={REPORT_URL} target="_blank" rel="noreferrer">the city&apos;s review</a>, which doesn&apos;t name her. Neither does this.
         </p>
-        <p className="max-w-[38rem] text-[1rem] leading-relaxed text-muted">It includes domestic violence and a killing. There is no audio and there are no pictures. You can leave at any point.</p>
+        <p className="max-w-[38rem] text-[1rem] leading-relaxed text-muted">It includes domestic violence and a killing. No audio, no pictures. Leave at any point.</p>
       </div>
     </div>
   );
 }
 
-const VIEWS: { key: Lens; label: string }[] = [
-  { key: "all", label: "What was on record" },
-  { key: "told", label: "What the last officers were sent" },
-];
-
-/** The reader compares the full record with what reached the people who came at the end. */
-export function ReviewScene({ lens, setLens }: { lens: Lens; setLens: (l: Lens) => void }) {
+/** The night is over. The reader can go back to any mark, or go on to who knew what. */
+export function ReviewScene() {
   return (
-    <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-end">
-      <div>
-        <p className="text-[1.05rem] text-signal sm:text-xl">The whole night</p>
-        <h2 className={`mt-3 ${big}`}>{lens === "told" ? "One text" : "Six calls from her, and one from a roommate"}</h2>
-        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Compare">
-          {VIEWS.map((v) => (
-            <button key={v.key} type="button" aria-pressed={lens === v.key} onClick={() => setLens(v.key)} className={`btn ${lens === v.key ? "btn-on" : ""}`}>{v.label}</button>
-          ))}
-        </div>
-      </div>
-      <div aria-live="polite" className="lg:min-h-[13rem]">
-        {lens === "told" ? (
-          <>
-            <blockquote className="font-display text-[1.5rem] italic leading-snug sm:text-[1.8rem]">&ldquo;heads up – we&apos;ve been there before&rdquo;</blockquote>
-            <p className={`mt-4 ${text}`}>
-              Whatever else the officers learned about the evening, they learned from him. He told them about the earlier calls, the arrest, and the cell. The review found no sign that anyone else had.
-            </p>
-          </>
-        ) : (
-          <>
-            <p className={text}>Police came three times, and he spent four hours in a cell. Each of these was written down when it happened. Choose any mark to go back to it.</p>
-            <p className={`mt-4 ${text}`}>
-              <span className="text-foreground">Now look at what the officers who came at 4 a.m. were sent.</span>
-            </p>
-          </>
-        )}
-      </div>
+    <div>
+      <p className="text-[1.05rem] text-signal sm:text-xl">The whole night</p>
+      <h2 className={`mt-3 max-w-5xl ${big}`}>Six calls from her, one from a roommate, three visits by police</h2>
+      <p className={`mt-4 ${text}`}>Each was written down when it happened. Choose any mark to go back.</p>
     </div>
   );
 }

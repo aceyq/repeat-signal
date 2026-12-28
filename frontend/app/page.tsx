@@ -1,23 +1,27 @@
 import { Intro } from "@/components/intro/intro";
-import { Contact } from "@/components/now/contact";
-import { Ending } from "@/components/now/ending";
-import { Knew } from "@/components/now/knew";
-import { Machine } from "@/components/now/machine";
-import { Missing } from "@/components/now/missing";
-import { OldLinks } from "@/components/now/old-links";
-import { Reviews } from "@/components/now/reviews";
-import { Year } from "@/components/now/year";
+import { Board } from "@/components/look/board";
+import { Contact } from "@/components/look/contact";
+import { Draw } from "@/components/look/draw";
+import { Ending } from "@/components/look/ending";
+import { Field } from "@/components/look/field";
+import { Machine } from "@/components/look/machine";
+import { OldLinks } from "@/components/look/old-links";
+import { Questions } from "@/components/look/questions";
+import { Turn } from "@/components/look/turn";
+import { Year } from "@/components/look/year";
 
 export default function Home() {
   return (
     <div className="story dark">
       <OldLinks />
       <Intro part="night" then="knew" />
-      <Knew />
+      <Board />
       <Year />
+      <Questions />
+      <Field />
+      <Draw />
       <Contact />
-      <Missing />
-      <Reviews />
+      <Turn />
       <Machine />
       <Ending />
     </div>

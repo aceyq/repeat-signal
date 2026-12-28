@@ -6,12 +6,14 @@ export interface Chapter {
 export const STORIES: Record<string, Chapter[]> = {
   "/": [
     { id: "the-night", title: "One night" },
-    { id: "knew", title: "What they knew" },
+    { id: "knew", title: "What did they know?" },
     { id: "year", title: "A year of calls" },
+    { id: "questions", title: "Choose a question" },
+    { id: "reviews", title: "Who already knew?" },
+    { id: "draw", title: "Draw what you expect" },
     { id: "contact", title: "What counts as contact" },
-    { id: "missing", title: "Who is missing" },
-    { id: "reviews", title: "453 reviews" },
-    { id: "machine", title: "Can a machine read them?" },
+    { id: "turn", title: "Turn the question around" },
+    { id: "machine", title: "Can software read this?" },
     { id: "next", title: "Back to that night" },
   ],
   "/research/recurrence": [

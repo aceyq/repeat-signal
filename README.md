@@ -6,6 +6,8 @@ An interactive investigation of two American cases and 453 published reviews of 
 
 **[repeat-signal.vercel.app](https://repeat-signal.vercel.app/)**
 
+Readers rearrange the 453 reviews themselves, draw what they expect before seeing it, stand with one group of officers at a time, and check the software's answers. Short on time? [Read it in one minute](https://repeat-signal.vercel.app/brief).
+
 ## What it found
 
 - **In 270 of 453 reviews (60%), at least one service already knew the person responsible as an abuser.** In 140, three or more kinds of service knew. Police were the most common, in 244.

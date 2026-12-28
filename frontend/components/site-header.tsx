@@ -9,6 +9,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
   { href: "/", label: "Investigation" },
+  { href: "/brief", label: "One minute" },
   { href: "/evidence", label: "Published evidence" },
   { href: "/study", label: "The study" },
   { href: "/research/recurrence", label: "First study" },

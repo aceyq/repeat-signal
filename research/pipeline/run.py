@@ -12,11 +12,12 @@ The PDFs, the text and the database stay in ~/repeat-signal-private/library, out
 import json, os, subprocess, sys
 from pathlib import Path
 
-import checks, codes, db, learn, library, report, rules, score
+import checks, codes, db, learn, library, records, report, rules, score
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get("REPEAT_SIGNAL_PRIVATE", Path.home() / "repeat-signal-private")) / "library"
 SITE = HERE.parents[1] / "frontend" / "data" / "study" / "results.json"
+MARKS = SITE.with_name("records.json")
 
 
 def collect():
@@ -75,6 +76,7 @@ def analyze():
         raise SystemExit("Stopped. These quality rules failed: " + "; ".join(f"{k} ({len(v)})" for k, v in failed.items()))
     got = report.make(con, dict(library=len(rows), partner=sum(r["partner_homicide"] == "1" for r in rows), chosen=len(frame)))
     (HOME / "results.json").write_text(json.dumps(got, indent=1), encoding="utf-8")
+    (HOME / "records.json").write_text(json.dumps(records.make(con), separators=(",", ":")), encoding="utf-8")
     print(f"{got['funnel']['used']} reviews, {got['checks']['quotes']} quotes checked, {got['checks']['failed']} rejected. Saved in {HOME}")
 
 
@@ -89,6 +91,10 @@ def verify():
         return [] if x == y or close else [f"{at}: site {str(x)[:60]}, this run {str(y)[:60]}"]
 
     diff = walk(a, b)
+    x, y = (json.loads(p.read_text(encoding="utf-8")) for p in (MARKS, HOME / "records.json"))
+    for k in ("rows", "held"):
+        if x[k] != y[k]:
+            diff.append(f"records.{k}: the marks differ in {len(set(x[k]) ^ set(y[k]))} kinds of entry")
     print("\n".join(diff[:60]) if diff else "Every number matches the website.")
     return bool(diff)
 

@@ -98,7 +98,7 @@ export default function StudyPage() {
           </table>
         </div>
         <p>
-          The last column is what you&apos;d get without reading anything. The rules beat it clearly on whether police knew, economic abuse, separation, and stalking. On risk meetings the gain is small, and on coercive control there is none. On probation they do worse, so nothing on this site relies on that answer.
+          The last column is what you&apos;d get without reading anything. The rules beat it clearly on whether police knew, economic abuse, separation, and stalking. On risk meetings the gain is small, and on coercive control there is none. On probation they do worse, so no finding here relies on that answer. The reason is mostly that few reviews have the probation label. In reviews without the label, the rules wrongly say yes about as often for probation (23%) as for police (26%).
         </p>
         <p>
           When both readers gave the same answer about police, they matched the label {Math.round(s.known_police.both.agree * 100)}% of the time, on {s.known_police.both.n} of {c.held} reviews. Two programs agreeing isn&apos;t proof, since both can be misled by the same page. And the labels aren&apos;t perfect either. Some disagreements are places where the review says police knew and the label doesn&apos;t.
@@ -125,7 +125,7 @@ export default function StudyPage() {
           <li>Not every review is published, and some are published only as summaries.</li>
           <li>It doesn&apos;t score anyone&apos;s risk, and it shouldn&apos;t be used to.</li>
         </ul>
-        <p>Reviews aren&apos;t named or listed here, because they describe real people. The totals on this page are all that leaves the private database.</p>
+        <p>Reviews aren&apos;t named or listed here, because they describe real people. The marks on <Link href="/#reviews">the main page</Link> carry each review&apos;s labels and rough length, with no title, place, or date. The quotes, page text, and database stay private.</p>
       </Part>
 
       <Part id="ai" title="Credits and AI use">

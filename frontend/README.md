@@ -13,7 +13,8 @@ npx tsc --noEmit && npm run lint && npm run build
 
 | Page | What it is |
 |---|---|
-| `/` | The investigation: eight chapters in `components/now/`, listed in `lib/chapters.ts` |
+| `/` | The investigation: ten chapters, listed in `lib/chapters.ts`. The opening is in `components/intro/`, the rest in `components/look/` |
+| `/brief` | The investigation in one minute |
 | `/evidence` | Findings published by others, with pages and cautions (`lib/evidence.ts`) |
 | `/study` | How the 453 reviews were read, scored, and limited |
 | `/research/recurrence` | The first study's story. Old links such as `/#deal` are sent here |
@@ -35,6 +36,25 @@ The case accounts and other people's published figures are typed in, each with a
 **Two colors carry meaning.** Orange is what happened. Blue-gray is what chance would produce. City colors appear only on `/data` and `/method`.
 
 **Type.** Newsreader for headlines and large numbers, Public Sans (the U.S. government's web typeface) for reading, IBM Plex Mono for times and record fields.
+
+## The interactive chapters
+
+| Chapter | File in `components/look/` | What the reader does | What they can learn |
+|---|---|---|---|
+| What did they know? | `board` | Stands with one group at one visit, looks back, then brings every piece together | Information can exist without being where it's needed |
+| A year of calls | `year` | Reads any of 37 calls, or drags across the year to count them | One household's calls form a pattern no single call shows |
+| Choose a question | `questions` | Picks where to go. What they find is written back into the list | |
+| Who already knew? | `field`, `lib/lenses.ts` | Rearranges 453 marks by six questions, selects groups and services | Counts, combinations, and what a missing label means |
+| Draw what you expect | `draw` | Draws a line, then sees it beside the reviews | How advice changes as more services knew, and what that doesn't prove |
+| What counts as contact | `contact` | Changes the definition | Five studies, five answers |
+| Turn the question around | `turn` | Moves the number nobody has, in an invented population | Why deaths alone can't show whether calling helps |
+| Can software read this? | `machine`, `lib/claims.ts` | Judges six real answers, then changes the denominator | A real quote can be wrong, and precision depends on how common the answer is |
+
+- **A mark keeps its identity.** `field` and `turn` draw on one canvas and move each mark from where it is, so a fast click changes direction instead of restarting.
+- **Nothing is locked.** Every chapter can be scrolled past, and every guess can be skipped.
+- **The reader's results stay in memory** (`lib/found.ts`). Nothing is stored or sent.
+- **Dragging has a keyboard version.** Chart points and the divider are sliders.
+- **Figures come from data.** The marks are in `data/study/records.json`, and a pipeline test checks that they add up to `results.json`.
 
 ## The first study's scenes
 
@@ -59,7 +79,7 @@ The introduction is a list of scenes and one number. `lib/night.ts` holds the do
 - **The timeline draws only what it's given,** the events reached so far.
 - The ending uses the same timeline with other views.
 
-`npm run test:story` plays the opening in a real browser at twelve sizes, then every later chapter at six, and checks each scene: one scene in the page, the right clock and marks, no overlap, the button on screen. It also covers going back, fast clicks, resizing, refresh, keyboard, touch, reduced motion, larger text, and no stylesheet. It needs a running build on port 3100 and Playwright (`npm install --no-save playwright && npx playwright install chromium`).
+`npm run test:story` plays the opening in a real browser at twelve sizes, then works every later chapter at six sizes, by mouse, touch, and keyboard, and checks each scene: one scene in the page, the right clock and marks, no overlap, the button on screen. It also covers going back, fast clicks, resizing, refresh, keyboard, touch, reduced motion, larger text, and no stylesheet. It needs a running build on port 3100 and Playwright (`npm install --no-save playwright && npx playwright install chromium`).
 
 `field-canvas.tsx` draws every mark on one canvas and moves each from its old position to its new one. In the shuffle, a mark is one burglary with its date, and dealing sends it to a new slot. `lib/field.ts` counts repeats by the same rule as `analysis/recurrence.py`.
 

@@ -9,7 +9,7 @@ python3 run.py verify     # does your run match the website?
 python3 -m pytest -q tests
 ```
 
-You also need Node, which the website uses anyway. PDFs, text, and the database stay in `~/repeat-signal-private/library`, outside this repository, because the reviews describe real people. Only totals reach the site, in `frontend/data/study/results.json`.
+You also need Node, which the website uses anyway. PDFs, text, and the database stay in `~/repeat-signal-private/library`, outside this repository, because the reviews describe real people. The site gets totals (`frontend/data/study/results.json`) and one anonymous row of labels per review, with no id, title, place, or date (`records.json`).
 
 | File | What it does |
 |---|---|
@@ -22,6 +22,7 @@ You also need Node, which the website uses anyway. PDFs, text, and the database 
 | `score.py` | The fixed split, precision, recall, kappa, bootstrap and Wilson intervals |
 | `db.py` | SQLite schema, constraints, and six data-quality rules that stop the run |
 | `report.py` | SQL to totals |
+| `records.py` | One anonymous entry per review, for the marks on the site |
 | `ask.py` | A language model as a third reader, with two prompts. **Never run**, and it won't send anything without a key, a model, and `--yes` |
 
 ## What "right" means here

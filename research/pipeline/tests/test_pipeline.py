@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import checks, codes, db, library, report, rules, run, score
+import checks, codes, db, library, records, report, rules, run, score
 
 PAD = "The panel met several times and spoke to people who had known them both for many years. " * 5
 
@@ -163,3 +163,46 @@ def test_site_totals_hold_together():
             assert t["precision"] == pytest.approx(s[m]["precision"], abs=1e-4) and t["n"] == s[m]["n"]
     c = got["checks"]
     assert c["yes"] + c["no"] + c["conflicting"] + c["unknown"] == got["funnel"]["used"] * len(codes.FIELDS)
+
+
+def bit(v, n):
+    return v >> n & 1
+
+
+def test_marks_hold_no_identity_and_survive_packing():
+    rows, pages = fake(60)
+    con, _ = run.analyze_reviews(library.frame(rows), pages.get)
+    got = records.make(con)
+    assert len(got["rows"]) == 60 and all(len(x) == 6 for x in got["rows"]) and got["rows"] == sorted(got["rows"])
+    assert sum(bit(int(x, 16), 0) for x in got["rows"]) == sum(r["known_police"] == "1" for r in rows)
+    assert len(got["held"]) == con.execute("SELECT COUNT(*) FROM review WHERE side = 'held'").fetchone()[0]
+
+
+def test_every_mark_on_the_site_adds_up_to_the_published_totals():
+    got = json.loads(run.SITE.read_text(encoding="utf-8"))
+    marks = json.loads(run.MARKS.read_text(encoding="utf-8"))
+    v = [int(x, 16) for x in marks["rows"]]
+    assert len(v) == got["funnel"]["used"] == 453
+    for n, k in enumerate(codes.AGENCIES):
+        assert sum(bit(x, n) for x in v) == got["known"]["services"][k]["k"]
+    assert sum(bit(x, 8) for x in v) == got["known"]["any_service"]["k"]
+    assert sum(bit(x, 9) for x in v) == got["known"]["close_circle"]["k"]
+
+    def step(x):
+        c = bin(x & 255).count("1")
+        return 3 if c >= 3 else c or (-1 if bit(x, 8) else 0)
+
+    for s, g in enumerate(("none", "one", "two", "three")):
+        at = [x for x in v if step(x) == s]
+        assert len(at) == got["groups"][g]["size"] and sum(bit(x, 11) for x in at) == got["groups"][g]["marac"]["k"]
+        for n, a in enumerate(records.ADVICE):
+            assert sum(bit(x, 12 + n) for x in at) == got["groups"][g][a]["k"]
+    for third, want in enumerate(got["length"]):
+        for s, g in ((0, "none"), (3, "three")):
+            at = [x for x in v if step(x) == s and x >> 17 & 3 == third]
+            assert (sum(bit(x, 12) for x in at), len(at)) == (want[g]["k"], want[g]["n"])
+    h = [int(x, 16) for x in marks["held"]]
+    for n, f in enumerate(records.HELD):
+        r = got["scores"][f]["rules"]
+        pairs = [(bit(x, 2 * n), bit(x, 2 * n + 1)) for x in h]
+        assert [pairs.count(p) for p in ((1, 1), (0, 1), (1, 0), (0, 0))] == [r["tp"], r["fp"], r["fn"], r["tn"]]
